@@ -1141,6 +1141,146 @@ button,.rank-num,.deck-card,.q-pick{touch-action:manipulation}
   .board-form .avatar{display:none}
   .pub-hint{flex-basis:100%;order:3}
 }
+
+/* ============================================================
+   v10 — slim app bar, one search box, tabs, Browse, engagement
+   ============================================================ */
+.topbar-left{display:flex;align-items:center;gap:22px;min-width:0}
+.mainnav{display:flex;gap:4px;padding:4px;border-radius:999px;background:color-mix(in oklab, var(--ink) 6%, transparent)}
+.nav-link{padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--ink-dim);text-decoration:none;transition:background .2s,color .2s}
+.nav-link:hover{color:var(--ink)}
+.nav-link.active{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-1)}
+.home-hero.compact{margin:0 0 26px}
+.home-hero.compact h1{font-size:clamp(34px, 6vw, 58px);margin:6px 0 10px}
+.browse-link{display:inline-block;margin:34px 0 0;font-size:14px;font-weight:650;color:var(--ink-dim);text-decoration:none}
+.browse-link:hover{color:var(--accent)}
+.browse-sec{margin:0 0 46px}
+.nav-link{white-space:nowrap}
+/* Browse and Trending: swipe sideways through cards instead of an endless stack */
+.browse-sec .card-grid,.community.trending .card-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(250px, 290px);
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:4px 24px 18px;margin:0 -24px;scrollbar-width:none}
+.browse-sec .card-grid::-webkit-scrollbar,.community.trending .card-grid::-webkit-scrollbar{display:none}
+.browse-sec .card-grid > *,.community.trending .card-grid > *{scroll-snap-align:start}
+.browse-sec .community-empty{grid-column:auto;width:min(560px, calc(100vw - 48px))}
+
+.appbar{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:8px;
+  margin:-30px -24px 14px;padding:calc(10px + env(safe-area-inset-top)) 24px 10px;
+  background:color-mix(in oklab, var(--bg) 88%, transparent);
+  box-shadow:0 1px 0 color-mix(in oklab, var(--ink) 7%, transparent);
+}
+.appbar .iconbtn{flex:none;width:40px;height:40px}
+.appbar .iconbtn svg{width:18px;height:18px}
+.ab-share{flex:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;font-size:13.5px;text-decoration:none}
+.ab-share svg{width:15px;height:15px}
+.ab-share.on{color:var(--accent);box-shadow:inset 0 0 0 1.5px color-mix(in oklab, var(--accent) 45%, transparent)}
+.ab-sync{flex:none;padding:0 4px}
+.ab-sync span{display:none}
+.ab-crumb{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;min-width:0;flex:1}
+.ab-crumb .avatar{width:28px;height:28px}
+.ab-right{display:flex;gap:8px;align-items:center;flex:none}
+.sa-box{
+  flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:44px;padding:0 6px 0 14px;border-radius:999px;cursor:text;
+  background:var(--surface);box-shadow:var(--shadow-1);color:var(--ink-dim);transition:box-shadow .2s;
+}
+.sa-box:focus-within{box-shadow:0 0 0 3px color-mix(in oklab, var(--accent) 32%, transparent), var(--shadow-1)}
+.sa-box > svg{width:16px;height:16px;flex:none}
+.sa-box input{flex:1;min-width:0;border:none;background:transparent;color:var(--ink);font-size:16px;outline:none;padding:0}
+.sa-clear{width:32px!important;height:32px!important}
+.sa-clear[hidden]{display:none}
+.sa-panel{left:24px;right:24px;top:calc(100% + 6px);bottom:auto;max-height:min(520px, 66vh)}
+.sa-sec{padding:10px 12px 4px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim)}
+.sugg.s-typed .s-art{height:44px;color:var(--accent)}
+.sugg.s-typed .s-name{color:var(--accent)}
+.sa-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 10px 6px;margin-top:6px;border-top:1px solid var(--line);font-size:12px;font-weight:650;color:var(--ink-dim)}
+.opt-swatches{display:flex;align-items:center;gap:8px;padding:8px 12px 10px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.opt-swatches .lbl{font-size:12px;font-weight:700;color:var(--ink-dim);margin-right:4px}
+
+.tabs{display:flex;gap:6px;margin:4px 0 18px;border-bottom:1px solid var(--line)}
+.tab{position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 4px 12px;margin-right:18px;border:none;background:none;
+  color:var(--ink-dim);font-size:15px;font-weight:750;cursor:pointer}
+.tab.active{color:var(--ink)}
+.tab.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.tab-count{font-size:11.5px;font-weight:800;min-width:0}
+.tab-count:not(:empty){padding:2px 8px;border-radius:999px;background:color-mix(in oklab, var(--accent) 16%, transparent);color:var(--accent)}
+.pane[hidden]{display:none}
+.pane > .board-slot > .board,.pane > .board{margin-top:6px}
+
+.eng-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.eng-line:empty{display:none}
+.reacts{display:flex;gap:6px;flex-wrap:wrap}
+.react{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:none;border-radius:999px;font-size:14px;font-weight:750;
+  background:color-mix(in oklab, var(--ink) 6%, transparent);color:var(--ink);cursor:default;transition:transform .25s var(--spring), background .2s}
+button.react{cursor:pointer}
+button.react:hover{transform:translateY(-1px)}
+button.react:active{transform:scale(.94)}
+.react .em{font-size:17px;line-height:1}
+.react.on{background:color-mix(in oklab, var(--accent) 20%, transparent);box-shadow:inset 0 0 0 1.5px color-mix(in oklab, var(--accent) 55%, transparent)}
+.eng-facts{font-size:13px;color:var(--ink-dim);font-weight:600}
+.follow-btn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;font-size:13.5px}
+.follow-btn svg{width:14px;height:14px}
+.follow-btn.on{color:var(--accent)}
+
+.row-acts{position:relative;z-index:1;display:flex;align-items:center;gap:6px;padding-right:12px}
+.vote-btn,.take-btn{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:42px;height:38px;padding:0 9px;border:none;border-radius:13px;
+  font-size:13px;font-weight:800;cursor:pointer;color:inherit;background:color-mix(in oklab, var(--ink) 7%, transparent);transition:background .2s, transform .2s var(--spring)}
+.vote-btn svg,.take-btn svg{width:15px;height:15px}
+.vote-btn:active,.take-btn:active{transform:scale(.92)}
+.rank-row.look-scene .vote-btn,.rank-row.look-scene .take-btn,.rank-row.look-bold .vote-btn,.rank-row.look-bold .take-btn{background:rgba(0,0,0,.32);color:#fff}
+.vote-btn.up.on{background:var(--up);color:#04210F}
+.vote-btn.down.on{background:var(--down);color:#fff}
+.take-btn.done{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--accent-ink)}
+.row-tally{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:12px;font-weight:650;opacity:.9}
+.row-tally span{display:inline-flex;align-items:center;gap:3px}
+.row-tally svg{width:12px;height:12px}
+.row-tally .t-up{color:var(--up)}
+.row-tally .t-down{color:var(--down)}
+.rank-row.look-scene .row-tally,.rank-row.look-bold .row-tally{color:#fff}
+.card-eng{font-weight:700;letter-spacing:.02em}
+.card-talk .new-dot{margin-left:8px;color:var(--accent);font-weight:800}
+.card-owner{text-decoration:none;color:var(--ink-dim)}
+.card-owner:hover{color:var(--ink)}
+
+.feed{display:grid;gap:8px}
+.feed-sep{margin:10px 2px 2px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim)}
+.feed-item{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;padding:10px 14px 10px 10px;border-radius:20px;text-decoration:none;color:var(--ink);
+  background:var(--surface);box-shadow:var(--shadow-1);transition:transform .3s var(--spring)}
+.feed-item:hover{transform:translateY(-2px)}
+.feed-art{width:44px;height:58px;border-radius:10px;overflow:hidden;background:var(--surface-2);display:flex;align-items:center;justify-content:center}
+.feed-art img{width:100%;height:100%;object-fit:cover}
+.feed-line{font-size:14.5px;line-height:1.4}
+.feed-more{font-size:12.5px;color:var(--ink-dim);margin-top:2px}
+.feed-meta{font-size:12px;color:var(--ink-dim);margin-top:3px}
+.profile-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:6px 0 30px}
+.profile-head .avatar.big{width:64px;height:64px;font-size:28px}
+.profile-head h1{margin:0;font-family:var(--font-display);font-variation-settings:var(--soft);font-size:38px;letter-spacing:-.02em}
+.profile-sub{color:var(--ink-dim);font-size:14px;margin-top:2px}
+.profile-head .follow-btn{margin-left:auto}
+.share-sheet h2{margin:0 0 8px}
+.share-txt{color:var(--ink-dim);font-size:14px;line-height:1.55;margin:0 0 16px}
+.share-sheet .share-row{margin:0 0 18px}
+.share-done{width:100%;height:46px}
+.pick-lists{display:grid;gap:8px;margin-top:14px}
+.pick-list{justify-content:flex-start;height:48px}
+body.drag-active .appbar{opacity:.4;pointer-events:none}
+@media (max-width:640px){
+  .appbar{margin:-30px -16px 12px;padding-left:12px;padding-right:12px;gap:6px}
+  .ab-share span{display:none}
+  .ab-share{width:40px;padding:0;justify-content:center}
+  .sa-panel{left:8px;right:8px}
+  .browse-sec .card-grid,.community.trending .card-grid{grid-auto-columns:78%;padding:4px 16px 16px;margin:0 -16px}
+  .mainnav .nav-link{padding:7px 11px}
+  .hide-sm{display:none}
+  .topbar-left{gap:12px}
+  .rank-list.view-only .rank-row{row-gap:0}
+  .rank-list.view-only .rank-row .row-acts{grid-column:2 / -1;grid-row:2;justify-content:flex-start;padding:2px 0 2px}
+  .rank-list.view-only .rank-row.has-art .row-acts{grid-column:3 / -1}
+  .vote-btn,.take-btn{min-width:44px;height:32px;border-radius:11px;font-size:12.5px}
+  .topbar{flex-wrap:wrap;row-gap:10px}
+  .topbar-actions .btn{padding:8px 12px;font-size:13px}
+  .tab{font-size:14.5px}
+}
+@media print{.appbar,.tabs,.row-acts{display:none!important}}
 </style>
 </head>
 <body>
@@ -1346,6 +1486,20 @@ const API = {
     try { await this.rpc("at_comment_delete", { p_token: this.token, p_id: cid }); }
     catch (e) { if (e.expired) { this.clearSession(); throw new Error("Your session ended — sign in again"); } throw e; }
   },
+  /* ---- reactions, votes, follows, recent changes (social SQL) ---- */
+  async authed(fn, args) {
+    if (!this.token) throw new Error("Sign in first");
+    try { return await this.rpc(fn, Object.assign({ p_token: this.token }, args)); }
+    catch (e) { if (e.expired) { this.clearSession(); throw new Error("Your session ended — sign in again"); } throw e; }
+  },
+  engagement(owner, id) { return this.rpc("at_engagement", { p_owner: owner, p_list: id, p_token: this.token || null }); },
+  react(owner, id, kind) { return this.authed("at_react", { p_owner: owner, p_list: id, p_kind: kind }); },
+  vote(owner, id, item, dir) { return this.authed("at_vote", { p_owner: owner, p_list: id, p_item: item, p_dir: dir }); },
+  take(owner, id, item) { return this.authed("at_take", { p_owner: owner, p_list: id, p_item: item }); },
+  follow(user, on) { return this.authed("at_follow", { p_user: user, p_on: !!on }); },
+  logChanges(id, events) { return this.authed("at_log", { p_list: id, p_events: events }); },
+  feed() { return this.rpc("at_feed", { p_token: this.token || null }); },
+  profile(user) { return this.rpc("at_profile", { p_user: user, p_token: this.token || null }); },
   /* last-chance save as the page closes */
   saveOnExit(data) {
     const body = this.mode === "supabase" ? JSON.stringify({ p_token: this.token, p_data: data }) : JSON.stringify(data);
@@ -1939,199 +2093,6 @@ const Media = (() => {
   return { search, probe, hashColors, bestMatch, tvmazeBackdrop, tvImages, fromTvmaze };
 })();
 
-/* ============================================================
-   RECS — "Have you seen…?"
-   Walks the creators and top-billed cast of your highest-ranked
-   shows (TVMaze cast/crew credits), scores every show they're
-   connected to, and surfaces the strongest links first. Results are
-   cached on this device for a week, so it's instant after the first run.
-   ============================================================ */
-const Recs = (() => {
-  const LS = "alltimers.tvcache.v1";
-  let mem = {};
-  try { mem = JSON.parse(localStorage.getItem(LS) || "{}") || {}; } catch { mem = {}; }
-  let saveT = null;
-  function persistCache() {
-    clearTimeout(saveT);
-    saveT = setTimeout(() => {
-      try {
-        const keys = Object.keys(mem);
-        if (keys.length > 700) keys.sort((a, b) => mem[a].t - mem[b].t).slice(0, keys.length - 700).forEach(k => delete mem[k]);
-        localStorage.setItem(LS, JSON.stringify(mem));
-      } catch { /* full — the in-memory copy still works */ }
-    }, 900);
-  }
-  async function cached(key, fn) {
-    const c = mem[key];
-    if (c && Date.now() - c.t < 7 * 864e5) return c.v;
-    const v = await fn();
-    mem[key] = { t: Date.now(), v };
-    persistCache();
-    return v;
-  }
-  const GAP = 420; // slower lane: leaves headroom for search
-  const BAD_TYPES = new Set(["Talk Show", "News", "Sports", "Award Show", "Variety", "Game Show", "Reality", "Panel Show"]);
-  const slim = s => {
-    if (!s) return null;
-    const m = Media.fromTvmaze(s);
-    return { id: s.id, name: s.name, type: s.type || "", lang: s.language || "", weight: s.weight || 0,
-      rating: (s.rating && s.rating.average) || 0, img: m.img, imgHi: m.imgHi, note: m.note,
-      genres: Array.isArray(s.genres) ? s.genres.slice(0, 4) : [] };
-  };
-  const resolveId = title => cached("rs:" + normTitle(title), async () => {
-    const s = await Tv.get("/singlesearch/shows?q=" + enc(title), GAP);
-    return s ? s.id : 0;
-  });
-  const people = id => cached("sp2:" + id, async () => {
-    const s = await Tv.get("/shows/" + id + "?embed[]=cast&embed[]=crew", GAP);
-    if (!s || !s._embedded) return { creators: [], cast: [], lang: "", genres: [] };
-    const crew = s._embedded.crew || [], cast = s._embedded.cast || [];
-    const creators = [], seen = new Set();
-    for (const c of crew) {
-      if (!/^(creator|developer)$/i.test(c.type || "") || !c.person || seen.has(c.person.id)) continue;
-      seen.add(c.person.id);
-      creators.push({ id: c.person.id, name: c.person.name });
-    }
-    const lead = [];
-    for (const c of cast) {
-      if (!c.person || c.self || c.voice || lead.some(x => x.id === c.person.id)) continue;
-      lead.push({ id: c.person.id, name: c.person.name });
-      if (lead.length >= 4) break;
-    }
-    return { creators: creators.slice(0, 3), cast: lead, lang: s.language || "", genres: Array.isArray(s.genres) ? s.genres : [] };
-  });
-  const crewShows = pid => cached("cc2:" + pid, async () => {
-    const d = await Tv.get("/people/" + pid + "/crewcredits?embed=show", GAP);
-    return (d || []).filter(c => /^(creator|developer)$/i.test(c.type || "") && c._embedded)
-      .map(c => slim(c._embedded.show)).filter(Boolean);
-  });
-  const castShows = pid => cached("ac2:" + pid, async () => {
-    const d = await Tv.get("/people/" + pid + "/castcredits?embed=show", GAP);
-    return (d || []).filter(c => !c.self && !c.voice && c._embedded)
-      .map(c => slim(c._embedded.show)).filter(Boolean);
-  });
-
-  /* per-list run state survives re-renders within a session */
-  const runs = new Map();
-
-  function haveSets(list) {
-    const ids = new Set(), names = new Set();
-    for (const it of list.items) { if (it.tvmazeId) ids.add(it.tvmazeId); names.add(normTitle(it.title)); }
-    for (const id of (list.dismissed || [])) ids.add(id);
-    return { ids, names };
-  }
-
-  function ranked(run, list) {
-    const have = haveSets(list);
-    // which seeds still count, and how much (your current top matters most)
-    const seedW = new Map();
-    // #1 counts most and it falls off quickly: 1.9, 1.63, 1.4, 1.2, 1.04 … floor .35
-    list.items.forEach((it, i) => seedW.set(it.id, it.unranked ? .45 : Math.max(.35, 1.9 * Math.pow(.86, i))));
-    const gTotal = [...run.genres.values()].reduce((a, b) => a + b, 0) || 1;
-    return [...run.cands.values()]
-      .filter(c => !have.ids.has(c.show.id) && !have.names.has(normTitle(c.show.name)))
-      .map(c => {
-        const s = c.show;
-        // links through shows you've since removed stop counting
-        let link = 0;
-        const parts = [];
-        for (const [sid, pts] of c.by) {
-          const w = seedW.get(sid);
-          if (w === undefined) continue;
-          link += pts * w;
-          parts.push([pts * w, c.why.get(sid)]);
-        }
-        if (!link) return null;
-        // the strongest connection is the one the card leads with
-        const reasons = parts.sort((x, y) => y[0] - x[0]).map(x => x[1]);
-        let score = link + Math.min(s.weight, 100) / 45 + s.rating / 4;
-        // shares the genres you rank highest
-        let g = 0;
-        for (const x of (s.genres || [])) g += (run.genres.get(x) || 0) / gTotal;
-        score += g * 3.2;
-        if (run.langs.size && s.lang && !run.langs.has(s.lang)) score *= .55;
-        // a little shuffle each visit so the deck isn't the same order every time
-        if (!run.jit.has(s.id)) run.jit.set(s.id, .9 + Math.random() * .2);
-        score *= run.jit.get(s.id);
-        return { show: s, score, reasons };
-      })
-      .filter(c => c && c.score > 2.4)
-      .sort((a, b) => b.score - a.score);
-  }
-
-  /* Seeds are every show on the list (top first). Each seed is walked
-     once; add a show and only that show gets walked, then the deck
-     re-sorts. Reorder, and the weights follow the new order. */
-  function seedsOf(list) {
-    const rk = list.items.filter(it => !it.unranked), un = list.items.filter(it => it.unranked);
-    return rk.slice(0, 25).concat(un.slice(0, 8));
-  }
-  const emit = (run, list, done) => { const L = getList(list.id) || list; for (const fn of run.listeners) fn(ranked(run, L), done, run.walked.size); };
-  async function walk(run, list) {
-    if (run.running) { run.again = true; return; }
-    run.running = true;
-    do {
-      run.again = false;
-      run.done = false;
-      const L = getList(list.id);
-      if (!L) break;
-      const todo = seedsOf(L).filter(it => !run.walked.has(it.id));
-      if (!todo.length) { emit(run, L, false); }
-      for (const it of todo) {
-        if (!getList(list.id)) break;
-        run.walked.add(it.id);
-        try {
-          let id = it.tvmazeId || await resolveId(it.title);
-          if (!id) continue;
-          if (!it.tvmazeId) { const live = getList(list.id); const li = live && live.items.find(x => x.id === it.id); if (li) li.tvmazeId = id; }
-          const ppl = await people(id);
-          if (ppl.lang) run.langs.add(ppl.lang);
-          const gw = it.unranked ? .5 : 1;
-          for (const g of (ppl.genres || [])) run.genres.set(g, (run.genres.get(g) || 0) + gw);
-          const add = (s, pts, reason) => {
-            if (!s || s.id === id || BAD_TYPES.has(s.type) || s.weight < 8) return;
-            let c = run.cands.get(s.id);
-            if (!c) { c = { show: s, by: new Map(), why: new Map() }; run.cands.set(s.id, c); }
-            const prev = c.by.get(it.id) || 0;
-            // first link from a seed counts in full, extra links from the same seed a little
-            c.by.set(it.id, prev ? prev + pts * .35 : pts);
-            if (!c.why.has(it.id)) c.why.set(it.id, reason);
-          };
-          for (const p of ppl.creators.slice(0, 3)) {
-            for (const s of await crewShows(p.id)) add(s, 3.2, "From " + p.name + ", who made " + it.title);
-          }
-          for (const [k, p] of ppl.cast.slice(0, 3).entries()) {
-            for (const s of await castShows(p.id)) add(s, k === 0 ? 1.5 : 1.05, p.name + " from " + it.title);
-          }
-        } catch { if (!navigator.onLine) { run.walked.delete(it.id); break; } }
-        emit(run, list, false);
-      }
-    } while (run.again);
-    run.running = false;
-    run.done = true;
-    emit(run, list, true);
-  }
-  /* start (or resume) a run; onUpdate(sortedCandidates, done) */
-  function start(list, onUpdate) {
-    let run = runs.get(list.id);
-    if (!run) {
-      run = { cands: new Map(), langs: new Set(), genres: new Map(), jit: new Map(), walked: new Set(),
-              done: false, running: false, again: false, listeners: [] };
-      runs.set(list.id, run);
-    }
-    run.listeners = [onUpdate];
-    if (run.cands.size) onUpdate(ranked(run, list), run.done && !run.running, run.walked.size);
-    walk(run, list);
-  }
-  /* the list changed: walk any new shows, re-sort for the new order */
-  function nudge(list) {
-    const run = runs.get(list.id);
-    if (!run || !run.listeners.length) return;
-    walk(run, list);
-  }
-  return { start, nudge, reset: id => runs.delete(id) };
-})();
-
 /* ------------------------------ templates ------------------ */
 const THEMES = [
   { id: "studio",    label: "Porcelain", tone: "light", bg: "#F2EFEA", a: "#6464EE", b: "#D07BE6" },
@@ -2164,16 +2125,10 @@ function seededState() {
   s.lists.push({
     id: uid(),
     title: "Best TV Shows of All Time",
-    subtitle: "The starter list — type a show above and watch the row dress itself.",
+    subtitle: "",
     theme: "broadcast",
     template: "tv-shows",
-    items: [
-      { id: uid(), title: "The Wire",     note: "HBO · 2002–2008" },
-      { id: uid(), title: "The Sopranos", note: "HBO · 1999–2007" },
-      { id: uid(), title: "Breaking Bad", note: "AMC · 2008–2013" },
-      { id: uid(), title: "Mad Men",      note: "AMC · 2007–2015" },
-      { id: uid(), title: "Twin Peaks",   note: "ABC/Showtime" },
-    ],
+    items: [],
     createdAt: Date.now(),
     updatedAt: Date.now(),
   });
@@ -2222,8 +2177,8 @@ Store.save(state, cacheKey());
 const getList = id => state.lists.find(l => l.id === id);
 
 /* the view that's on screen right now */
-const View = { listId: null, findQ: "", pub: null };
-const APP_VERSION = "v9";
+const View = { listId: null, findQ: "", pub: null, eng: null, tabs: {} };
+const APP_VERSION = "v10";
 let pubGen = 0;
 
 /* ---- sync ---- */
@@ -2244,9 +2199,8 @@ function persist(list) {
   if (list) list.updatedAt = Date.now();
   Store.save(state, cacheKey());
   schedulePush();
-  if (list && isTv(list) && View.listId === list.id) nudgeRecs(list);
+  if (list) Activity.changed(list);
 }
-const nudgeRecs = debounce(list => { if (View.listId === list.id) Recs.nudge(list); }, 1200);
 async function doPush() {
   clearTimeout(pushTimer);
   pushDirty = false;
@@ -2342,6 +2296,12 @@ const History = (() => {
 
 /* ------------------------------ icons ---------------------- */
 const ICONS = {
+  lock:  '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="7" width="9.6" height="6.6" rx="1.8"/><path d="M5.4 7V5.2a2.6 2.6 0 015.2 0V7"/></svg>',
+  plus:  '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3.2v9.6M3.2 8h9.6"/></svg>',
+  dots:  '<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="3.5" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="12.5" cy="8" r="1.4"/></svg>',
+  upv:   '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10l4.5-4.5 4.5 4.5"/></svg>',
+  downv: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6l4.5 4.5 4.5-4.5"/></svg>',
+  people:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="6" cy="5.6" r="2.3"/><path d="M1.8 13.4c.6-2.4 2.3-3.6 4.2-3.6s3.6 1.2 4.2 3.6"/><circle cx="11.4" cy="6.2" r="1.8"/><path d="M11.2 9.9c1.6 0 2.7.9 3.1 2.8"/></svg>',
   chat:  '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.2c0-1 .8-1.7 1.7-1.7h7.6c1 0 1.7.8 1.7 1.7v5c0 1-.8 1.7-1.7 1.7H7l-3 2.6v-2.6h0c-.9 0-1.5-.8-1.5-1.7z"/></svg>',
   globe: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="5.8"/><path d="M2.4 8h11.2M8 2.2c1.7 1.6 2.5 3.6 2.5 5.8S9.7 12.2 8 13.8M8 2.2C6.3 3.8 5.5 5.8 5.5 8s.8 4.2 2.5 5.8"/></svg>',
   link:  '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 9.2a2.6 2.6 0 0 0 3.7 0l2-2a2.6 2.6 0 0 0-3.7-3.7l-.8.8M9.2 6.8a2.6 2.6 0 0 0-3.7 0l-2 2a2.6 2.6 0 0 0 3.7 3.7l.8-.8"/></svg>',
@@ -2382,6 +2342,19 @@ function route(opts) {
   opts = opts || {};
   const y = window.scrollY;
   const hash = location.hash || "#/";
+  if (hash === "#/browse") {
+    View.pub = null; pubGen++;
+    renderBrowse();
+    window.scrollTo(0, opts.keepScroll ? y : 0);
+    return;
+  }
+  const um = hash.match(/^#\/u\/([a-z0-9_.-]{3,24})$/i);
+  if (um) {
+    View.pub = null; pubGen++;
+    renderProfile(um[1].toLowerCase());
+    window.scrollTo(0, opts.keepScroll ? y : 0);
+    return;
+  }
   const pm = hash.match(/^#\/u\/([a-z0-9_.-]{3,24})\/([A-Za-z0-9_-]{1,64})$/i);
   if (pm) {
     const key = pm[1].toLowerCase() + "/" + pm[2];
@@ -2511,19 +2484,18 @@ function renderHome() {
   Quick.stop();
   Ambient.release();
   if (bandIO) bandIO.disconnect();
-  View.listId = null; View.findQ = "";
+  View.listId = null; View.findQ = ""; View.eng = null;
   setChrome("studio");
   setAmbient(null);
   const app = document.getElementById("app");
   app.innerHTML = "";
-  app.appendChild(buildTopbar(true));
+  app.appendChild(buildTopbar("home"));
 
-  const hero = el("div", "home-hero");
-  hero.appendChild(el("div", "eyebrow", API.user ? API.user + "'s library" : "Your library"));
+  const hero = el("div", "home-hero compact");
+  hero.appendChild(el("div", "eyebrow", API.user ? API.user + "'s lists" : "Your lists"));
   const h1 = el("h1");
-  h1.innerHTML = 'Rank the things<br>you <em>love.</em>';
+  h1.innerHTML = 'Rank the things you <em>love.</em>';
   hero.appendChild(h1);
-  hero.appendChild(el("p", null, "Every list gets its own mood, and every entry dresses itself in the artwork and colors of the thing you're ranking. Drag into place, settle debates head-to-head, and discover what you've been missing."));
   if (state.lists.length) {
     const total = state.lists.reduce((n, l) => n + rankedCount(l), 0);
     const unr = state.lists.reduce((n, l) => n + l.items.length - rankedCount(l), 0);
@@ -2535,96 +2507,105 @@ function renderHome() {
   app.appendChild(hero);
 
   const grid = el("div", "card-grid");
-  state.lists.forEach((list, li) => {
-    const th = themeOf(list.theme);
-    const card = el("div", "list-card");
-    card.setAttribute("role", "link");
-    card.tabIndex = 0;
-    card.dataset.theme = th.id;
-    card.dataset.tone = th.tone;
-    const lead = list.items.find(it => !it.unranked && it.c1);
-    if (lead) card.style.setProperty("--lc", lead.c1);
-    card.style.animation = "rise .7s var(--spring) backwards";
-    card.style.animationDelay = (li * 60) + "ms";
-    card.setAttribute("aria-label", "Open list: " + (list.title || "Untitled"));
-    const open = () => { location.hash = "#/list/" + list.id; };
-    card.addEventListener("click", open);
-    card.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target === card) { e.preventDefault(); open(); } });
-
-    const arts = list.items.filter(it => it.img && !it.unranked).slice(0, 4);
-    if (arts.length) {
-      const strip = el("div", "card-art");
-      strip.style.gridTemplateColumns = "repeat(" + arts.length + ",1fr)";
-      for (const it of arts) {
-        const im = el("img");
-        im.src = it.img; im.alt = ""; im.loading = "lazy";
-        im.addEventListener("error", () => im.remove(), { once: true });
-        strip.appendChild(im);
-      }
-      card.appendChild(strip);
-    }
-    const tpl = TEMPLATES.find(t => t.id === list.template);
-    card.appendChild(el("div", "card-eyebrow", tpl ? tpl.label : "List"));
-    card.appendChild(el("h3", null, list.title || "Untitled list"));
-
-    const pv = el("div", "card-preview");
-    const top3 = list.items.filter(it => !it.unranked).slice(0, 3);
-    if (top3.length === 0) pv.appendChild(el("div", "pv", "No entries yet — No. 1 is up for grabs."));
-    else top3.forEach((it, i) => {
-      const row = el("div", "pv");
-      row.appendChild(el("b", null, String(i + 1)));
-      row.appendChild(el("span", null, it.title));
-      pv.appendChild(row);
-    });
-    card.appendChild(pv);
-
-    const rc = rankedCount(list), unr = list.items.length - rc;
-    const meta = el("div", "card-meta");
-    meta.appendChild(el("span", "card-count", rc + " ranked" + (unr ? " · " + unr + " unranked" : "")));
-    if (list.public && API.user) {
-      const talk = el("span", "card-talk");
-      talk.dataset.talk = API.user + "/" + list.id;
-      meta.appendChild(talk);
-    } else meta.appendChild(el("span", null, fmtDate(list.updatedAt)));
-    card.appendChild(meta);
-    if (list.public && API.user) {
-      const chip = el("span", "pub-chip");
-      chip.innerHTML = ICONS.globe + "<span>Public</span>";
-      card.appendChild(chip);
-    }
-
-    const del = el("button", "iconbtn danger card-del");
-    del.setAttribute("aria-label", "Delete list");
-    del.title = "Delete list";
-    del.innerHTML = ICONS.trash;
-    del.addEventListener("click", e => {
-      e.stopPropagation();
-      if (!confirm('Delete "' + (list.title || "Untitled") + '" and all ' + plural(list.items.length, "entry", "entries") + "?")) return;
-      History.push(null, "Deleted “" + (list.title || "Untitled") + "”");
-      state.lists = state.lists.filter(l => l.id !== list.id);
-      persist();
-      renderHome();
-      toast("List deleted", { action: { label: "Undo", fn: () => History.undo() }, ms: 8000 });
-    });
-    card.appendChild(del);
-    grid.appendChild(card);
-  });
-
+  state.lists.forEach((list, li) => grid.appendChild(ownListCard(list, li)));
   const add = el("button", "new-card");
   add.innerHTML = '<span class="plus">+</span><span>Start a new list</span>';
   add.addEventListener("click", openNewListModal);
   grid.appendChild(add);
   app.appendChild(grid);
-  if (API.mode === "supabase") app.appendChild(buildCommunity());
+  if (API.mode === "supabase") app.appendChild(buildTrendingStrip());
   app.appendChild(el("div", "app-ver", "ALL·TIMERS · " + APP_VERSION));
 }
 
-function buildTopbar(isHome) {
+function ownListCard(list, li) {
+  const th = themeOf(list.theme);
+  const card = el("div", "list-card");
+  card.setAttribute("role", "link");
+  card.tabIndex = 0;
+  card.dataset.theme = th.id;
+  card.dataset.tone = th.tone;
+  const lead = list.items.find(it => !it.unranked && it.c1);
+  if (lead) card.style.setProperty("--lc", lead.c1);
+  card.style.animation = "rise .7s var(--spring) backwards";
+  card.style.animationDelay = (li * 60) + "ms";
+  card.setAttribute("aria-label", "Open list: " + (list.title || "Untitled"));
+  const open = () => { location.hash = "#/list/" + list.id; };
+  card.addEventListener("click", open);
+  card.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target === card) { e.preventDefault(); open(); } });
+  const arts = list.items.filter(it => it.img && !it.unranked).slice(0, 4);
+  if (arts.length) {
+    const strip = el("div", "card-art");
+    strip.style.gridTemplateColumns = "repeat(" + arts.length + ",1fr)";
+    for (const it of arts) {
+      const im = el("img");
+      im.src = it.img; im.alt = ""; im.loading = "lazy";
+      im.addEventListener("error", () => im.remove(), { once: true });
+      strip.appendChild(im);
+    }
+    card.appendChild(strip);
+  }
+  const tpl = TEMPLATES.find(t => t.id === list.template);
+  card.appendChild(el("div", "card-eyebrow", tpl ? tpl.label : "List"));
+  card.appendChild(el("h3", null, list.title || "Untitled list"));
+  const pv = el("div", "card-preview");
+  const top3 = list.items.filter(it => !it.unranked).slice(0, 3);
+  if (top3.length === 0) pv.appendChild(el("div", "pv", list.items.length ? "Nothing ranked yet." : "Empty — No. 1 is up for grabs."));
+  else top3.forEach((it, i) => {
+    const row = el("div", "pv");
+    row.appendChild(el("b", null, String(i + 1)));
+    row.appendChild(el("span", null, it.title));
+    pv.appendChild(row);
+  });
+  card.appendChild(pv);
+  const rc = rankedCount(list), unr = list.items.length - rc;
+  const meta = el("div", "card-meta");
+  meta.appendChild(el("span", "card-count", rc + " ranked" + (unr ? " · " + unr + " unranked" : "")));
+  if (list.public && API.user) {
+    const talk = el("span", "card-talk");
+    talk.dataset.talk = API.user + "/" + list.id;
+    meta.appendChild(talk);
+  } else meta.appendChild(el("span", null, fmtDate(list.updatedAt)));
+  card.appendChild(meta);
+  if (list.public && API.user) {
+    const chip = el("span", "pub-chip");
+    chip.innerHTML = ICONS.globe + "<span>Public</span>";
+    card.appendChild(chip);
+  }
+  const del = el("button", "iconbtn danger card-del");
+  del.setAttribute("aria-label", "Delete list");
+  del.title = "Delete list";
+  del.innerHTML = ICONS.trash;
+  del.addEventListener("click", e => {
+    e.stopPropagation();
+    if (!confirm('Delete "' + (list.title || "Untitled") + '" and all ' + plural(list.items.length, "entry", "entries") + "?")) return;
+    History.push(null, "Deleted “" + (list.title || "Untitled") + "”");
+    state.lists = state.lists.filter(l => l.id !== list.id);
+    persist();
+    renderHome();
+    toast("List deleted", { action: { label: "Undo", fn: () => History.undo() }, ms: 8000 });
+  });
+  card.appendChild(del);
+  return card;
+}
+
+function buildTopbar(active) {
+  const isHome = active === true || active === "home";
   const bar = el("div", "topbar");
+  const left = el("div", "topbar-left");
   const mark = el("a", "wordmark");
   mark.href = "#/";
   mark.innerHTML = '<span class="mark">1</span><span>All<span class="dot">·</span>Timers</span>';
-  bar.appendChild(mark);
+  left.appendChild(mark);
+  if (API.mode === "supabase") {
+    const nav = el("nav", "mainnav");
+    for (const [key, href, label] of [["home", "#/", "My lists"], ["browse", "#/browse", "Browse"]]) {
+      const a = el("a", "nav-link" + ((key === "home" ? isHome : active === key) ? " active" : ""), label);
+      a.href = href;
+      nav.appendChild(a);
+    }
+    left.appendChild(nav);
+  }
+  bar.appendChild(left);
   const actions = el("div", "topbar-actions");
   if (API.available) {
     if (API.user) {
@@ -2644,9 +2625,9 @@ function buildTopbar(isHome) {
     }
   }
   if (isHome) {
-    const imp = el("button", "btn btn-ghost", "Import");
+    const imp = el("button", "btn btn-ghost hide-sm", "Import");
     imp.addEventListener("click", importJSON);
-    const exp = el("button", "btn btn-ghost", "Export");
+    const exp = el("button", "btn btn-ghost hide-sm", "Export");
     exp.addEventListener("click", exportJSON);
     const nw = el("button", "btn btn-accent", "New list");
     nw.addEventListener("click", openNewListModal);
@@ -2684,6 +2665,7 @@ const USER_RE = /^[a-z0-9_.-]{3,24}$/;
 function isUntouchedSeed(s) {
   if (!s || !s.lists || s.lists.length !== 1) return !s || !s.lists || !s.lists.length;
   const l = s.lists[0];
+  if (l.template === "tv-shows" && !l.items.length) return true;   // the blank starter
   const seed = ["the wire", "the sopranos", "breaking bad", "mad men", "twin peaks"];
   return l.template === "tv-shows" && l.items.length === 5 && l.items.every((it, i) => normTitle(it.title) === seed[i]);
 }
@@ -3033,7 +3015,7 @@ function openChangePassword() {
 
 /* right after signing up/in: straight to ranking */
 function jumpIn() {
-  if (/^#\/u\//.test(location.hash)) { route(); return; }
+  if (/^#\/(u\/|browse)/.test(location.hash)) { route(); return; }
   if (!state.lists.length) { location.hash = "#/"; route(); openNewListModal(); return; }
   if (state.lists.length === 1) {
     const target = "#/list/" + state.lists[0].id;
@@ -3188,23 +3170,42 @@ function plainPaste(e) {
 function renderList(id, opts) {
   opts = opts || {};
   const list = getList(id);
-  View.listId = list.id; View.findQ = "";
+  View.listId = list.id; View.findQ = ""; View.pub = null; View.eng = null;
   setChrome(list.theme, list.title);
   const app = document.getElementById("app");
   app.innerHTML = "";
-  app.appendChild(buildTopbar(false));
+  const tpl = TEMPLATES.find(t => t.id === list.template) || TEMPLATES[TEMPLATES.length - 1];
+  const ol = el("ol", "rank-list");
+  ol.id = "rankList";
+  ol.dataset.listId = list.id;
 
-  const back = el("a", "backlink");
+  /* one slim bar: back · search-or-add · share · options. Nothing else floats. */
+  const bar = el("div", "appbar");
+  const back = el("a", "iconbtn ab-back");
   back.href = "#/";
-  back.innerHTML = ICONS.back + "<span>All lists</span>";
-  app.appendChild(back);
+  back.innerHTML = ICONS.back;
+  back.setAttribute("aria-label", "All lists");
+  back.title = "All lists";
+  const share = el("button", "btn ab-share" + (list.public ? " on" : ""));
+  share.type = "button";
+  share.innerHTML = (list.public ? ICONS.globe : ICONS.lock) + "<span>" + (list.public ? "Public" : "Share") + "</span>";
+  share.title = list.public ? "Public — tap for link & settings" : "Private — tap to share";
+  share.addEventListener("click", () => openShareSheet(list));
+  bar.append(back, buildSearchAdd(list, tpl, ol, bar));
+  if (API.user && API.available) {   // a quiet dot: green = saved to your account
+    const holder = el("span", "ab-sync");
+    const sy = el("span", "sync");
+    paintSync(sy);
+    holder.appendChild(sy);
+    bar.appendChild(holder);
+  }
+  bar.append(share, buildListOptions(list, ol));
+  app.appendChild(bar);
 
   const head = el("div", "list-head");
-  const tpl = TEMPLATES.find(t => t.id === list.template) || TEMPLATES[TEMPLATES.length - 1];
   const eyebrow = el("div", "eyebrow");
   eyebrow.id = "listCount";
   head.appendChild(eyebrow);
-
   const title = el("h1", "list-title", list.title);
   title.contentEditable = "true";
   title.spellcheck = false;
@@ -3217,7 +3218,6 @@ function renderList(id, opts) {
   title.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); title.blur(); } });
   title.addEventListener("paste", plainPaste);
   head.appendChild(title);
-
   const sub = el("div", "list-sub", list.subtitle);
   sub.contentEditable = "true";
   sub.spellcheck = false;
@@ -3230,67 +3230,82 @@ function renderList(id, opts) {
   sub.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); sub.blur(); } });
   sub.addEventListener("paste", plainPaste);
   head.appendChild(sub);
-  head.appendChild(buildShareRow(list));
+  const engLine = el("div", "eng-line");
+  head.appendChild(engLine);
   app.appendChild(head);
 
-  /* toolbar (frosted, sticky) */
-  const bar = el("div", "list-toolbar");
-  const sw = el("div", "swatches");
-  for (const th of THEMES) {
-    const s = el("button", "swatch" + (th.id === list.theme ? " active" : ""));
-    s.title = th.label;
-    s.setAttribute("aria-label", "Theme: " + th.label);
-    s.style.background = swatchBg(th);
-    s.addEventListener("click", () => {
-      list.theme = th.id;
-      persist(list);
-      setChrome(th.id, list.title);
-      sw.querySelectorAll(".swatch").forEach(x => x.classList.remove("active"));
-      s.classList.add("active");
-    });
-    sw.appendChild(s);
-  }
-  bar.appendChild(sw);
-
-  const right = el("div", "toolbar-right");
-  const find = el("label", "find");
-  find.innerHTML = ICONS.search;
-  const fi = el("input");
-  fi.type = "search"; fi.placeholder = "Find in this list"; fi.autocomplete = "off";
-  fi.setAttribute("aria-label", "Find in list");
-  const fc = el("span", "find-count");
-  find.append(fi, fc);
-  // "find in list" lives at the bottom; the top is for adding things
-  const findWrap = el("div", "find-wrap");
-  findWrap.appendChild(find);
-
-  let findIdx = -1;
-  function runFind(advance) {
-    const q = normTitle(fi.value);
-    View.findQ = q;
-    const hits = q ? list.items.map((it, i) => itemMatches(it, q) ? i : -1).filter(i => i >= 0) : [];
-    ol.classList.toggle("finding", !!q && hits.length > 0);
-    ol.querySelectorAll(".rank-row").forEach(r => {
-      const it = list.items.find(x => x.id === r.dataset.id);
-      r.classList.toggle("find-hit", !!q && !!it && itemMatches(it, q));
-    });
-    if (!q) { fc.textContent = ""; findIdx = -1; return; }
-    if (!hits.length) { fc.textContent = "none"; findIdx = -1; return; }
-    findIdx = advance ? (findIdx + 1) % hits.length : 0;
-    fc.textContent = (findIdx + 1) + "/" + hits.length;
-    const row = rowEl(ol, list.items[hits[findIdx]].id);
-    if (row) { if (row.scrollIntoView) row.scrollIntoView({ block: "center", behavior: "smooth" }); flashRow(row); }
-  }
-  fi.addEventListener("input", debounce(() => runFind(false), 140));
-  fi.addEventListener("keydown", e => {
-    if (e.key === "Enter") { e.preventDefault(); runFind(true); }
-    else if (e.key === "Escape") { e.preventDefault(); fi.value = ""; runFind(false); fi.blur(); }
+  const rankPane = el("div", "pane");
+  rankPane.appendChild(ol);
+  const talkPane = el("div", "pane");
+  const boardSlot = el("div", "board-slot");
+  talkPane.appendChild(boardSlot);
+  const tabs = buildTabs([["rank", "Ranking"], ["talk", "Talk"]], View.tabs[list.id] || "rank", key => {
+    View.tabs[list.id] = key;
+    rankPane.hidden = key !== "rank";
+    talkPane.hidden = key !== "talk";
+    if (key === "rank") Quick.start(list); else Quick.stop();
+    if (key === "talk") refreshBoards();
   });
+  app.append(tabs.el, rankPane, talkPane);
+  drawRows(list, ol, { intro: !opts.quiet });
+  paintOwnBoard(list, boardSlot);
+  tabs.select(View.tabs[list.id] || "rank");
 
-  /* one labeled Options menu instead of a row of mystery icons */
+  const pf = el("div", "print-footer");
+  pf.innerHTML = "<span>ALL·TIMERS</span><span>" + escapeHTML(list.title) + " · " + fmtDate(Date.now()) + "</span>";
+  app.appendChild(pf);
+
+  autoEnrich(list);
+  Ambient.release();
+  Activity.prime(list);
+  if (!list.items.length && !opts.quiet) setTimeout(() => { const a = document.querySelector(".add-title-input"); if (a && !matchMedia("(hover:none)").matches) a.focus(); }, 300);
+
+  // what people think of it (public lists only)
+  if (API.mode === "supabase" && API.user && list.public) {
+    API.engagement(API.user, list.id).then(e => {
+      if (!e || View.listId !== list.id) return;
+      View.eng = e;
+      paintEngLine(engLine, API.user, list.id, e, false);
+      tabs.count("talk", e.comments || 0);
+      drawRows(getList(list.id), ol);
+    }).catch(() => { });
+  }
+}
+
+/* tabs: [[key, label], …]; returns { el, select(key), count(key, n) } */
+function buildTabs(defs, initial, onChange) {
+  const wrap = el("div", "tabs");
+  wrap.setAttribute("role", "tablist");
+  const btns = new Map();
+  let cur = null;
+  for (const [key, label] of defs) {
+    const b = el("button", "tab");
+    b.type = "button";
+    b.setAttribute("role", "tab");
+    b.dataset.tab = key;
+    b.appendChild(el("span", null, label));
+    const c = el("span", "tab-count");
+    b.appendChild(c);
+    b.addEventListener("click", () => select(key));
+    btns.set(key, b);
+    wrap.appendChild(b);
+  }
+  function select(key) {
+    if (!btns.has(key)) key = defs[0][0];
+    for (const [k, b] of btns) { b.classList.toggle("active", k === key); b.setAttribute("aria-selected", k === key ? "true" : "false"); }
+    if (cur !== key) { cur = key; onChange(key); }
+  }
+  return { el: wrap, select, count(key, n) { const b = btns.get(key); if (b) b.querySelector(".tab-count").textContent = n ? String(n) : ""; } };
+}
+
+/* everything that used to crowd the page lives in one menu */
+function buildListOptions(list, ol) {
   const optWrap = el("div", "opt-wrap");
-  const optBtn = el("button", "btn opt-btn");
-  optBtn.innerHTML = ICONS.sliders + "<span>Options</span>";
+  const optBtn = el("button", "iconbtn ab-more");
+  optBtn.type = "button";
+  optBtn.innerHTML = ICONS.dots;
+  optBtn.title = "Options";
+  optBtn.setAttribute("aria-label", "Options");
   optBtn.setAttribute("aria-haspopup", "menu");
   optBtn.setAttribute("aria-expanded", "false");
   optWrap.appendChild(optBtn);
@@ -3306,6 +3321,24 @@ function renderList(id, opts) {
     if (menu) { closeMenu(); return; }
     menu = el("div", "opt-menu");
     menu.setAttribute("role", "menu");
+    const sw = el("div", "opt-swatches");
+    sw.appendChild(el("span", "lbl", "Theme"));
+    for (const th of THEMES) {
+      const b = el("button", "swatch" + (th.id === list.theme ? " active" : ""));
+      b.type = "button";
+      b.title = th.label;
+      b.setAttribute("aria-label", "Theme: " + th.label);
+      b.style.background = swatchBg(th);
+      b.addEventListener("click", () => {
+        list.theme = th.id;
+        persist(list);
+        setChrome(th.id, list.title);
+        sw.querySelectorAll(".swatch").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+      });
+      sw.appendChild(b);
+    }
+    menu.appendChild(sw);
     const item = (icon, label, fn, on) => {
       const b = el("button", "opt-item");
       b.setAttribute("role", on === undefined ? "menuitem" : "menuitemcheckbox");
@@ -3343,30 +3376,21 @@ function renderList(id, opts) {
     setTimeout(() => document.addEventListener("pointerdown", outside, true), 0);
   });
   optBtn.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
-  right.appendChild(optWrap);
-  bar.appendChild(right);
-  app.appendChild(bar);
+  return optWrap;
+}
 
-  const ol = el("ol", "rank-list");
-  ol.id = "rankList";
-  ol.dataset.listId = list.id;
-  app.appendChild(buildAddBar(list, tpl, ol));
-  app.appendChild(ol);
-  drawRows(list, ol, { intro: !opts.quiet });
-
-  if (isTv(list)) app.appendChild(buildDiscover(list, ol));
-  const boardSlot = el("div", "board-slot");
-  app.appendChild(boardSlot);
-  paintOwnBoard(list, boardSlot);
-  if (list.items.length) app.appendChild(findWrap);
-
-  const pf = el("div", "print-footer");
-  pf.innerHTML = "<span>ALL·TIMERS</span><span>" + escapeHTML(list.title) + " · " + fmtDate(Date.now()) + "</span>";
-  app.appendChild(pf);
-
-  autoEnrich(list);
-  Ambient.release();
-  Quick.start(list);
+function openShareSheet(list) {
+  const m = makeModal("sheet share-sheet");
+  const md = m.modal;
+  md.appendChild(el("h2", null, "Share this list"));
+  md.appendChild(el("p", "share-txt", "A public list can be opened by its link and found under Browse. People can react to it, vote a pick too high or too low, add your picks to their own lists, follow you, and comment. It isn't pushed onto anyone's home page; only lists that get real engagement show up there, as Trending."));
+  md.appendChild(buildShareRow(list));
+  const done = el("button", "btn btn-accent share-done", "Done");
+  done.type = "button";
+  done.addEventListener("click", () => m.close());
+  md.appendChild(done);
+  const was = !!list.public;
+  m.onClose = () => { if (!!list.public !== was && getList(list.id) && View.listId === list.id) renderList(list.id, { quiet: true }); };
 }
 
 function listAsText(list) {
@@ -3408,416 +3432,148 @@ function markTried(list, ref) {
 }
 
 /* ============================================================
-   DISCOVER — "Have you seen…?" as a swipeable card deck.
-   One big card at a time: swipe right (or tap "Seen it") and it
-   lands on your Unranked shelf; swipe left (or "Haven't seen") and
-   it's gone for good; Skip sends it to the back of the deck.
+   SEARCH OR ADD — one box: finds what's already on your list and
+   adds new things (with artwork) in the same breath.
    ============================================================ */
-function buildDiscover(list, ol) {
-  const sec = el("section", "discover" + (list.discoverHidden ? " collapsed" : ""));
-  const head = el("div", "disc-head");
-  const h3 = el("h3");
-  h3.innerHTML = "Have you <em>seen…?</em>";
-  const count = el("span", "disc-count");
-  const tog = el("button", "btn btn-ghost disc-tog");
-  const paintTog = () => { tog.textContent = list.discoverHidden ? "Show" : "Hide"; };
-  paintTog();
-  tog.addEventListener("click", () => {
-    list.discoverHidden = !list.discoverHidden;
-    persist(list);
-    sec.classList.toggle("collapsed", !!list.discoverHidden);
-    paintTog();
-    if (!list.discoverHidden) boot();
-  });
-  const flashSlot = el("span");
-  head.append(h3, count, flashSlot, tog);
-  sec.appendChild(head);
-  const flashNote = text => {
-    flashSlot.innerHTML = "";
-    const f = el("span", "disc-flash");
-    f.innerHTML = ICONS.check + "<span></span>";
-    f.lastChild.textContent = text;
-    flashSlot.appendChild(f);
-    setTimeout(() => { if (f.parentNode) f.remove(); }, 2500);
-  };
-
-  const body = el("div", "disc-body");
-  const sub = el("p", "disc-sub", "Picked from the real creators and cast of the shows on your list. Swipe right if you've seen it — it goes on your Unranked shelf to place later. Swipe left if you haven't.");
-  body.appendChild(sub);
-  // how often each suggestion has been put in front of you without an answer
-  const SEENK = "alltimers.recseen." + list.id;
-  let shownMap = {};
-  try { shownMap = JSON.parse(localStorage.getItem(SEENK) || "{}") || {}; } catch { shownMap = {}; }
-  const shownNow = new Set();
-  const markShown = id => {
-    if (shownNow.has(id)) return;
-    shownNow.add(id);
-    shownMap[id] = (shownMap[id] || 0) + 1;
-    const ks = Object.keys(shownMap);
-    if (ks.length > 400) delete shownMap[ks[0]];
-    try { localStorage.setItem(SEENK, JSON.stringify(shownMap)); } catch { }
-  };
-  const fresher = c => c.score * Math.pow(.72, shownMap[c.show.id] || 0);
-  const deck = el("div", "deck");
-  deck.setAttribute("aria-live", "polite");
-  const actions = el("div", "deck-actions");
-  const noBtn = el("button", "deck-btn no");
-  noBtn.innerHTML = ICONS.x + "<span>Haven't seen</span>";
-  const skipBtn = el("button", "deck-btn skip", "Skip");
-  const yesBtn = el("button", "deck-btn yes");
-  yesBtn.innerHTML = ICONS.check + "<span>Seen it</span>";
-  actions.append(noBtn, skipBtn, yesBtn);
-  body.append(deck, actions);
-  sec.appendChild(body);
-
-  let queue = [];
-  const answered = new Set(), skipped = new Set();
-  const nodes = new Map();
-  let started = false, done = false, busy = false;
-
-  function cardFor(c) {
-    const s = c.show;
-    const card = el("div", "deck-card");
-    const art = el("div", "deck-art");
-    if (s.imgHi || s.img) {
-      const im = el("img");
-      im.src = s.imgHi || s.img; im.alt = ""; im.draggable = false;
-      im.addEventListener("error", () => im.remove(), { once: true });
-      art.appendChild(im);
-    }
-    const info = el("div", "deck-info");
-    info.appendChild(el("div", "deck-why", c.reasons[0]));
-    info.appendChild(el("div", "deck-name", s.name));
-    if (s.note) info.appendChild(el("div", "deck-meta", s.note));
-    if (c.reasons.length > 1) info.appendChild(el("div", "deck-more", "Also: " + c.reasons.slice(1, 3).join(" · ")));
-    card.append(art, info, el("div", "stamp yes", "Seen it"), el("div", "stamp no", "Nope"));
-    bindSwipe(card);
-    // light the card with its own poster's colors
-    if (s.img || s.imgHi) Media.probe(s.img || s.imgHi, s.name).then(p => {
-      if (!p || !p.c1) return;
-      card._pal = p;
-      card.style.setProperty("--c1", p.c1);
-      card.style.setProperty("--c2", p.c2 || p.c1);
-      card.classList.add("lit");
-      if (card.dataset.depth === "0") deckGlow(p);
-    });
-    return card;
-  }
-
-  function render() {
-    const top = queue.slice(0, 3);
-    count.textContent = queue.length ? plural(queue.length, "suggestion") + (done ? "" : "…") : "";
-    for (const [id, n] of nodes) if (!top.some(c => c.show.id === id)) { n.remove(); nodes.delete(id); }
-    top.forEach((c, depth) => {
-      let n = nodes.get(c.show.id);
-      if (!n) {
-        n = cardFor(c);
-        nodes.set(c.show.id, n);
-        n.classList.add("enter");
-        deck.appendChild(n);
-        void n.offsetWidth;
-        requestAnimationFrame(() => n.classList.remove("enter"));
-      }
-      n.dataset.depth = depth;
-      n.style.zIndex = String(10 - depth);
-      if (depth === 0) markShown(c.show.id);
-      if (depth === 0 && n._pal) deckGlow(n._pal);
-      if (!n.classList.contains("grabbing")) n.style.transform = "";
-    });
-    let empty = deck.querySelector(".deck-empty");
-    if (!top.length) {
-      const msg = done
-        ? (list.items.length ? "That's everyone for now — nothing new to suggest." : "Add a few shows you love and suggestions appear here.")
-        : "Finding shows you might have missed…";
-      if (!empty) { empty = el("div", "deck-empty"); deck.appendChild(empty); }
-      empty.textContent = msg;
-      deck.classList.toggle("loading", !done);
-    } else {
-      if (empty) empty.remove();
-      deck.classList.remove("loading");
-    }
-    [noBtn, skipBtn, yesBtn].forEach(b => { b.disabled = !top.length; });
-    skipBtn.disabled = queue.length < 2;
-  }
-
-  function deckGlow(p) {
-    deck.style.setProperty("--dc1", p.c1);
-    deck.style.setProperty("--dc2", p.c2 || p.c1);
-  }
-
-  function bindSwipe(card) {
-    let sx = 0, sy = 0, dx = 0, dy = 0, pid = null, axis = null;
-    card.addEventListener("pointerdown", e => {
-      if (busy || card.dataset.depth !== "0") return;
-      if (e.pointerType === "mouse" && e.button !== 0) return;
-      pid = e.pointerId; sx = e.clientX; sy = e.clientY; dx = dy = 0; axis = null; card._t = e.timeStamp;
-    });
-    card.addEventListener("pointermove", e => {
-      if (e.pointerId !== pid) return;
-      const mx = e.clientX - sx, my = e.clientY - sy;
-      if (axis === null) {
-        if (Math.abs(mx) < 7 && Math.abs(my) < 7) return;
-        axis = Math.abs(mx) > Math.abs(my) ? "x" : "y";
-        if (axis === "y") { pid = null; return; }   // vertical: let the page scroll
-        try { card.setPointerCapture(pid); } catch { }
-        card.classList.add("grabbing");
-      }
-      dx = mx; dy = my;
-      card.style.transform = "translate3d(" + dx + "px," + (dy * .12) + "px,0) rotate(" + (dx / 22) + "deg)";
-      card.style.setProperty("--yes", Math.max(0, Math.min(1, dx / 100)).toFixed(2));
-      card.style.setProperty("--no", Math.max(0, Math.min(1, -dx / 100)).toFixed(2));
-    });
-    const release = e => {
-      if (e.pointerId !== pid) return;
-      pid = null;
-      if (axis !== "x") return;
-      card.classList.remove("grabbing");
-      const fast = Math.abs(dx) > 60 && e.timeStamp - (card._t || 0) < 250;
-      if (dx > 110 || (fast && dx > 0)) decide("yes");
-      else if (dx < -110 || (fast && dx < 0)) decide("no");
-      else {
-        card.style.transform = "";
-        card.style.setProperty("--yes", 0);
-        card.style.setProperty("--no", 0);
-      }
-    };
-    card.addEventListener("pointerup", release);
-    card.addEventListener("pointercancel", release);
-  }
-
-  function decide(kind) {
-    if (busy || !queue.length) return;
-    busy = true;
-    const c = queue.shift();
-    const card = nodes.get(c.show.id);
-    nodes.delete(c.show.id);
-    if (card) {
-      card.classList.remove("grabbing");
-      card.classList.add("leaving");
-      card.style.setProperty("--yes", kind === "yes" ? 1 : 0);
-      card.style.setProperty("--no", kind === "no" ? 1 : 0);
-      const dir = kind === "yes" ? 1 : kind === "no" ? -1 : 0;
-      card.style.transform = dir
-        ? "translate3d(" + (dir * 125) + "%, -6%, 0) rotate(" + (dir * 14) + "deg)"
-        : "translate3d(0, 40px, 0) scale(.88)";
-      card.style.opacity = "0";
-      setTimeout(() => card.remove(), 450);
-    }
-    if (kind === "skip") { skipped.add(c.show.id); queue.push(c); }
-    else answered.add(c.show.id);
-    if (kind === "yes") seen(c.show);
-    if (kind === "no") {
-      list.dismissed = (list.dismissed || []).concat(c.show.id).slice(-500);
-      persist(list);
-    }
-    vibrate(8);
-    setTimeout(() => {
-      busy = false;
-      render();
-      if (queued) { const k = queued; queued = null; decide(k); }
-    }, 180);
-  }
-
-  function seen(s) {
-    const item = { id: uid(), title: s.name, note: s.note, noteAuto: true, unranked: true, tvmazeId: s.id };
-    History.push(list, "Added “" + s.name + "” to Unranked");
-    list.items.push(item);
-    normalize(list);
-    persist(list);
-    drawRows(list, ol);
-    Sound.pop();
-    applyMedia(list, item, { id: s.id, name: s.name, img: s.img, imgHi: s.imgHi, note: s.note, source: "TVMaze" });
-    flashNote(s.name + " → Unranked");
-  }
-
-  /* answer on pointerup so a fast second tap is never lost to Safari's
-     double-tap handling, and queue a tap that lands mid-animation */
-  let queued = null;
-  const tapBtn = (btn, kind) => {
-    let downAt = 0;
-    btn.addEventListener("pointerdown", () => { downAt = Date.now(); });
-    btn.addEventListener("pointerup", e => {
-      if (btn.disabled || Date.now() - downAt > 800) return;
-      e.preventDefault();
-      btn._handled = Date.now();
-      fire(kind);
-    });
-    btn.addEventListener("click", () => {
-      if (btn._handled && Date.now() - btn._handled < 600) return; // already handled on pointerup
-      fire(kind);
-    });
-  };
-  const fire = kind => { if (busy) { queued = kind; return; } decide(kind); };
-  tapBtn(noBtn, "no");
-  tapBtn(yesBtn, "yes");
-  tapBtn(skipBtn, "skip");
-  sec.addEventListener("keydown", e => {
-    if (e.target.closest("input")) return;
-    if (e.key === "ArrowRight") { e.preventDefault(); decide("yes"); }
-    else if (e.key === "ArrowLeft") { e.preventDefault(); decide("no"); }
-  });
-
-  function onRecs(cands, isDone, nSeeds) {
-    if (View.listId !== list.id) return;
-    done = isDone;
-    if (nSeeds) sub.textContent = "Picked from the real creators and cast of " + plural(nSeeds, "show") +
-      " on your list — the higher you rank a show, the more it counts. Swipe right if you've seen it (it goes on your Unranked shelf), left if you haven't.";
-    const have = new Set(list.items.map(it => it.tvmazeId).filter(Boolean));
-    const haveNames = new Set(list.items.map(it => normTitle(it.title)));
-    const dismissed = new Set(list.dismissed || []);
-    if (isDone === false && !cands.length && queue.length) return;
-    const fresh = cands.filter(c => !answered.has(c.show.id) && !have.has(c.show.id) &&
-      !haveNames.has(normTitle(c.show.name)) && !dismissed.has(c.show.id));
-    // the three cards on screen stay put; everything behind them re-sorts
-    // only the card in your hand stays put; everything behind it follows the latest list
-    const keep = queue.slice(0, 1).map(c => c.show.id).filter(id => fresh.some(c => c.show.id === id) || skipped.has(id));
-    const front = keep.map(id => fresh.find(c => c.show.id === id) || queue.find(c => c.show.id === id)).filter(Boolean);
-    const rest = fresh.filter(c => !keep.includes(c.show.id)).sort((a, b) => fresher(b) - fresher(a));
-    queue = front.concat(rest.filter(c => !skipped.has(c.show.id)), rest.filter(c => skipped.has(c.show.id)));
-    render();
-  }
-
-  function boot() {
-    if (started || list.discoverHidden) return;
-    started = true;
-    render();
-    if (!list.items.length) { done = true; render(); return; }
-    Recs.start(list, (c, d, n) => { if (document.contains(sec)) onRecs(c, d, n); });
-  }
-  setTimeout(boot, 900);
-  return sec;
-}
-
-/* ============================================================
-   ADD BAR — live suggestions, add modes
-   ============================================================ */
-function buildAddBar(list, tpl, ol) {
-  const wrap = el("div", "add-wrap");
-  const add = el("div", "add-bar");
-  const fields = el("div", "add-fields");
-
+function buildSearchAdd(list, tpl, ol, host) {
+  const wrap = el("label", "sa-box");
+  wrap.innerHTML = ICONS.search;
   const ti = el("input", "add-title-input");
   ti.type = "text"; ti.maxLength = 200;
-  ti.placeholder = tpl.ph;
+  ti.placeholder = isTv(list) ? "Search or add a show" : "Search or add";
   ti.autocomplete = "off";
-  ti.setAttribute("aria-label", "New entry title");
+  ti.enterKeyHint = "go";
+  ti.setAttribute("aria-label", "Search your list or add something new");
   ti.setAttribute("aria-autocomplete", "list");
-  const ni = el("input", "add-note-input");
-  ni.type = "text"; ni.maxLength = 300;
-  ni.placeholder = tpl.phNote;
-  ni.setAttribute("aria-label", "New entry note");
-  fields.append(ti, ni);
-  const go = el("button", "btn btn-accent", "Add");
-  go.setAttribute("aria-label", "Add to list");
+  const clr = el("button", "iconbtn sa-clear");
+  clr.type = "button";
+  clr.innerHTML = ICONS.x;
+  clr.setAttribute("aria-label", "Clear");
+  clr.hidden = true;
+  wrap.append(ti, clr);
 
-  /* where new entries go */
-  const foot = el("div", "add-foot");
-  const modeWrap = el("div", "add-mode");
-  modeWrap.appendChild(el("span", null, "Add to"));
-  const seg = el("div", "seg");
-  const MODES = [["bottom", "Bottom", ICONS.bottom, "Add at the bottom of the ranking"],
-                 ["unranked", "Unranked", ICONS.shelf, "Add to the Unranked shelf to place later"],
-                 ["duel", "Matchup", ICONS.bolt, "Place each new entry by picking winners head-to-head"]];
-  const paintModes = () => seg.querySelectorAll(".seg-btn").forEach(b => {
-    const on = b.dataset.mode === (list.addMode || "bottom");
-    b.classList.toggle("active", on);
-    b.setAttribute("aria-pressed", on ? "true" : "false");
-  });
-  for (const [id, label, icon, tip] of MODES) {
-    const b = el("button", "seg-btn");
-    b.type = "button"; b.dataset.mode = id; b.title = tip;
-    b.innerHTML = icon + "<span>" + label + "</span>";
-    b.addEventListener("click", () => { list.addMode = id; persist(list); paintModes(); ti.focus(); });
-    seg.appendChild(b);
+  let panel = null, selIdx = -1, reqToken = 0, dupArmed = "", remote = [], remoteStatus = "", busy = false;
+
+  function highlight(q) {
+    View.findQ = q;
+    const any = !!q && list.items.some(it => itemMatches(it, q));
+    ol.classList.toggle("finding", any);
+    ol.querySelectorAll(".rank-row").forEach(r => {
+      const it = list.items.find(x => x.id === r.dataset.id);
+      r.classList.toggle("find-hit", any && !!it && itemMatches(it, q));
+    });
   }
-  paintModes();
-  modeWrap.appendChild(seg);
-  foot.append(modeWrap);
-  add.append(fields, go, foot);
-  wrap.appendChild(add);
-
-  let panel = null, pending = null, selIdx = -1, reqToken = 0, dupArmed = "";
-
   function closePanel() {
     if (panel) { panel.remove(); panel = null; }
     selIdx = -1;
     ti.setAttribute("aria-expanded", "false");
   }
-  function renderPanel(results, status, busy) {
+  function option(cls, artSrc, name, sub, badge, onPick) {
+    const b = el("button", "sugg " + cls);
+    b.type = "button";
+    b.setAttribute("role", "option");
+    const art = el("div", "s-art");
+    if (artSrc) {
+      const im = el("img"); im.src = artSrc; im.alt = ""; im.loading = "lazy";
+      im.addEventListener("error", () => { im.remove(); art.innerHTML = ICONS.photo; }, { once: true });
+      art.appendChild(im);
+    } else art.innerHTML = cls === "s-typed" ? ICONS.plus : ICONS.photo;
+    const mid = el("div");
+    mid.appendChild(el("div", "s-name", name));
+    if (sub) mid.appendChild(el("div", "s-sub", sub));
+    b.append(art, mid);
+    if (badge) b.appendChild(badge);
+    b.addEventListener("mousedown", e => e.preventDefault());
+    b.addEventListener("click", onPick);
+    return b;
+  }
+  function render() {
+    const q = ti.value.trim();
+    if (!q) { closePanel(); return; }
     const hadSel = selIdx;
     if (panel) panel.remove();
-    panel = null;
-    if (!results.length && !status) { ti.setAttribute("aria-expanded", "false"); return; }
-    panel = el("div", "sugg-panel");
+    panel = el("div", "sugg-panel sa-panel");
     panel.setAttribute("role", "listbox");
-    results.forEach(r => {
-      const b = el("button", "sugg");
-      b.type = "button";
-      b.setAttribute("role", "option");
-      const art = el("div", "s-art");
-      if (r.img) {
-        const im = el("img"); im.src = r.img; im.alt = ""; im.loading = "lazy";
-        im.addEventListener("error", () => { im.remove(); art.innerHTML = ICONS.photo; }, { once: true });
-        art.appendChild(im);
-      } else art.innerHTML = ICONS.photo;
-      const mid = el("div");
-      mid.appendChild(el("div", "s-name", r.name));
-      if (r.sub) mid.appendChild(el("div", "s-sub", r.sub));
-      const at = list.items.findIndex(it => (r.id && it.tvmazeId === r.id) || normTitle(it.title) === normTitle(r.name));
-      const rc = rankedCount(list);
-      const src = at >= 0 ? el("span", "s-src s-have", at < rc ? "Ranked #" + (at + 1) : "Unranked") : el("span", "s-src", r.source);
-      b.append(art, mid, src);
-      b.addEventListener("mousedown", e => e.preventDefault());
-      b.addEventListener("click", () => pickSuggestion(r));
-      panel.appendChild(b);
-    });
-    if (status) {
+    const nq = normTitle(q);
+    const rc = rankedCount(list);
+    const mine = nq ? list.items.map((it, i) => ({ it, i })).filter(x => itemMatches(x.it, nq)).slice(0, 4) : [];
+    if (mine.length) {
+      panel.appendChild(el("div", "sa-sec", "On this list"));
+      for (const { it, i } of mine) {
+        panel.appendChild(option("s-mine", it.img, it.title, it.note, el("span", "s-src s-have", i < rc ? "#" + (i + 1) : "Unranked"), () => {
+          closePanel();
+          ti.value = ""; clr.hidden = true; highlight("");
+          ti.blur();
+          const row = rowEl(ol, it.id);
+          if (row) { if (row.scrollIntoView) row.scrollIntoView({ block: "center", behavior: "smooth" }); flashRow(row); }
+        }));
+      }
+    }
+    const adds = remote.filter(r => !list.items.some(it => (r.id && it.tvmazeId === r.id) || normTitle(it.title) === normTitle(r.name))).slice(0, 6);
+    panel.appendChild(el("div", "sa-sec", "Add to this list"));
+    for (const r of adds) panel.appendChild(option("s-add", r.img, r.name, r.sub, el("span", "s-src", r.source), () => commitAdd(r.name, r)));
+    if (!adds.some(r => normTitle(r.name) === nq)) {
+      panel.appendChild(option("s-typed", "", "Add “" + q + "”", "exactly as typed — artwork is looked up for you", null, () => commitAdd(q, null)));
+    }
+    if (remoteStatus) {
       const st = el("div", "sugg-status");
       if (busy) st.appendChild(el("span", "spin"));
-      st.appendChild(el("span", null, status));
+      st.appendChild(el("span", null, remoteStatus));
       panel.appendChild(st);
     }
-    wrap.appendChild(panel);
+    // where new entries go
+    const foot = el("div", "sa-foot");
+    foot.appendChild(el("span", null, "New entries go"));
+    const seg = el("div", "seg");
+    for (const [id, label, icon, tip] of [["bottom", "To the bottom", ICONS.bottom, "Add at the bottom of the ranking"],
+                                          ["unranked", "Unranked", ICONS.shelf, "Add to the Unranked shelf to place later"],
+                                          ["duel", "Matchup", ICONS.bolt, "Place each new entry by picking winners head-to-head"]]) {
+      const b = el("button", "seg-btn" + ((list.addMode || "bottom") === id ? " active" : ""));
+      b.type = "button"; b.title = tip;
+      b.innerHTML = icon + "<span>" + label + "</span>";
+      b.addEventListener("mousedown", e => e.preventDefault());
+      b.addEventListener("click", () => { list.addMode = id; persist(list); render(); ti.focus(); });
+      seg.appendChild(b);
+    }
+    foot.appendChild(seg);
+    panel.appendChild(foot);
+    host.appendChild(panel);
     ti.setAttribute("aria-expanded", "true");
     const opts = panel.querySelectorAll(".sugg");
-    if (hadSel >= 0 && opts[hadSel]) { selIdx = hadSel; opts[hadSel].classList.add("sel"); }
-    else selIdx = -1;
-  }
-  function pickSuggestion(r) {
-    pending = r;
-    ti.value = r.name;
-    if (r.note) ni.value = r.note;
-    closePanel();
-    ni.focus();
+    if (hadSel >= 0 && opts[hadSel]) { selIdx = hadSel; opts[hadSel].classList.add("sel"); } else selIdx = -1;
   }
 
   const runSearch = debounce(async () => {
     const q = ti.value.trim();
-    pending = null;
-    if (q.length < 2) { closePanel(); return; }
+    if (q.length < 2) { remote = []; remoteStatus = ""; busy = false; render(); return; }
     const token = ++reqToken;
-    const stillHere = () => token === reqToken && (document.activeElement === ti || document.activeElement === ni);
-    let shownAny = false;
-    renderPanel([], "Searching…", true);
+    busy = true; remoteStatus = "Searching…"; render();
     let failed = false, results = [];
     try {
       results = await Media.search(list.template, q, contextTerms(list), {
         prefix: true,
         onUpdate: (res, fromCache) => {
-          if (!stillHere()) return;
-          if (res.length) { shownAny = true; renderPanel(res.slice(0, 7), fromCache ? "" : "Looking for more…", !fromCache); }
+          if (token !== reqToken) return;
+          remote = res; remoteStatus = fromCache ? "" : "Looking for more…"; busy = !fromCache;
+          if (document.activeElement === ti) render();
         },
       });
     } catch { failed = true; }
     if (token !== reqToken) return;
-    if (!stillHere()) { closePanel(); return; }
-    if (failed) renderPanel([], "Lookup offline — press Enter to add it as typed");
-    else if (!results.length) renderPanel([], "No matches — press Enter to add it as typed");
-    else renderPanel(results.slice(0, 7));
-    void shownAny;
+    remote = results; busy = false;
+    remoteStatus = failed ? "Lookup offline — you can still add it as typed" : "";
+    if (document.activeElement === ti) render();
   }, 200);
 
-  ti.addEventListener("input", () => { dupArmed = ""; runSearch(); });
+  ti.addEventListener("input", () => {
+    dupArmed = "";
+    clr.hidden = !ti.value;
+    highlight(normTitle(ti.value.trim()));
+    render();
+    runSearch();
+  });
+  ti.addEventListener("focus", () => { if (ti.value.trim()) render(); });
+  clr.addEventListener("click", e => { e.preventDefault(); ti.value = ""; clr.hidden = true; highlight(""); closePanel(); ti.focus(); });
   ti.addEventListener("keydown", e => {
     const opts = panel ? [...panel.querySelectorAll(".sugg")] : [];
     const mark = () => opts.forEach((o, i) => { o.classList.toggle("sel", i === selIdx); o.setAttribute("aria-selected", i === selIdx); });
@@ -3830,23 +3586,21 @@ function buildAddBar(list, tpl, ol) {
     } else if (e.key === "Enter") {
       e.preventDefault();
       if (selIdx >= 0 && opts[selIdx]) opts[selIdx].click();
-      else commitAdd();
+      else {
+        const t = ti.value.trim();
+        const hit = remote.find(r => normTitle(r.name) === normTitle(t));
+        commitAdd(t, hit || null);
+      }
     } else if (e.key === "Escape") {
-      if (panel) { e.preventDefault(); closePanel(); } else ti.blur();
+      e.preventDefault();
+      if (panel) closePanel(); else { ti.value = ""; clr.hidden = true; highlight(""); ti.blur(); }
     }
   });
-  ni.addEventListener("keydown", e => {
-    if (e.key === "Enter") { e.preventDefault(); commitAdd(); }
-    else if (e.key === "Escape") ni.blur();
-  });
-  wrap.addEventListener("focusout", () => {
-    setTimeout(() => { if (!wrap.contains(document.activeElement)) closePanel(); }, 0);
-  });
+  ti.addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== ti) closePanel(); }, 120));
 
-  function commitAdd() {
-    const t = ti.value.trim();
+  function commitAdd(t, chosen) {
+    t = String(t || "").trim();
     if (!t) { ti.focus(); return; }
-    closePanel();
     const nt = normTitle(t);
     const at = list.items.findIndex(it => normTitle(it.title) === nt);
     if (at >= 0 && dupArmed !== nt) {
@@ -3854,18 +3608,17 @@ function buildAddBar(list, tpl, ol) {
       const row = rowEl(ol, list.items[at].id);
       if (row) { if (row.scrollIntoView) row.scrollIntoView({ block: "center", behavior: "smooth" }); flashRow(row); }
       const rc = rankedCount(list);
-      toast((at < rc ? "Already ranked at #" + (at + 1) : "Already on your Unranked shelf") + " — press Enter again to add it anyway", { ms: 3800 });
+      toast((at < rc ? "Already ranked at #" + (at + 1) : "Already on your Unranked shelf") + " — add it again to add it anyway", { ms: 3800 });
       return;
     }
     dupArmed = "";
+    closePanel();
     const mode = list.addMode || "bottom";
-    const item = { id: uid(), title: t, note: ni.value.trim() };
-    const chosen = pending && pending.name === t ? pending : null;
-    if (chosen && item.note && item.note === chosen.note) item.noteAuto = true;
+    const item = { id: uid(), title: t, note: (chosen && chosen.note) || "" };
+    if (item.note) item.noteAuto = true;
     if (chosen && chosen.id && chosen.source === "TVMaze") item.tvmazeId = chosen.id;
     if (mode !== "bottom") item.unranked = true;
-    pending = null;
-    ti.value = ""; ni.value = "";
+    ti.value = ""; clr.hidden = true; highlight(""); remote = [];
 
     History.push(list, "Added “" + t + "”");
     if (mode === "bottom") list.items.splice(rankedCount(list), 0, item);
@@ -3879,21 +3632,14 @@ function buildAddBar(list, tpl, ol) {
     }
     Sound.pop();
     announce(t + (mode === "bottom" ? " added at number " + rankedCount(list) : " added to Unranked"));
-
-    if (mode === "duel" && rankedCount(list) >= 1) {
-      ti.blur();
-      openDuel(list, item.id, { onDone: () => ti.focus() });
-    } else if (mode === "duel") {
-      relocate(list, item.id, 0, false, ol, { quietToast: true }); // first entry: straight to #1
-      ti.focus();
-    } else ti.focus();
-
+    if (mode === "duel" && rankedCount(list) >= 1) { ti.blur(); openDuel(list, item.id, { onDone: () => ti.focus() }); }
+    else if (mode === "duel") { relocate(list, item.id, 0, false, ol, { quietToast: true }); ti.focus(); }
+    else ti.focus();
     if (chosen) applyMedia(list, item, chosen);
     else Media.bestMatch(list.template, t, contextTerms(list)).then(m => {
       if (m) applyMedia(list, item, m); else markTried(list, item);
     }).catch(() => { });
   }
-  go.addEventListener("click", commitAdd);
   return wrap;
 }
 
@@ -4095,7 +3841,7 @@ function drawRows(list, ol, opts) {
     ol.classList.remove("finding");
     const es = el("li", "empty-state");
     es.appendChild(el("div", "big", "No. 1 is waiting"));
-    es.appendChild(el("div", null, "Start typing above — suggestions bring the artwork with them."));
+    es.appendChild(el("div", null, "Type in the search box at the top — pick a match and it arrives with its artwork."));
     ol.appendChild(es);
     return;
   }
@@ -4173,6 +3919,8 @@ function buildRow(list, item, index, ol) {
   if (!unr && index === 0 && rc > 1 && list.density !== "compact") body.appendChild(el("div", "crown", "The GOAT"));
   body.appendChild(el("div", "row-title", item.title));
   if (item.note) body.appendChild(el("div", "row-note", item.note));
+  const tally = tallyEl(item.id);
+  if (tally) body.appendChild(tally);
   if (unr) {
     const ri = el("button", "rank-it");
     ri.innerHTML = ICONS.bolt + "<span>" + (rc ? "Rank it" : "Make it #1") + "</span>";
@@ -5337,7 +5085,7 @@ function buildShareRow(list) {
     sw.setAttribute("aria-checked", on ? "true" : "false");
     sw.setAttribute("aria-label", "Public list");
     sw.innerHTML = '<span class="knob"></span>' + (on ? ICONS.globe : "") + "<span>" + (on ? "Public" : "Private") + "</span>";
-    hint.textContent = on ? "On everyone's front page · signed-in people can comment" : "Only you can see this list";
+    hint.textContent = on ? "Anyone with the link, and Browse · people can react, vote and comment" : "Only you can see this list";
     link.hidden = !on;
   };
   sw.addEventListener("click", async () => {
@@ -5352,7 +5100,8 @@ function buildShareRow(list) {
     const slot = document.querySelector(".board-slot");
     if (slot) paintOwnBoard(list, slot);
     await doPush();   // straight to the server so it shows up for others right away
-    toast(list.public ? "Public — it's on everyone's front page" : "Private again — only you can see it",
+    if (list.public) { Activity.prime(list); API.logChanges(list.id, [{ t: "shared this list" }]).catch(() => { }); }
+    toast(list.public ? "Public — it's in Browse and anyone with the link can see it" : "Private again — only you can see it",
       list.public ? { action: { label: "Copy link", fn: () => link.click() } } : undefined);
   });
   link.addEventListener("click", async () => {
@@ -5377,15 +5126,15 @@ function paintOwnBoard(list, slot) {
   sec.appendChild(head);
   const card = el("div", "board-cta");
   card.appendChild(el("div", "cta-txt", API.user
-    ? "Comments are off because this list is private. Make it public and it shows up on everyone's front page, with a message board right here."
+    ? "Comments are off because this list is private. Make it public and people who open it (by link or from Browse) can talk about it here."
     : "Sign in to share this list and let people comment on it."));
   const go = el("button", "btn btn-accent");
   go.type = "button";
   go.innerHTML = ICONS.globe + "<span>" + (API.user ? "Make it public" : "Sign in to share") + "</span>";
   go.addEventListener("click", () => {
     if (!API.user) { openAuthModal("register"); return; }
-    const sw = document.querySelector(".pub-switch");
-    if (sw) { sw.scrollIntoView({ block: "center", behavior: "smooth" }); sw.click(); }
+    const l = getList(View.listId);
+    if (l) openShareSheet(l);
   });
   card.appendChild(go);
   sec.appendChild(card);
@@ -5507,51 +5256,6 @@ function buildBoard(owner, listId, initial) {
   return sec;
 }
 
-/* "Everyone's lists" on the front page */
-function buildCommunity() {
-  const sec = el("section", "community");
-  const head = el("div", "community-head");
-  const txt = el("div");
-  const h2 = el("h2");
-  h2.innerHTML = "Everyone's <em>lists</em>";
-  txt.append(h2, el("p", null, "Lists people have made public. Open one to see it and join the conversation."));
-  head.appendChild(txt);
-  sec.appendChild(head);
-  const grid = el("div", "card-grid");
-  grid.appendChild(el("div", "community-empty", "Loading shared lists…"));
-  sec.appendChild(grid);
-  Community.get().then(rows => {
-    if (!document.contains(sec)) return;
-    grid.innerHTML = "";
-    const others = rows.filter(r => r && r.owner !== API.user);
-    const mineN = rows.filter(r => r && r.owner === API.user).length;
-    if (!others.length) {
-      grid.appendChild(el("div", "community-empty", mineN
-        ? "Your public " + (mineN === 1 ? "list is" : "lists are") + " showing here for everyone else. Nobody else has shared one yet."
-        : "Nobody has shared a list yet. Open one of yours and flip the switch to Public."));
-    }
-    others.forEach((r, i) => grid.appendChild(communityCard(r, i)));
-    // comment counts on your own public lists, with "new" since you last looked
-    for (const r of rows) {
-      if (!r || r.owner !== API.user) continue;
-      const k = r.owner + "/" + r.id;
-      const n = Number(r.comments) || 0;
-      document.querySelectorAll('.card-talk[data-talk="' + CSS.escape(k) + '"]').forEach(t => {
-        const fresh = n - Seen.get(k);
-        t.innerHTML = ICONS.chat;
-        t.appendChild(el("span", null, fresh > 0 ? fresh + " new" : String(n)));
-        t.classList.toggle("new", fresh > 0);
-        t.title = plural(n, "comment");
-      });
-    }
-  }).catch(e => {
-    if (!document.contains(sec)) return;
-    grid.innerHTML = "";
-    grid.appendChild(el("div", "community-empty", communityError(e)));
-  });
-  return sec;
-}
-
 function communityCard(r, i) {
   const owner = strOf(r.owner, 24), id = strOf(r.id, 64);
   const th = themeOf(strOf(r.theme, 40));
@@ -5587,7 +5291,9 @@ function communityCard(r, i) {
     }
     card.appendChild(strip);
   }
-  const who = el("div", "card-owner");
+  const who = el("a", "card-owner");
+  who.href = "#/u/" + owner;
+  who.addEventListener("click", e => e.stopPropagation());
   who.append(avatarOf(owner), el("span", null, owner));
   card.appendChild(who);
   card.appendChild(el("h3", null, title));
@@ -5602,81 +5308,88 @@ function communityCard(r, i) {
   });
   card.appendChild(pv);
   const meta = el("div", "card-meta");
-  const n = Number(r.count) || 0, c = Number(r.comments) || 0;
+  const n = Number(r.count) || 0;
   meta.appendChild(el("span", "card-count", plural(n, "entry", "entries")));
-  const talk = el("span", "card-talk");
-  talk.innerHTML = ICONS.chat;
-  talk.appendChild(el("span", null, c ? String(c) : "Say something"));
-  meta.appendChild(talk);
+  meta.appendChild(engSummary(r));
   card.appendChild(meta);
   return card;
 }
 
-/* someone's public list: read-only rows + the message board */
+/* someone's public list: their ranking, what people think, and the conversation */
 async function renderPublic(owner, id) {
   enrichGen++;
   Quick.stop();
   Ambient.release();
   if (bandIO) bandIO.disconnect();
-  View.listId = null; View.findQ = ""; View.pub = owner + "/" + id;
+  View.listId = null; View.findQ = ""; View.pub = owner + "/" + id; View.eng = null;
   const gen = ++pubGen;
   setChrome("studio", owner + "'s list");
   setAmbient(null);
   const app = document.getElementById("app");
   app.innerHTML = "";
-  app.appendChild(buildTopbar(false));
-  const back = el("a", "backlink");
-  back.href = "#/";
-  back.innerHTML = ICONS.back + "<span>All lists</span>";
-  app.appendChild(back);
+  const bar = el("div", "appbar");
+  const back = el("a", "iconbtn ab-back");
+  back.href = "#/browse";
+  back.innerHTML = ICONS.back;
+  back.setAttribute("aria-label", "Browse");
+  back.title = "Browse";
+  const crumb = el("a", "ab-crumb");
+  crumb.href = "#/u/" + owner;
+  crumb.append(avatarOf(owner), el("span", null, owner));
+  const right = el("div", "ab-right");
+  bar.append(back, crumb, right);
+  app.appendChild(bar);
   const wait = el("div", "pub-loading");
   wait.append(el("span", "spin"), el("span", null, "Loading " + owner + "'s list…"));
   app.appendChild(wait);
 
-  let d;
-  try { d = await API.publicList(owner, id); }
-  catch (e) { if (gen === pubGen) wait.textContent = communityError(e); return; }
+  let d, e = null;
+  try {
+    [d, e] = await Promise.all([API.publicList(owner, id), API.engagement(owner, id).catch(() => null)]);
+  } catch (err) { if (gen === pubGen) wait.textContent = communityError(err); return; }
   if (gen !== pubGen) return;
   wait.remove();
   if (!d || !d.list) {
     const es = el("div", "empty-state");
     es.appendChild(el("div", "big", "This list is private"));
     es.appendChild(el("div", null, owner === API.user && getList(id)
-      ? "It's yours — open it and flip the switch to Public to share it."
+      ? "It's yours — open it and tap Share to make it public."
       : "Its owner may have switched it back to private, or deleted it."));
     app.appendChild(es);
     return;
   }
   const list = sanitizeList(d.list);
+  const mine = owner === API.user;
   setChrome(list.theme, list.title);
+  e = e || { reactions: {}, mine: [], votes: {}, takes: {}, comments: 0, followers: 0, following: false };
 
-  const head = el("div", "list-head");
-  const eyebrow = el("div", "eyebrow");
-  const who = el("span", "view-owner");
-  who.append(avatarOf(owner), el("span", null, owner + "'s list"));
-  eyebrow.appendChild(who);
-  const rc = rankedCount(list);
-  eyebrow.appendChild(el("span", null, "· " + rc + " ranked" + (list.items.length - rc ? " · " + (list.items.length - rc) + " unranked" : "")));
-  head.appendChild(eyebrow);
-  head.appendChild(el("h1", "list-title", list.title));
-  if (list.subtitle) head.appendChild(el("div", "list-sub", list.subtitle));
-  const tools = el("div", "view-tools");
-  if (owner === API.user && getList(id)) {
-    const edit = el("a", "btn");
+  if (!mine) right.appendChild(followButton(owner, e));
+  else if (getList(id)) {
+    const edit = el("a", "btn ab-share");
     edit.href = "#/list/" + id;
-    edit.textContent = "Edit this list";
-    tools.appendChild(edit);
+    edit.textContent = "Edit";
+    right.appendChild(edit);
   }
-  const copy = el("button", "btn btn-ghost");
+  const copy = el("button", "iconbtn");
   copy.type = "button";
-  copy.innerHTML = ICONS.link + "<span>Copy link</span>";
+  copy.innerHTML = ICONS.link;
+  copy.title = "Copy link";
+  copy.setAttribute("aria-label", "Copy link");
   copy.addEventListener("click", async () => {
     const ok = await copyText(publicUrl(owner, id));
     toast(ok ? "Link copied" : "Couldn't reach the clipboard");
   });
-  tools.appendChild(copy);
-  head.appendChild(tools);
+  right.appendChild(copy);
+
+  const head = el("div", "list-head");
+  const rc = rankedCount(list);
+  head.appendChild(el("div", "eyebrow", rc + " ranked" + (list.items.length - rc ? " · " + (list.items.length - rc) + " unranked" : "")));
+  head.appendChild(el("h1", "list-title", list.title));
+  if (list.subtitle) head.appendChild(el("div", "list-sub", list.subtitle));
+  const engLine = el("div", "eng-line");
+  head.appendChild(engLine);
   app.appendChild(head);
+  paintEngLine(engLine, owner, id, e, !mine);
 
   const ol = el("ol", "rank-list view-only");
   ol.classList.toggle("compact", list.density === "compact");
@@ -5694,13 +5407,420 @@ async function renderPublic(owner, id) {
     }
     const row = buildViewRow(list, item, i, rc);
     row.style.setProperty("--i", Math.min(i, 14));
+    row.appendChild(rowActions(owner, list, item, e, mine));
     ol.appendChild(row);
   });
-  app.appendChild(ol);
+  const rankPane = el("div", "pane");
+  rankPane.appendChild(ol);
+  const talkPane = el("div", "pane");
+  talkPane.appendChild(buildBoard(owner, list.id, d.comments));
+  const tkey = "pub:" + owner + "/" + id;
+  const tabs = buildTabs([["rank", "Ranking"], ["talk", "Talk"]], View.tabs[tkey] || "rank", key => {
+    View.tabs[tkey] = key;
+    rankPane.hidden = key !== "rank";
+    talkPane.hidden = key !== "talk";
+  });
+  tabs.count("talk", cleanComments(d.comments).length);
+  app.append(tabs.el, rankPane, talkPane);
+  tabs.select(View.tabs[tkey] || "rank");
   observeBgs(ol);
   setAmbient(list);
-  app.appendChild(buildBoard(owner, list.id, d.comments));
 }
+
+/* 🔥 👏 😂 🤔 — counts for everyone, tappable for signed-in visitors */
+const REACTS = [["fire", "🔥", "Fire"], ["clap", "👏", "Respect"], ["laugh", "😂", "LOL"], ["think", "🤔", "Hmm"]];
+function paintEngLine(line, owner, id, e, interactive) {
+  line.innerHTML = "";
+  const reacts = el("div", "reacts");
+  const mineSet = new Set(e.mine || []);
+  for (const [kind, emoji, label] of REACTS) {
+    const n = (e.reactions && e.reactions[kind]) || 0;
+    if (!interactive && !n) continue;
+    const b = el(interactive ? "button" : "span", "react" + (mineSet.has(kind) ? " on" : ""));
+    if (interactive) { b.type = "button"; b.setAttribute("aria-pressed", mineSet.has(kind) ? "true" : "false"); }
+    b.title = label;
+    b.setAttribute("aria-label", label + ": " + n);
+    b.append(el("span", "em", emoji), el("span", "n", n ? String(n) : ""));
+    if (interactive) b.addEventListener("click", async () => {
+      if (!API.user) { signInPrompt("Sign in to react"); return; }
+      b.disabled = true;
+      try { const ne = await API.react(owner, id, kind); Object.assign(e, ne); paintEngLine(line, owner, id, e, interactive); Community.invalidate(); }
+      catch (err) { toast(err.message); b.disabled = false; }
+    });
+    reacts.appendChild(b);
+  }
+  if (reacts.childNodes.length) line.appendChild(reacts);
+  const facts = [];
+  const votes = Object.values(e.votes || {}).reduce((n, v) => n + (v.up || 0) + (v.down || 0), 0);
+  const takes = Object.values(e.takes || {}).reduce((n, v) => n + (Number(v) || 0), 0);
+  if (votes) facts.push(plural(votes, "vote") + " on picks");
+  if (takes) facts.push(plural(takes, "pick") + " taken");
+  if (e.comments) facts.push(plural(e.comments, "comment"));
+  if (!interactive && !reacts.childNodes.length && !facts.length) facts.push("No reactions yet");
+  if (facts.length) line.appendChild(el("span", "eng-facts", facts.join(" · ")));
+}
+
+function signInPrompt(msg) {
+  toast(msg, { action: { label: "Sign in", fn: () => openAuthModal("register") } });
+}
+
+function followButton(user, e) {
+  const b = el("button", "btn follow-btn");
+  b.type = "button";
+  const paint = () => {
+    b.classList.toggle("on", !!e.following);
+    b.innerHTML = (e.following ? ICONS.check : ICONS.plus) + "<span>" + (e.following ? "Following" : "Follow") + "</span>";
+    b.title = plural(e.followers || 0, "follower");
+  };
+  b.addEventListener("click", async () => {
+    if (!API.user) { signInPrompt("Sign in to follow " + user); return; }
+    b.disabled = true;
+    try { const r = await API.follow(user, !e.following); e.following = !!r.following; e.followers = r.followers; paint(); toast(e.following ? "Following " + user + " — their changes show first in Browse" : "Unfollowed " + user); }
+    catch (err) { toast(err.message); }
+    b.disabled = false;
+  });
+  paint();
+  return b;
+}
+
+/* on someone else's row: too low ▲ / too high ▼ votes, and + to take the pick */
+function rowActions(owner, list, item, e, mine) {
+  const box = el("div", "row-acts");
+  const v = (e.votes && e.votes[item.id]) || { up: 0, down: 0, mine: null };
+  const unr = !!item.unranked;
+  if (!unr) {
+    const mk = (dir, icon, label) => {
+      const b = el("button", "vote-btn " + (dir > 0 ? "up" : "down"));
+      b.type = "button";
+      b.title = label;
+      b.setAttribute("aria-label", label + " — " + item.title);
+      const paint = () => {
+        b.classList.toggle("on", v.mine === dir);
+        b.innerHTML = icon + "<span>" + ((dir > 0 ? v.up : v.down) || "") + "</span>";
+      };
+      paint();
+      b.addEventListener("click", async () => {
+        if (mine) { toast("That's your list — this shows what others think"); return; }
+        if (!API.user) { signInPrompt("Sign in to vote"); return; }
+        try {
+          const r = await API.vote(owner, list.id, item.id, v.mine === dir ? 0 : dir);
+          Object.assign(v, r || { up: 0, down: 0, mine: null });
+          if (e.votes) e.votes[item.id] = v;
+          box.querySelectorAll(".vote-btn").forEach(x => x._paint());
+          Community.invalidate();
+        } catch (err) { toast(err.message); }
+      });
+      b._paint = paint;
+      return b;
+    };
+    box.append(mk(1, ICONS.upv, "Too low — should be higher"), mk(-1, ICONS.downv, "Too high — should be lower"));
+  }
+  if (!mine) {
+    const take = el("button", "take-btn");
+    take.type = "button";
+    take.innerHTML = ICONS.plus;
+    take.title = "Add to my list";
+    take.setAttribute("aria-label", "Add " + item.title + " to my list");
+    take.addEventListener("click", () => takePick(owner, list, item, take));
+    box.appendChild(take);
+  }
+  return box;
+}
+
+/* bring someone's pick onto your own list (Unranked), artwork and all */
+function takePick(owner, srcList, item, btn) {
+  const same = state.lists.filter(l => l.template === srcList.template);
+  const go = target => {
+    if (!target) {
+      const tpl = TEMPLATES.find(t => t.id === srcList.template) || TEMPLATES[TEMPLATES.length - 1];
+      target = { id: uid(), title: tpl.title || "My list", subtitle: "", theme: tpl.theme, template: tpl.id, items: [], createdAt: Date.now(), updatedAt: Date.now() };
+      state.lists.push(target);
+    }
+    if (target.items.some(it => normTitle(it.title) === normTitle(item.title))) {
+      toast("“" + item.title + "” is already on " + target.title);
+      return;
+    }
+    History.push(target, "Added “" + item.title + "”");
+    const copy = { id: uid(), title: item.title, note: item.note || "", unranked: true };
+    for (const k of ["img", "imgHi", "bg", "c1", "c2"]) if (item[k]) copy[k] = item[k];
+    if (item.palette && item.palette.length) copy.palette = item.palette.slice();
+    target.items.push(copy);
+    persist(target);
+    if (btn) { btn.classList.add("done"); btn.innerHTML = ICONS.check; }
+    toast("Added “" + item.title + "” to Unranked in " + target.title, { action: { label: "Open", fn: () => { location.hash = "#/list/" + target.id; } } });
+    if (API.user && owner !== API.user) API.take(owner, srcList.id, item.id).then(() => Community.invalidate()).catch(() => { });
+  };
+  if (same.length <= 1) return go(same[0] || null);
+  // several lists of this kind: ask which one
+  const m = makeModal("sheet");
+  m.modal.appendChild(el("h2", null, "Add to which list?"));
+  const box = el("div", "pick-lists");
+  for (const l of same) {
+    const b = el("button", "btn pick-list", l.title || "Untitled list");
+    b.type = "button";
+    b.addEventListener("click", () => { m.close(); go(l); });
+    box.appendChild(b);
+  }
+  m.modal.appendChild(box);
+}
+
+/* what people think of each pick, on your own rows */
+function tallyEl(itemId) {
+  const e = View.eng;
+  if (!e) return null;
+  const v = (e.votes || {})[itemId], t = (e.takes || {})[itemId];
+  if (!v && !t) return null;
+  const box = el("div", "row-tally");
+  if (v && v.up) { const s = el("span", "t-up"); s.innerHTML = ICONS.upv + "<b>" + v.up + "</b> too low"; box.appendChild(s); }
+  if (v && v.down) { const s = el("span", "t-down"); s.innerHTML = ICONS.downv + "<b>" + v.down + "</b> too high"; box.appendChild(s); }
+  if (t) { const s = el("span", "t-take"); s.innerHTML = ICONS.plus + "<b>" + t + "</b> took it"; box.appendChild(s); }
+  return box.childNodes.length ? box : null;
+}
+
+/* a compact "🔥 4 · 💬 2" for cards */
+function engSummary(r) {
+  const box = el("span", "card-eng");
+  const reacts = Number(r.reactions) || 0, comments = Number(r.comments) || 0, votes = Number(r.votes) || 0, takes = Number(r.takes) || 0;
+  const bits = [];
+  if (reacts) bits.push("🔥 " + reacts);
+  if (votes) bits.push("▲▼ " + votes);
+  if (takes) bits.push("+" + takes);
+  if (comments) bits.push("💬 " + comments);
+  box.textContent = bits.length ? bits.join("  ") : "New";
+  return box;
+}
+
+/* ============================================================
+   BROWSE — other people's public lists: trending (by real
+   engagement), recent changes (people you follow first), newest.
+   ============================================================ */
+async function renderBrowse() {
+  enrichGen++;
+  Quick.stop();
+  Ambient.release();
+  if (bandIO) bandIO.disconnect();
+  View.listId = null; View.findQ = ""; View.eng = null;
+  const gen = pubGen;
+  setChrome("studio", "Browse");
+  setAmbient(null);
+  const app = document.getElementById("app");
+  app.innerHTML = "";
+  app.appendChild(buildTopbar("browse"));
+  const hero = el("div", "home-hero compact");
+  hero.appendChild(el("div", "eyebrow", "Browse"));
+  const h1 = el("h1");
+  h1.innerHTML = "Other people's <em>rankings.</em>";
+  hero.appendChild(h1);
+  hero.appendChild(el("p", null, "Only lists their owners made public. Trending is ordered by how much people react, vote, take picks and comment over the past week."));
+  app.appendChild(hero);
+  if (API.mode !== "supabase") { app.appendChild(el("div", "community-empty", "Browse needs accounts to be switched on.")); return; }
+
+  const secT = browseSection("Trending", "Lists people are engaging with right now.");
+  const secF = browseSection("Recent changes", API.user ? "What people changed on their public lists — people you follow first." : "What people changed on their public lists.");
+  const secN = browseSection("Newest lists", "");
+  app.append(secT.el, secF.el, secN.el);
+  const [rows, feed] = await Promise.all([
+    Community.get().catch(e => { secT.empty(communityError(e)); return []; }),
+    API.feed().catch(() => []),
+  ]);
+  if (gen !== pubGen || !document.contains(secT.el)) return;
+  const others = rows.filter(r => r && r.owner !== API.user);
+  const trending = others.filter(r => Number(r.score) > 0).sort((a, b) => Number(b.score) - Number(a.score)).slice(0, 12);
+  if (!trending.length) secT.empty("Nothing trending yet. Lists rise here as people react, vote, take picks and comment.");
+  trending.forEach((r, i) => secT.grid.appendChild(communityCard(r, i)));
+  paintFeed(secF, Array.isArray(feed) ? feed : []);
+  const newest = others.slice().sort((a, b) => (Number(b.createdAt) || Number(b.updatedAt) || 0) - (Number(a.createdAt) || Number(a.updatedAt) || 0)).slice(0, 8);
+  if (!newest.length) secN.empty("Nobody has shared a list yet.");
+  newest.forEach((r, i) => secN.grid.appendChild(communityCard(r, i)));
+  app.appendChild(el("div", "app-ver", "ALL·TIMERS · " + APP_VERSION));
+}
+
+function browseSection(title, sub) {
+  const sec = el("section", "browse-sec");
+  const head = el("div", "community-head");
+  const txt = el("div");
+  const h2 = el("h2", null, title);
+  txt.appendChild(h2);
+  if (sub) txt.appendChild(el("p", null, sub));
+  head.appendChild(txt);
+  sec.appendChild(head);
+  const grid = el("div", "card-grid");
+  const loading = el("div", "community-empty", "Loading…");
+  grid.appendChild(loading);
+  sec.appendChild(grid);
+  return {
+    el: sec, grid: { appendChild: n => { if (loading.parentNode) loading.remove(); grid.appendChild(n); } , raw: grid },
+    empty(msg) { grid.innerHTML = ""; grid.appendChild(el("div", "community-empty", msg)); },
+  };
+}
+
+function paintFeed(sec, events) {
+  const grid = sec.grid.raw;
+  grid.innerHTML = "";
+  grid.className = "feed";
+  if (!events.length) { sec.empty("No changes yet. When people add, move or remove things on public lists, it shows up here."); sec.grid.raw.className = "card-grid"; return; }
+  // group a burst of changes to the same list into one entry
+  const groups = [];
+  for (const ev of events) {
+    const owner = strOf(ev.owner, 24), list = strOf(ev.list, 64);
+    const g = groups.find(x => x.owner === owner && x.list === list && Math.abs(Date.parse(x.at) - Date.parse(ev.at)) < 3 * 3600e3);
+    if (g) { if (g.texts.length < 4) g.texts.push(strOf(ev.text, 200)); if (!g.img) g.img = safeImg(ev.img); }
+    else groups.push({ owner, list, title: strOf(ev.title, 200), at: strOf(ev.at, 40), texts: [strOf(ev.text, 200)], img: safeImg(ev.img), followed: !!ev.followed });
+  }
+  groups.sort((a, b) => (b.followed - a.followed) || (Date.parse(b.at) - Date.parse(a.at)));
+  let lastFollowed = null;
+  for (const g of groups.slice(0, 40)) {
+    if (API.user && g.followed !== lastFollowed) {
+      grid.appendChild(el("div", "feed-sep", g.followed ? "People you follow" : "Everyone"));
+      lastFollowed = g.followed;
+    }
+    const row = el("a", "feed-item");
+    row.href = "#/u/" + g.owner + "/" + g.list;
+    const art = el("div", "feed-art");
+    if (g.img) { const im = el("img"); im.src = g.img; im.alt = ""; im.loading = "lazy"; im.referrerPolicy = "no-referrer"; im.addEventListener("error", () => im.remove(), { once: true }); art.appendChild(im); }
+    else art.appendChild(avatarOf(g.owner));
+    const body = el("div", "feed-body");
+    const line = el("div", "feed-line");
+    line.append(el("b", null, g.owner), document.createTextNode(" " + g.texts[0]));
+    body.appendChild(line);
+    if (g.texts.length > 1) body.appendChild(el("div", "feed-more", "also " + g.texts.slice(1).join(" · ")));
+    body.appendChild(el("div", "feed-meta", (g.title || "a list") + " · " + ago(g.at)));
+    row.append(art, body);
+    grid.appendChild(row);
+  }
+}
+
+/* home: only lists with real engagement show up unasked */
+function buildTrendingStrip() {
+  const sec = el("section", "community trending");
+  const head = el("div", "community-head");
+  const txt = el("div");
+  txt.appendChild(el("h2", null, "Trending"));
+  head.appendChild(txt);
+  const all = el("a", "btn btn-ghost", "Browse all →");
+  all.href = "#/browse";
+  head.appendChild(all);
+  sec.appendChild(head);
+  const grid = el("div", "card-grid");
+  sec.appendChild(grid);
+  sec.hidden = true;
+  const quiet = el("a", "browse-link", "Browse other people's lists →");
+  quiet.href = "#/browse";
+  const wrap = el("div");
+  wrap.append(sec, quiet);
+  Community.get().then(rows => {
+    if (!document.contains(wrap)) return;
+    const top = rows.filter(r => r && r.owner !== API.user && Number(r.score) > 0)
+      .sort((a, b) => Number(b.score) - Number(a.score)).slice(0, 4);
+    if (top.length) { sec.hidden = false; quiet.remove(); top.forEach((r, i) => grid.appendChild(communityCard(r, i))); }
+    // engagement on your own public lists, with "new" since you last looked
+    for (const r of rows) {
+      if (!r || r.owner !== API.user) continue;
+      const k = r.owner + "/" + r.id;
+      const n = Number(r.comments) || 0;
+      document.querySelectorAll('.card-talk[data-talk="' + CSS.escape(k) + '"]').forEach(t => {
+        const fresh = n - Seen.get(k);
+        t.innerHTML = "";
+        t.appendChild(engSummary(r));
+        if (fresh > 0) t.appendChild(el("span", "new-dot", fresh + " new"));
+        t.classList.toggle("new", fresh > 0);
+      });
+    }
+  }).catch(() => { });
+  return wrap;
+}
+
+/* someone's page: their public lists + follow */
+async function renderProfile(user) {
+  enrichGen++;
+  Quick.stop();
+  Ambient.release();
+  if (bandIO) bandIO.disconnect();
+  View.listId = null; View.findQ = ""; View.eng = null;
+  const gen = pubGen;
+  setChrome("studio", user);
+  setAmbient(null);
+  const app = document.getElementById("app");
+  app.innerHTML = "";
+  app.appendChild(buildTopbar("browse"));
+  const head = el("div", "profile-head");
+  head.appendChild(avatarOf(user, "big"));
+  const who = el("div");
+  who.appendChild(el("h1", null, user));
+  const sub = el("div", "profile-sub", "");
+  who.appendChild(sub);
+  head.appendChild(who);
+  app.appendChild(head);
+  const sec = browseSection(user === API.user ? "Your public lists" : "Public lists", "");
+  app.appendChild(sec.el);
+  let p = null, rows = [];
+  try { [p, rows] = await Promise.all([API.profile(user), Community.get()]); }
+  catch (e) { if (gen === pubGen) sec.empty(communityError(e)); return; }
+  if (gen !== pubGen) return;
+  if (!p) { sub.textContent = "No one by that name."; sec.empty("Nothing to show."); return; }
+  sub.textContent = plural(Number(p.followers) || 0, "follower") + " · following " + (Number(p.following_count) || 0);
+  if (user !== API.user) {
+    const e = { following: !!p.following, followers: Number(p.followers) || 0 };
+    const fb = followButton(user, e);
+    fb.addEventListener("click", () => setTimeout(() => { sub.textContent = plural(e.followers, "follower") + " · following " + (Number(p.following_count) || 0); }, 600));
+    head.appendChild(fb);
+  }
+  const theirs = rows.filter(r => r && r.owner === user);
+  if (!theirs.length) sec.empty(user === API.user ? "You haven't made any list public yet — open one and tap Share." : user + " hasn't made any list public.");
+  theirs.forEach((r, i) => sec.grid.appendChild(communityCard(r, i)));
+}
+
+/* ============================================================
+   ACTIVITY — what changed on your public lists, for Browse's
+   "Recent changes". Compared against the last reported state a few
+   seconds after you stop, so a drag reads as one move.
+   ============================================================ */
+const Activity = (() => {
+  const base = new Map();
+  const snap = list => ({
+    rk: list.items.filter(i => !i.unranked).map(i => i.id),
+    un: list.items.filter(i => i.unranked).map(i => i.id),
+    t: Object.fromEntries(list.items.map(i => [i.id, i.title])),
+    img: Object.fromEntries(list.items.map(i => [i.id, i.img || ""])),
+  });
+  const q = s => "“" + s + "”";
+  function diff(a, b) {
+    const ev = [];
+    const aAll = new Set(a.rk.concat(a.un)), bAll = new Set(b.rk.concat(b.un));
+    const aUn = new Set(a.un);
+    for (const id of b.rk) {
+      if (!aAll.has(id)) ev.push({ w: 3, t: "added " + q(b.t[id]) + " at #" + (b.rk.indexOf(id) + 1), img: b.img[id] });
+      else if (aUn.has(id)) ev.push({ w: 3, t: "ranked " + q(b.t[id]) + " at #" + (b.rk.indexOf(id) + 1), img: b.img[id] });
+    }
+    for (const id of b.un) if (!aAll.has(id)) ev.push({ w: 2, t: "added " + q(b.t[id]) + " to Unranked", img: b.img[id] });
+    for (const id of a.rk.concat(a.un)) if (!bAll.has(id)) ev.push({ w: 1, t: "removed " + q(a.t[id]), img: "" });
+    const moved = [];
+    b.rk.forEach((id, ni) => { const oi = a.rk.indexOf(id); if (oi >= 0 && oi !== ni) moved.push({ id, oi, ni, d: oi - ni }); });
+    let big = moved.filter(m => Math.abs(m.d) >= 2);
+    if (!big.length && !ev.length) big = moved.filter(m => m.d === 1);
+    big.sort((x, y) => Math.abs(y.d) - Math.abs(x.d));
+    for (const m of big.slice(0, 3)) ev.push({ w: 4, t: "moved " + q(b.t[m.id]) + " " + (m.d > 0 ? "up" : "down") + " to #" + (m.ni + 1) + " (was #" + (m.oi + 1) + ")", img: b.img[m.id] });
+    return ev.sort((x, y) => y.w - x.w).slice(0, 5).map(x => (x.img ? { t: x.t, img: x.img } : { t: x.t }));
+  }
+  const flush = debounce(list => {
+    const L = getList(list.id);
+    const a = base.get(list.id);
+    if (!L || !a) return;
+    const b = snap(L);
+    base.set(list.id, b);
+    if (!L.public || !API.user || API.mode !== "supabase") return;
+    const ev = diff(a, b);
+    if (ev.length) API.logChanges(L.id, ev).catch(() => { });
+  }, 4000);
+  return {
+    prime(list) { if (list) base.set(list.id, snap(list)); },
+    changed(list) {
+      if (!base.has(list.id)) return;
+      flush(list);
+    },
+    _diff: diff, _snap: snap,
+  };
+})();
 
 function buildViewRow(list, item, index, rc) {
   const unr = !!item.unranked;
@@ -5755,7 +5875,7 @@ route();
   if (!API.token) {
     // first visit with accounts on: a friendly invitation (once)
     if (!localStorage.getItem("alltimers.welcomed")) setTimeout(() => {
-      if (!API.user && !document.querySelector(".modal-veil") && !/^#\/u\//.test(location.hash)) openAuthModal("register", { welcome: true });
+      if (!API.user && !document.querySelector(".modal-veil") && !/^#\/(u\/|browse)/.test(location.hash)) openAuthModal("register", { welcome: true });
     }, 700);
     return;
   }
