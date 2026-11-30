@@ -301,6 +301,7 @@ input,textarea{font-family:inherit}
 .rank-row.has-art{grid-template-columns:80px 62px 1fr auto}
 .rank-row:hover{box-shadow:var(--shadow-2)}
 .rank-row > :not(.row-bg):not(.row-scrim):not(.bloom){position:relative;z-index:1}
+@media (prefers-reduced-motion: reduce){.row-bg,.rank-row:hover .row-bg{transform:none;transition:none}}
 
 /* podium */
 .rank-row.is-top{min-height:164px;padding:16px 16px 16px 0;border-radius:var(--r-xl);
@@ -324,17 +325,29 @@ input,textarea{font-family:inherit}
     color-mix(in oklab, var(--p1) 14%, var(--surface));
 }
 .rank-row.look-scene{color:#fff}
-.row-bg{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center 30%;
-  background-color:color-mix(in oklab, var(--p1) 45%, #05060a);transition:opacity .6s var(--ease)}
+.row-bg{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center 28%;
+  background-color:color-mix(in oklab, var(--p1) 45%, #05060a);
+  transform:scale(1.02);transition:transform 1.2s var(--ease), opacity .6s var(--ease)}
+.rank-row:hover .row-bg{transform:scale(1.07)}
 .row-scrim{position:absolute;inset:0;z-index:0;
-  background:linear-gradient(92deg,
-    color-mix(in oklab, var(--p1) 50%, rgba(4,5,9,.96)) 0%,
-    color-mix(in oklab, var(--p1) 28%, rgba(4,5,9,.80)) 36%,
-    rgba(4,5,9,.28) 100%);}
+  background:
+    linear-gradient(180deg, rgba(4,5,9,0) 45%, rgba(4,5,9,.42) 100%),
+    linear-gradient(92deg,
+      color-mix(in oklab, var(--p1) 55%, rgba(4,5,9,.93)) 0%,
+      color-mix(in oklab, var(--p1) 30%, rgba(4,5,9,.62)) 34%,
+      color-mix(in oklab, var(--p2) 12%, rgba(4,5,9,.16)) 72%,
+      rgba(4,5,9,.04) 100%);}
+.rank-row.look-scene{box-shadow:var(--shadow-1), 0 22px 44px -30px color-mix(in oklab, var(--p1) 85%, transparent)}
+.rank-row.look-scene:hover{box-shadow:var(--shadow-2), 0 26px 54px -28px color-mix(in oklab, var(--p1) 95%, transparent)}
+.rank-row.look-scene::after{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px color-mix(in oklab, var(--p1) 40%, rgba(255,255,255,.06))}
+.rank-row.look-scene .row-art img{box-shadow:0 14px 30px -10px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.14)}
+.rank-row.look-scene.is-top{min-height:190px}
 .rank-row.look-scene .row-note{color:rgba(255,255,255,.78)}
 .rank-row.look-scene .iconbtn{color:rgba(255,255,255,.82)}
 .rank-row.look-scene .iconbtn:hover{background:rgba(255,255,255,.16);color:#fff}
-.rank-row.look-scene .row-title{text-shadow:0 1px 14px rgba(0,0,0,.45)}
+.rank-row.look-scene .row-title{text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.rank-row.look-scene .row-note{text-shadow:0 1px 10px rgba(0,0,0,.6)}
 .rank-row.look-bold{
   color:var(--row-ink,#fff);
   background:linear-gradient(180deg, rgba(255,255,255,.16), transparent 55%), linear-gradient(118deg, var(--p1) 0%, var(--p2) 85%);
@@ -1085,6 +1098,12 @@ button,.rank-num,.deck-card,.q-pick{touch-action:manipulation}
 .board-input:focus{outline:none;box-shadow:0 0 0 3px color-mix(in oklab, var(--accent) 30%, transparent)}
 .board-form .btn{height:46px;padding:0 20px}
 .board-join{margin-top:14px;padding:12px 20px}
+.board-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 18px 18px 22px;border-radius:24px;
+  background:radial-gradient(80% 140% at 0% 0%, color-mix(in oklab, var(--accent) 14%, transparent), transparent 70%), var(--surface);box-shadow:var(--shadow-1)}
+.board-cta .cta-txt{flex:1 1 280px;color:var(--ink-dim);font-size:14.5px;line-height:1.5}
+.board-cta .btn{padding:11px 18px}
+.board-cta .btn svg{width:15px;height:15px}
+.app-ver{margin:56px 0 10px;text-align:center;font-size:11px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);opacity:.6}
 .board-join svg{width:16px;height:16px}
 
 .community{margin:64px 0 10px}
@@ -1472,30 +1491,40 @@ const Sound = (() => {
       return ctx;
     } catch { return null; }
   }
-  function blip(freq, dur, peak, type, slideTo, delay) {
+  /* Everything runs through one quiet bus with a low-pass filter, so
+     nothing is bright or clicky: soft sine "felt" taps, nothing above
+     ~1.6 kHz, and no sound at all while you drag past rows. */
+  let bus = null, lastAt = 0;
+  function out(c) {
+    if (bus) return bus;
+    const lp = c.createBiquadFilter();
+    lp.type = "lowpass"; lp.frequency.value = 1600; lp.Q.value = 0.4;
+    const vol = c.createGain();
+    vol.gain.value = 0.55;
+    lp.connect(vol); vol.connect(c.destination);
+    return (bus = lp);
+  }
+  function blip(freq, dur, peak, slideTo, delay) {
     const c = ac();
-    if (!c) return;
+    if (!c || document.hidden) return;
     const t = c.currentTime + (delay || 0);
     const o = c.createOscillator(), g = c.createGain();
-    o.type = type || "triangle";
+    o.type = "sine";
     o.frequency.setValueAtTime(freq, t);
     if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(peak, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(peak, t + 0.012);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(c.destination);
-    o.start(t); o.stop(t + dur + 0.02);
+    o.connect(g); g.connect(out(c));
+    o.start(t); o.stop(t + dur + 0.03);
   }
+  const rare = ms => { const n = Date.now(); if (n - lastAt < ms) return false; lastAt = n; return true; };
   return {
-    pickup() { blip(260, .07, .06, "sine", 320); },
-    tick(rank) { blip(560 + Math.min(rank, 20) * 26, .045, .05, "triangle"); },
-    drop() { blip(1300, .03, .05, "square"); blip(210, .11, .14, "sine", 95); },
-    pop() { blip(520, .06, .06, "sine", 880); },
-    win() {
-      blip(660, .08, .06, "triangle", null, 0);
-      blip(880, .08, .06, "triangle", null, .07);
-      blip(1320, .16, .07, "triangle", null, .14);
-    },
+    pickup() { },                                   // silent: the lift is visual
+    tick() { },                                     // silent: no clicking past every row
+    drop() { if (rare(120)) blip(196, .16, .05, 147); },          // soft low "thock"
+    pop() { if (rare(120)) blip(523, .14, .03, 587); },           // gentle rising note
+    win() { if (!rare(300)) return; blip(659, .22, .028); blip(988, .34, .022, null, .09); },  // two-note chime
   };
 })();
 
@@ -1946,15 +1975,16 @@ const Recs = (() => {
     if (!s) return null;
     const m = Media.fromTvmaze(s);
     return { id: s.id, name: s.name, type: s.type || "", lang: s.language || "", weight: s.weight || 0,
-      rating: (s.rating && s.rating.average) || 0, img: m.img, imgHi: m.imgHi, note: m.note };
+      rating: (s.rating && s.rating.average) || 0, img: m.img, imgHi: m.imgHi, note: m.note,
+      genres: Array.isArray(s.genres) ? s.genres.slice(0, 4) : [] };
   };
   const resolveId = title => cached("rs:" + normTitle(title), async () => {
     const s = await Tv.get("/singlesearch/shows?q=" + enc(title), GAP);
     return s ? s.id : 0;
   });
-  const people = id => cached("sp:" + id, async () => {
+  const people = id => cached("sp2:" + id, async () => {
     const s = await Tv.get("/shows/" + id + "?embed[]=cast&embed[]=crew", GAP);
-    if (!s || !s._embedded) return { creators: [], cast: [], lang: "" };
+    if (!s || !s._embedded) return { creators: [], cast: [], lang: "", genres: [] };
     const crew = s._embedded.crew || [], cast = s._embedded.cast || [];
     const creators = [], seen = new Set();
     for (const c of crew) {
@@ -1966,16 +1996,16 @@ const Recs = (() => {
     for (const c of cast) {
       if (!c.person || c.self || c.voice || lead.some(x => x.id === c.person.id)) continue;
       lead.push({ id: c.person.id, name: c.person.name });
-      if (lead.length >= 3) break;
+      if (lead.length >= 4) break;
     }
-    return { creators: creators.slice(0, 3), cast: lead, lang: s.language || "" };
+    return { creators: creators.slice(0, 3), cast: lead, lang: s.language || "", genres: Array.isArray(s.genres) ? s.genres : [] };
   });
-  const crewShows = pid => cached("cc:" + pid, async () => {
+  const crewShows = pid => cached("cc2:" + pid, async () => {
     const d = await Tv.get("/people/" + pid + "/crewcredits?embed=show", GAP);
     return (d || []).filter(c => /^(creator|developer)$/i.test(c.type || "") && c._embedded)
       .map(c => slim(c._embedded.show)).filter(Boolean);
   });
-  const castShows = pid => cached("ac:" + pid, async () => {
+  const castShows = pid => cached("ac2:" + pid, async () => {
     const d = await Tv.get("/people/" + pid + "/castcredits?embed=show", GAP);
     return (d || []).filter(c => !c.self && !c.voice && c._embedded)
       .map(c => slim(c._embedded.show)).filter(Boolean);
@@ -1993,67 +2023,113 @@ const Recs = (() => {
 
   function ranked(run, list) {
     const have = haveSets(list);
+    // which seeds still count, and how much (your current top matters most)
+    const seedW = new Map();
+    // #1 counts most and it falls off quickly: 1.9, 1.63, 1.4, 1.2, 1.04 … floor .35
+    list.items.forEach((it, i) => seedW.set(it.id, it.unranked ? .45 : Math.max(.35, 1.9 * Math.pow(.86, i))));
+    const gTotal = [...run.genres.values()].reduce((a, b) => a + b, 0) || 1;
     return [...run.cands.values()]
       .filter(c => !have.ids.has(c.show.id) && !have.names.has(normTitle(c.show.name)))
       .map(c => {
         const s = c.show;
-        let score = c.score + Math.min(s.weight, 100) / 45 + s.rating / 4;
+        // links through shows you've since removed stop counting
+        let link = 0;
+        const parts = [];
+        for (const [sid, pts] of c.by) {
+          const w = seedW.get(sid);
+          if (w === undefined) continue;
+          link += pts * w;
+          parts.push([pts * w, c.why.get(sid)]);
+        }
+        if (!link) return null;
+        // the strongest connection is the one the card leads with
+        const reasons = parts.sort((x, y) => y[0] - x[0]).map(x => x[1]);
+        let score = link + Math.min(s.weight, 100) / 45 + s.rating / 4;
+        // shares the genres you rank highest
+        let g = 0;
+        for (const x of (s.genres || [])) g += (run.genres.get(x) || 0) / gTotal;
+        score += g * 3.2;
         if (run.langs.size && s.lang && !run.langs.has(s.lang)) score *= .55;
-        return { show: s, score, reasons: c.reasons };
+        // a little shuffle each visit so the deck isn't the same order every time
+        if (!run.jit.has(s.id)) run.jit.set(s.id, .9 + Math.random() * .2);
+        score *= run.jit.get(s.id);
+        return { show: s, score, reasons };
       })
-      .filter(c => c.score > 2.4)
+      .filter(c => c && c.score > 2.4)
       .sort((a, b) => b.score - a.score);
   }
 
-  /* start (or resume) a run; onUpdate(sortedCandidates, done) */
-  function start(list, onUpdate) {
-    let run = runs.get(list.id);
-    if (run) {
-      run.listeners = [onUpdate];
-      onUpdate(ranked(run, list), run.done);
-      if (run.running || run.done) return;
-    } else {
-      run = { cands: new Map(), langs: new Set(), done: false, running: false, seedIdx: 0, listeners: [onUpdate] };
-      runs.set(list.id, run);
-    }
+  /* Seeds are every show on the list (top first). Each seed is walked
+     once; add a show and only that show gets walked, then the deck
+     re-sorts. Reorder, and the weights follow the new order. */
+  function seedsOf(list) {
+    const rk = list.items.filter(it => !it.unranked), un = list.items.filter(it => it.unranked);
+    return rk.slice(0, 25).concat(un.slice(0, 8));
+  }
+  const emit = (run, list, done) => { const L = getList(list.id) || list; for (const fn of run.listeners) fn(ranked(run, L), done, run.walked.size); };
+  async function walk(run, list) {
+    if (run.running) { run.again = true; return; }
     run.running = true;
-    (async () => {
-      const seeds = list.items.filter(it => !it.unranked).slice(0, 12)
-        .concat(list.items.filter(it => it.unranked).slice(0, 3));
-      for (; run.seedIdx < seeds.length; run.seedIdx++) {
-        const si = run.seedIdx;
-        const it = seeds[si];
+    do {
+      run.again = false;
+      run.done = false;
+      const L = getList(list.id);
+      if (!L) break;
+      const todo = seedsOf(L).filter(it => !run.walked.has(it.id));
+      if (!todo.length) { emit(run, L, false); }
+      for (const it of todo) {
         if (!getList(list.id)) break;
-        const w = it.unranked ? .7 : Math.max(.6, 1.6 - si * .08);
+        run.walked.add(it.id);
         try {
           let id = it.tvmazeId || await resolveId(it.title);
           if (!id) continue;
           if (!it.tvmazeId) { const live = getList(list.id); const li = live && live.items.find(x => x.id === it.id); if (li) li.tvmazeId = id; }
           const ppl = await people(id);
           if (ppl.lang) run.langs.add(ppl.lang);
+          const gw = it.unranked ? .5 : 1;
+          for (const g of (ppl.genres || [])) run.genres.set(g, (run.genres.get(g) || 0) + gw);
           const add = (s, pts, reason) => {
             if (!s || s.id === id || BAD_TYPES.has(s.type) || s.weight < 8) return;
             let c = run.cands.get(s.id);
-            if (!c) { c = { show: s, score: 0, reasons: [], seeds: new Set() }; run.cands.set(s.id, c); }
-            const firstFromSeed = !c.seeds.has(it.id);
-            c.score += firstFromSeed ? pts : pts * .35;
-            if (firstFromSeed) { c.seeds.add(it.id); c.reasons.push(reason); }
+            if (!c) { c = { show: s, by: new Map(), why: new Map() }; run.cands.set(s.id, c); }
+            const prev = c.by.get(it.id) || 0;
+            // first link from a seed counts in full, extra links from the same seed a little
+            c.by.set(it.id, prev ? prev + pts * .35 : pts);
+            if (!c.why.has(it.id)) c.why.set(it.id, reason);
           };
-          for (const p of ppl.creators.slice(0, 2)) {
-            for (const s of await crewShows(p.id)) add(s, 3.2 * w, "From " + p.name + ", who made " + it.title);
+          for (const p of ppl.creators.slice(0, 3)) {
+            for (const s of await crewShows(p.id)) add(s, 3.2, "From " + p.name + ", who made " + it.title);
           }
-          for (const [k, p] of ppl.cast.slice(0, 2).entries()) {
-            for (const s of await castShows(p.id)) add(s, (k === 0 ? 1.5 : 1.1) * w, p.name + " from " + it.title);
+          for (const [k, p] of ppl.cast.slice(0, 3).entries()) {
+            for (const s of await castShows(p.id)) add(s, k === 0 ? 1.5 : 1.05, p.name + " from " + it.title);
           }
-        } catch { if (!navigator.onLine) break; }
-        for (const fn of run.listeners) fn(ranked(run, list), false);
+        } catch { if (!navigator.onLine) { run.walked.delete(it.id); break; } }
+        emit(run, list, false);
       }
-      run.running = false;
-      run.done = true;
-      for (const fn of run.listeners) fn(ranked(run, list), true);
-    })();
+    } while (run.again);
+    run.running = false;
+    run.done = true;
+    emit(run, list, true);
   }
-  return { start, reset: id => runs.delete(id) };
+  /* start (or resume) a run; onUpdate(sortedCandidates, done) */
+  function start(list, onUpdate) {
+    let run = runs.get(list.id);
+    if (!run) {
+      run = { cands: new Map(), langs: new Set(), genres: new Map(), jit: new Map(), walked: new Set(),
+              done: false, running: false, again: false, listeners: [] };
+      runs.set(list.id, run);
+    }
+    run.listeners = [onUpdate];
+    if (run.cands.size) onUpdate(ranked(run, list), run.done && !run.running, run.walked.size);
+    walk(run, list);
+  }
+  /* the list changed: walk any new shows, re-sort for the new order */
+  function nudge(list) {
+    const run = runs.get(list.id);
+    if (!run || !run.listeners.length) return;
+    walk(run, list);
+  }
+  return { start, nudge, reset: id => runs.delete(id) };
 })();
 
 /* ------------------------------ templates ------------------ */
@@ -2088,7 +2164,7 @@ function seededState() {
   s.lists.push({
     id: uid(),
     title: "Best TV Shows of All Time",
-    subtitle: "The starter list — type a show below and watch the row dress itself.",
+    subtitle: "The starter list — type a show above and watch the row dress itself.",
     theme: "broadcast",
     template: "tv-shows",
     items: [
@@ -2101,7 +2177,7 @@ function seededState() {
     createdAt: Date.now(),
     updatedAt: Date.now(),
   });
-  s.settings = { sound: true, v4: 1 };
+  s.settings = { sound: true, v4: 1, v9: 1 };
   return s;
 }
 
@@ -2129,6 +2205,13 @@ function migrate(s) {
     normalize(l);
   }
   s.settings.v4 = 1;
+  if (!s.settings.v9) {
+    for (const l of s.lists) for (const it of l.items) {
+      if (it.lookPicked) continue;
+      if ((it.img || it.bg) && (it.look === "glow" || it.look === "tint" || it.look === "scene")) delete it.look;
+    }
+    s.settings.v9 = 1;
+  }
   return s;
 }
 
@@ -2140,6 +2223,7 @@ const getList = id => state.lists.find(l => l.id === id);
 
 /* the view that's on screen right now */
 const View = { listId: null, findQ: "", pub: null };
+const APP_VERSION = "v9";
 let pubGen = 0;
 
 /* ---- sync ---- */
@@ -2160,7 +2244,9 @@ function persist(list) {
   if (list) list.updatedAt = Date.now();
   Store.save(state, cacheKey());
   schedulePush();
+  if (list && isTv(list) && View.listId === list.id) nudgeRecs(list);
 }
+const nudgeRecs = debounce(list => { if (View.listId === list.id) Recs.nudge(list); }, 1200);
 async function doPush() {
   clearTimeout(pushTimer);
   pushDirty = false;
@@ -2530,6 +2616,7 @@ function renderHome() {
   grid.appendChild(add);
   app.appendChild(grid);
   if (API.mode === "supabase") app.appendChild(buildCommunity());
+  app.appendChild(el("div", "app-ver", "ALL·TIMERS · " + APP_VERSION));
 }
 
 function buildTopbar(isHome) {
@@ -3355,7 +3442,22 @@ function buildDiscover(list, ol) {
   };
 
   const body = el("div", "disc-body");
-  body.appendChild(el("p", "disc-sub", "Picked from the creators and stars of your top shows. Swipe right if you've seen it — it goes on your Unranked shelf to place later. Swipe left if you haven't."));
+  const sub = el("p", "disc-sub", "Picked from the real creators and cast of the shows on your list. Swipe right if you've seen it — it goes on your Unranked shelf to place later. Swipe left if you haven't.");
+  body.appendChild(sub);
+  // how often each suggestion has been put in front of you without an answer
+  const SEENK = "alltimers.recseen." + list.id;
+  let shownMap = {};
+  try { shownMap = JSON.parse(localStorage.getItem(SEENK) || "{}") || {}; } catch { shownMap = {}; }
+  const shownNow = new Set();
+  const markShown = id => {
+    if (shownNow.has(id)) return;
+    shownNow.add(id);
+    shownMap[id] = (shownMap[id] || 0) + 1;
+    const ks = Object.keys(shownMap);
+    if (ks.length > 400) delete shownMap[ks[0]];
+    try { localStorage.setItem(SEENK, JSON.stringify(shownMap)); } catch { }
+  };
+  const fresher = c => c.score * Math.pow(.72, shownMap[c.show.id] || 0);
   const deck = el("div", "deck");
   deck.setAttribute("aria-live", "polite");
   const actions = el("div", "deck-actions");
@@ -3418,6 +3520,7 @@ function buildDiscover(list, ol) {
       }
       n.dataset.depth = depth;
       n.style.zIndex = String(10 - depth);
+      if (depth === 0) markShown(c.show.id);
       if (depth === 0 && n._pal) deckGlow(n._pal);
       if (!n.classList.contains("grabbing")) n.style.transform = "";
     });
@@ -3554,18 +3657,22 @@ function buildDiscover(list, ol) {
     else if (e.key === "ArrowLeft") { e.preventDefault(); decide("no"); }
   });
 
-  function onRecs(cands, isDone) {
+  function onRecs(cands, isDone, nSeeds) {
     if (View.listId !== list.id) return;
     done = isDone;
+    if (nSeeds) sub.textContent = "Picked from the real creators and cast of " + plural(nSeeds, "show") +
+      " on your list — the higher you rank a show, the more it counts. Swipe right if you've seen it (it goes on your Unranked shelf), left if you haven't.";
     const have = new Set(list.items.map(it => it.tvmazeId).filter(Boolean));
     const haveNames = new Set(list.items.map(it => normTitle(it.title)));
     const dismissed = new Set(list.dismissed || []);
+    if (isDone === false && !cands.length && queue.length) return;
     const fresh = cands.filter(c => !answered.has(c.show.id) && !have.has(c.show.id) &&
       !haveNames.has(normTitle(c.show.name)) && !dismissed.has(c.show.id));
     // the three cards on screen stay put; everything behind them re-sorts
-    const keep = queue.slice(0, 3).map(c => c.show.id).filter(id => fresh.some(c => c.show.id === id) || skipped.has(id));
+    // only the card in your hand stays put; everything behind it follows the latest list
+    const keep = queue.slice(0, 1).map(c => c.show.id).filter(id => fresh.some(c => c.show.id === id) || skipped.has(id));
     const front = keep.map(id => fresh.find(c => c.show.id === id) || queue.find(c => c.show.id === id)).filter(Boolean);
-    const rest = fresh.filter(c => !keep.includes(c.show.id));
+    const rest = fresh.filter(c => !keep.includes(c.show.id)).sort((a, b) => fresher(b) - fresher(a));
     queue = front.concat(rest.filter(c => !skipped.has(c.show.id)), rest.filter(c => skipped.has(c.show.id)));
     render();
   }
@@ -3575,7 +3682,7 @@ function buildDiscover(list, ol) {
     started = true;
     render();
     if (!list.items.length) { done = true; render(); return; }
-    Recs.start(list, onRecs);
+    Recs.start(list, (c, d, n) => { if (document.contains(sec)) onRecs(c, d, n); });
   }
   setTimeout(boot, 900);
   return sec;
@@ -3829,7 +3936,7 @@ async function applyMedia(list, ref, media, opts) {
   delete item.tried;
   if (!item.custom) { item.c1 = pal.c1; item.c2 = pal.c2; item.palette = pal.palette || []; }
   const hasArt = !!(item.img || item.bg);
-  if (!item.look || (item.look === "scene" && !item.bg && !item.img)) item.look = hasArt ? "glow" : "tint";
+  if (!item.lookPicked) delete item.look;
   persist(live);
   refreshRow(live, item, { bloom: hasArt });
   return hasArt;
@@ -3846,10 +3953,10 @@ async function applyArt(list, ref, art, kind) {
   if (kind === "poster") {
     item.img = art.img; item.imgHi = art.imgHi;
     if (!item.custom) { item.c1 = p.c1; item.c2 = p.c2; item.palette = p.palette || []; }
-    if (!item.look || item.look === "plain") item.look = "glow";
+    if (!item.lookPicked) delete item.look;
   } else {
     item.bg = art.imgHi;
-    item.look = "scene";
+    if (!item.lookPicked) delete item.look;
     if (!item.custom && !(item.palette && item.palette.length)) { item.c1 = p.c1; item.c2 = p.c2; item.palette = p.palette || []; }
   }
   delete item.tried;
@@ -4019,7 +4126,7 @@ function buildRow(list, item, index, ol) {
   if (View.findQ && itemMatches(item, View.findQ)) li.classList.add("find-hit");
 
   const hasArt = !!(item.img || item.bg);
-  const look = normLook(item.look) || (hasArt ? "glow" : (item.c1 ? "tint" : "plain"));
+  const look = normLook(item.look) || (hasArt ? "scene" : (item.c1 ? "tint" : "plain"));
   const pal = (item.palette && item.palette.length) ? item.palette : [];
   if (item.c1) {
     li.style.setProperty("--p1", item.c1);
@@ -4176,7 +4283,7 @@ function buildStyleStrip(list, item, ol) {
   lookGrp.appendChild(el("span", "lbl", "Look"));
   const seg = el("div", "seg");
   const hasArt = !!(item.img || item.bg);
-  const cur = normLook(item.look) || (hasArt ? "glow" : (item.c1 ? "tint" : "plain"));
+  const cur = normLook(item.look) || (hasArt ? "scene" : (item.c1 ? "tint" : "plain"));
   for (const [id, label] of [["plain", "Plain"], ["tint", "Subtle"], ["glow", "Glow"], ["scene", "Scene"], ["bold", "Bold"]]) {
     const b = el("button", "seg-btn" + (cur === id ? " active" : ""), label);
     b.type = "button";
@@ -4186,6 +4293,7 @@ function buildStyleStrip(list, item, ol) {
       if (normLook(item.look) === id) return;
       History.push(list, "Restyled “" + item.title + "”");
       item.look = id;
+      item.lookPicked = 1;
       persist(list);
       rebuildRowKeepStrip(list, item, ol);
     });
@@ -4961,7 +5069,7 @@ function openArtPicker(listRef, itemRef) {
     History.push(list, "Removed artwork from “" + item.title + "”");
     delete item.img; delete item.imgHi; delete item.bg; delete item.source;
     if (!item.custom) { const h = Media.hashColors(item.title); item.c1 = h.c1; item.c2 = h.c2; item.palette = []; }
-    if (item.look === "scene" || item.look === "glow") item.look = "tint";
+    if (!item.lookPicked) delete item.look;
     item.tried = 1;
     persist(list);
     refreshRow(list, item);
@@ -5258,8 +5366,30 @@ function buildShareRow(list) {
 
 function paintOwnBoard(list, slot) {
   slot.innerHTML = "";
-  if (API.mode !== "supabase" || !API.user || !list.public) return;
-  slot.appendChild(buildBoard(API.user, list.id, null));
+  if (API.mode !== "supabase") return;
+  if (API.user && list.public) { slot.appendChild(buildBoard(API.user, list.id, null)); return; }
+  // private (or signed out): show where the conversation would be, and the one tap that opens it
+  const sec = el("section", "board board-off");
+  const head = el("div", "board-head");
+  const h3 = el("h3");
+  h3.innerHTML = "Talk about <em>this list</em>";
+  head.appendChild(h3);
+  sec.appendChild(head);
+  const card = el("div", "board-cta");
+  card.appendChild(el("div", "cta-txt", API.user
+    ? "Comments are off because this list is private. Make it public and it shows up on everyone's front page, with a message board right here."
+    : "Sign in to share this list and let people comment on it."));
+  const go = el("button", "btn btn-accent");
+  go.type = "button";
+  go.innerHTML = ICONS.globe + "<span>" + (API.user ? "Make it public" : "Sign in to share") + "</span>";
+  go.addEventListener("click", () => {
+    if (!API.user) { openAuthModal("register"); return; }
+    const sw = document.querySelector(".pub-switch");
+    if (sw) { sw.scrollIntoView({ block: "center", behavior: "smooth" }); sw.click(); }
+  });
+  card.appendChild(go);
+  sec.appendChild(card);
+  slot.appendChild(sec);
 }
 
 function refreshBoards() {
@@ -5579,7 +5709,7 @@ function buildViewRow(list, item, index, rc) {
   else if (!unr && index < 3) li.classList.add("is-podium");
   if (unr) li.classList.add("unranked");
   const hasArt = !!(item.img || item.bg);
-  const look = normLook(item.look) || (hasArt ? "glow" : (item.c1 ? "tint" : "plain"));
+  const look = normLook(item.look) || (hasArt ? "scene" : (item.c1 ? "tint" : "plain"));
   const pal = item.palette || [];
   if (item.c1) {
     li.style.setProperty("--p1", item.c1);
