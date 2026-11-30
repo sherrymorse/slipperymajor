@@ -257,9 +257,9 @@ input,textarea{font-family:inherit}
 .list-sub:focus{box-shadow:0 0 0 3px color-mix(in oklab, var(--accent) 40%, transparent)}
 
 .list-toolbar{
-  position:sticky;top:12px;z-index:25;
+  position:relative;z-index:25;
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  margin:22px 0 26px;padding:8px 8px 8px 16px;border-radius:999px;
+  margin:18px 0 14px;padding:8px 8px 8px 16px;border-radius:999px;
   background:var(--glass);box-shadow:var(--shadow-1);
 }
 .toolbar-right{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
@@ -294,7 +294,7 @@ input,textarea{font-family:inherit}
   padding:12px 12px 12px 0;min-height:94px;
   box-shadow:var(--shadow-1);
   overflow:hidden;
-  scroll-margin:110px 0 200px;
+  scroll-margin:190px 0 120px;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
   transition:box-shadow .35s var(--ease), opacity .3s;
 }
@@ -473,7 +473,7 @@ input,textarea{font-family:inherit}
 }
 .rank-list.sorting > .rank-row.lifted.dropping{transition:transform .3s cubic-bezier(.2,1.05,.3,1), box-shadow .3s}
 body.drag-active{cursor:grabbing;-webkit-user-select:none;user-select:none}
-body.drag-active .add-wrap,body.drag-active .list-toolbar{opacity:.15;pointer-events:none}
+body.drag-active .add-wrap,body.drag-active .list-toolbar,body.drag-active .find-wrap{opacity:.15;pointer-events:none}
 
 /* inline edit */
 .row-edit{display:grid;gap:8px;padding:2px 8px 2px 0}
@@ -577,7 +577,7 @@ body.drag-active .add-wrap,body.drag-active .list-toolbar{opacity:.15;pointer-ev
 /* ============================================================
    Add bar (sticky glass) + suggestions
    ============================================================ */
-.add-wrap{position:sticky;bottom:max(16px, env(safe-area-inset-bottom));z-index:30;margin-top:26px;transition:opacity .25s var(--ease)}
+.add-wrap{position:sticky;top:max(10px, env(safe-area-inset-top));z-index:30;margin:0 0 24px;transition:opacity .25s var(--ease)}
 .add-bar{
   display:grid;grid-template-columns:1fr auto;gap:8px 10px;
   background:var(--glass);
@@ -598,13 +598,13 @@ body.drag-active .add-wrap,body.drag-active .list-toolbar{opacity:.15;pointer-ev
 .add-hint kbd{font-family:var(--font-mono);font-size:10px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;margin:0 1px;color:var(--ink);background:var(--surface)}
 
 .sugg-panel{
-  position:absolute;left:0;right:0;bottom:calc(100% + 10px);z-index:40;
+  position:absolute;left:0;right:0;top:calc(100% + 10px);z-index:40;
   background:var(--surface);
   border:none;border-radius:24px;padding:6px;
-  box-shadow:0 -20px 50px -20px rgb(var(--sh) / .5), var(--shadow-2);
-  max-height:min(420px, 56vh);overflow-y:auto;animation:panel .28s var(--spring);
+  box-shadow:0 24px 50px -20px rgb(var(--sh) / .5), var(--shadow-2);
+  max-height:min(440px, 58vh);overflow-y:auto;overscroll-behavior:contain;animation:panel .28s var(--spring);
 }
-@keyframes panel{from{opacity:0;transform:translateY(8px) scale(.985)}}
+@keyframes panel{from{opacity:0;transform:translateY(-8px) scale(.985)}}
 .sugg{
   display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;
   width:100%;text-align:left;padding:8px 10px;border:none;background:transparent;color:var(--ink);border-radius:16px;
@@ -925,6 +925,9 @@ button,.rank-num,.deck-card,.q-pick{touch-action:manipulation}
 .cred-row + .cred-row{border-top:1px solid var(--line)}
 .cred-lbl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim)}
 .cred-val{font-family:var(--font-mono);font-size:16px;font-weight:600;color:var(--ink);overflow-wrap:anywhere;text-align:right;-webkit-user-select:all;user-select:all}
+.cred-ver{font-size:12.5px;font-weight:650;padding:0 0 12px;line-height:1.45}
+.cred-ver.good{color:var(--up)}
+.cred-ver.bad{color:var(--down)}
 .cred-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .cred-btns .btn{flex:1;justify-content:center;min-height:46px}
 .cred-tip{font-size:12.5px;color:var(--ink-dim);text-align:center;line-height:1.5;margin:12px 4px 0}
@@ -965,7 +968,7 @@ button,.rank-num,.deck-card,.q-pick{touch-action:manipulation}
   .rank-row.is-top .row-title{font-size:24px}
   .row-ctl{opacity:1;gap:0}
   .row-ctl .drag-handle{display:none}
-  .list-toolbar{border-radius:24px;padding:8px;top:8px}
+  .list-toolbar{border-radius:24px;padding:8px}
   .swatches{order:2;width:100%;justify-content:center;padding:4px 0 2px}
   .toolbar-right{width:100%;justify-content:space-between}
   .find{flex:1}
@@ -1011,7 +1014,7 @@ button,.rank-num,.deck-card,.q-pick{touch-action:manipulation}
 @media print{
   @page{margin:14mm}
   body{background:#fff!important;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .ambient,.grain,.topbar,.list-toolbar,.row-ctl,.add-wrap,.backlink,.toast,.card-del,.row-style,.row-actions,.delta,.discover,.rank-it,.unranked-head .btn{display:none!important}
+  .ambient,.grain,.topbar,.list-toolbar,.row-ctl,.add-wrap,.find-wrap,.board,.share-row,.community,.view-tools,.backlink,.toast,.card-del,.row-style,.row-actions,.delta,.discover,.rank-it,.unranked-head .btn{display:none!important}
   .app{max-width:none;padding:0}
   .list-title{font-size:36pt}
   .rank-list{gap:3mm}
@@ -1023,6 +1026,102 @@ button,.rank-num,.deck-card,.q-pick{touch-action:manipulation}
   .print-footer{margin-top:8mm;padding-top:3mm;border-top:1px solid #ccc;font-size:8.5pt;color:#666;display:flex!important;justify-content:space-between}
 }
 .print-footer{display:none}
+
+/* ============================================================
+   v8 — find bar at the bottom, public lists, message boards
+   ============================================================ */
+.find-wrap{position:sticky;bottom:max(14px, env(safe-area-inset-bottom));z-index:28;display:flex;justify-content:center;margin-top:30px;pointer-events:none;transition:opacity .25s var(--ease)}
+.find-wrap .find{pointer-events:auto;height:46px;width:min(380px, 100%);padding:0 16px;background:var(--glass);box-shadow:var(--shadow-2);color:var(--ink-dim)}
+.find-wrap .find input{width:100%;font-size:16px}
+.find-wrap .find:focus-within{background:var(--surface)}
+
+.share-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.share-row:empty{display:none}
+.pub-switch{
+  display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 16px 0 5px;border:none;border-radius:999px;cursor:pointer;
+  background:color-mix(in oklab, var(--ink) 7%, transparent);color:var(--ink);font-weight:700;font-size:13.5px;
+  transition:background .3s var(--ease), box-shadow .3s var(--ease);
+}
+.pub-switch .knob{width:46px;height:28px;border-radius:999px;position:relative;background:color-mix(in oklab, var(--ink) 18%, transparent);transition:background .3s var(--ease)}
+.pub-switch .knob::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .38s var(--spring)}
+.pub-switch.on{background:color-mix(in oklab, var(--accent) 14%, transparent);box-shadow:inset 0 0 0 1.5px color-mix(in oklab, var(--accent) 45%, transparent)}
+.pub-switch.on .knob{background:linear-gradient(140deg,var(--accent),var(--accent-2))}
+.pub-switch.on .knob::after{transform:translateX(18px)}
+.pub-switch svg{width:15px;height:15px}
+.pub-hint{font-size:13px;color:var(--ink-dim)}
+.pub-link{padding:8px 14px;font-size:13px}
+.pub-link[hidden]{display:none}
+
+.board{margin:54px 0 8px}
+.board-head{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+.board-head h3{font-family:var(--font-display);font-variation-settings:var(--soft);font-weight:540;font-size:32px;letter-spacing:-.02em;margin:0}
+.board-head h3 em{font-style:italic;background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.board-count{font-size:12.5px;font-weight:650;color:var(--ink-dim)}
+.board-feed{display:grid;gap:10px}
+.board-empty{padding:22px;border-radius:var(--r-lg);background:color-mix(in oklab, var(--surface) 60%, transparent);color:var(--ink-dim);font-size:14px;text-align:center}
+.post{
+  position:relative;display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:start;
+  padding:14px 14px 14px 14px;border-radius:22px;background:var(--surface);box-shadow:var(--shadow-1);
+  animation:rise .5s var(--spring) backwards;
+}
+.post.by-owner{background:radial-gradient(80% 120% at 0% 0%, color-mix(in oklab, var(--accent) 10%, transparent), transparent 70%), var(--surface)}
+.post .avatar,.board-form .avatar,.card-owner .avatar,.view-owner .avatar{background:hsl(var(--ah, 250) 62% 58%);color:#fff}
+.post .avatar{width:36px;height:36px;font-size:15px}
+.post-meta{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-dim);margin-bottom:3px}
+.post-meta b{color:var(--ink);font-size:14px}
+.post-tag{font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in oklab, var(--accent) 45%, transparent);border-radius:999px;padding:2px 7px}
+.post-body{font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.post-del{opacity:.45;width:32px;height:32px}
+.post-del:hover,.post-del:focus-visible{opacity:1}
+.board-form{
+  display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:end;margin-top:14px;
+  padding:12px;border-radius:24px;background:var(--glass);box-shadow:var(--shadow-1);
+}
+.board-form .avatar{width:36px;height:36px;font-size:15px;align-self:center}
+.board-input{
+  width:100%;min-height:46px;max-height:220px;resize:none;border:none;border-radius:16px;padding:12px 14px;
+  font:inherit;font-size:16px;line-height:1.45;color:var(--ink);background:color-mix(in oklab, var(--surface) 80%, transparent);
+}
+.board-input:focus{outline:none;box-shadow:0 0 0 3px color-mix(in oklab, var(--accent) 30%, transparent)}
+.board-form .btn{height:46px;padding:0 20px}
+.board-join{margin-top:14px;padding:12px 20px}
+.board-join svg{width:16px;height:16px}
+
+.community{margin:64px 0 10px}
+.community-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.community-head h2{font-family:var(--font-display);font-variation-settings:var(--soft);font-weight:540;font-size:clamp(30px, 4vw, 40px);letter-spacing:-.025em;margin:0;line-height:1}
+.community-head h2 em{font-style:italic;background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.community-head p{margin:6px 0 0;color:var(--ink-dim);font-size:14.5px;max-width:52ch}
+.community-empty{grid-column:1 / -1;padding:26px;border-radius:var(--r-xl);background:color-mix(in oklab, var(--surface) 60%, transparent);color:var(--ink-dim);font-size:14.5px;text-align:center}
+.card-owner{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:650;color:var(--ink-dim);margin:0 0 8px}
+.card-owner .avatar{width:22px;height:22px;font-size:11px}
+.pub-chip{
+  position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:5px;
+  font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:999px;
+  background:var(--surface);color:var(--accent);box-shadow:var(--shadow-1);
+}
+.pub-chip svg{width:11px;height:11px}
+.card-talk{display:inline-flex;align-items:center;gap:5px}
+.card-talk svg{width:13px;height:13px}
+.card-talk.new{color:var(--accent);font-weight:800}
+
+.view-owner{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:inherit}
+.view-owner .avatar{width:24px;height:24px;font-size:11.5px}
+.view-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.view-tools .btn{padding:8px 14px;font-size:13px}
+.view-shelf{list-style:none;margin:26px 2px 4px;font-family:var(--font-display);font-variation-settings:var(--soft);font-style:italic;font-size:26px;letter-spacing:-.02em}
+.view-shelf small{font-family:var(--font-ui, inherit);font-style:normal;font-size:13px;color:var(--ink-dim);margin-left:10px;letter-spacing:0}
+.rank-list.view-only .rank-row{-webkit-user-select:text;user-select:text}
+.pub-loading{display:flex;align-items:center;gap:10px;color:var(--ink-dim);padding:40px 4px}
+.pub-loading .spin{width:14px;height:14px;border-radius:50%;border:2px solid color-mix(in oklab, var(--accent) 30%, transparent);border-top-color:var(--accent);animation:spin .8s linear infinite}
+@media (max-width:640px){
+  .board-head h3{font-size:27px}
+  .post{grid-template-columns:32px 1fr auto;gap:10px;padding:12px}
+  .post .avatar{width:32px;height:32px}
+  .board-form{grid-template-columns:1fr auto}
+  .board-form .avatar{display:none}
+  .pub-hint{flex-basis:100%;order:3}
+}
 </style>
 </head>
 <body>
@@ -1215,6 +1314,18 @@ const API = {
     const r = await fetch("/api/data", { method: "PUT", headers: this.hdr(), body: JSON.stringify(data) });
     if (r.status === 401) { this.clearSession(); throw new Error("session expired"); }
     if (!r.ok) throw new Error("save failed");
+  },
+  /* ---- shared lists + message boards (community SQL) ---- */
+  publicLists() { return this.rpc("at_public_lists", {}); },
+  publicList(owner, id) { return this.rpc("at_public_list", { p_owner: owner, p_list: id }); },
+  comments(owner, id) { return this.rpc("at_list_comments", { p_owner: owner, p_list: id }); },
+  async postComment(owner, id, body) {
+    try { return await this.rpc("at_comment_post", { p_token: this.token, p_owner: owner, p_list: id, p_body: body }); }
+    catch (e) { if (e.expired) { this.clearSession(); throw new Error("Your session ended — sign in again"); } throw e; }
+  },
+  async deleteComment(cid) {
+    try { await this.rpc("at_comment_delete", { p_token: this.token, p_id: cid }); }
+    catch (e) { if (e.expired) { this.clearSession(); throw new Error("Your session ended — sign in again"); } throw e; }
   },
   /* last-chance save as the page closes */
   saveOnExit(data) {
@@ -2028,7 +2139,8 @@ Store.save(state, cacheKey());
 const getList = id => state.lists.find(l => l.id === id);
 
 /* the view that's on screen right now */
-const View = { listId: null, findQ: "" };
+const View = { listId: null, findQ: "", pub: null };
+let pubGen = 0;
 
 /* ---- sync ---- */
 let pushTimer = null, pushDirty = false, pushWarned = false, pushDirtySince = 0;
@@ -2144,6 +2256,9 @@ const History = (() => {
 
 /* ------------------------------ icons ---------------------- */
 const ICONS = {
+  chat:  '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.2c0-1 .8-1.7 1.7-1.7h7.6c1 0 1.7.8 1.7 1.7v5c0 1-.8 1.7-1.7 1.7H7l-3 2.6v-2.6h0c-.9 0-1.5-.8-1.5-1.7z"/></svg>',
+  globe: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="5.8"/><path d="M2.4 8h11.2M8 2.2c1.7 1.6 2.5 3.6 2.5 5.8S9.7 12.2 8 13.8M8 2.2C6.3 3.8 5.5 5.8 5.5 8s.8 4.2 2.5 5.8"/></svg>',
+  link:  '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 9.2a2.6 2.6 0 0 0 3.7 0l2-2a2.6 2.6 0 0 0-3.7-3.7l-.8.8M9.2 6.8a2.6 2.6 0 0 0-3.7 0l-2 2a2.6 2.6 0 0 0 3.7 3.7l.8-.8"/></svg>',
   grip:  '<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3.5" r="1.3"/><circle cx="10.5" cy="3.5" r="1.3"/><circle cx="5.5" cy="8" r="1.3"/><circle cx="10.5" cy="8" r="1.3"/><circle cx="5.5" cy="12.5" r="1.3"/><circle cx="10.5" cy="12.5" r="1.3"/></svg>',
   up:    '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12.5v-9M4 7l4-3.5L12 7"/></svg>',
   down:  '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5v9M4 9l4 3.5L12 9"/></svg>',
@@ -2181,6 +2296,17 @@ function route(opts) {
   opts = opts || {};
   const y = window.scrollY;
   const hash = location.hash || "#/";
+  const pm = hash.match(/^#\/u\/([a-z0-9_.-]{3,24})\/([A-Za-z0-9_-]{1,64})$/i);
+  if (pm) {
+    const key = pm[1].toLowerCase() + "/" + pm[2];
+    // a quiet re-route (sign-in sync, tab refocus) keeps the page and just refreshes its board
+    if (opts.quiet && View.pub === key) { refreshBoards(); return; }
+    renderPublic(pm[1].toLowerCase(), pm[2]);
+    window.scrollTo(0, opts.keepScroll ? y : 0);
+    return;
+  }
+  View.pub = null;
+  pubGen++;
   const m = hash.match(/^#\/list\/([a-z0-9]+)$/i);
   if (m && getList(m[1])) renderList(m[1], opts);
   else renderHome();
@@ -2369,8 +2495,17 @@ function renderHome() {
     const rc = rankedCount(list), unr = list.items.length - rc;
     const meta = el("div", "card-meta");
     meta.appendChild(el("span", "card-count", rc + " ranked" + (unr ? " · " + unr + " unranked" : "")));
-    meta.appendChild(el("span", null, fmtDate(list.updatedAt)));
+    if (list.public && API.user) {
+      const talk = el("span", "card-talk");
+      talk.dataset.talk = API.user + "/" + list.id;
+      meta.appendChild(talk);
+    } else meta.appendChild(el("span", null, fmtDate(list.updatedAt)));
     card.appendChild(meta);
+    if (list.public && API.user) {
+      const chip = el("span", "pub-chip");
+      chip.innerHTML = ICONS.globe + "<span>Public</span>";
+      card.appendChild(chip);
+    }
 
     const del = el("button", "iconbtn danger card-del");
     del.setAttribute("aria-label", "Delete list");
@@ -2394,6 +2529,7 @@ function renderHome() {
   add.addEventListener("click", openNewListModal);
   grid.appendChild(add);
   app.appendChild(grid);
+  if (API.mode === "supabase") app.appendChild(buildCommunity());
 }
 
 function buildTopbar(isHome) {
@@ -2498,7 +2634,7 @@ function openAuthModal(mode, opts) {
   const uRow = el("div", "auth-row");
   const u = el("input");
   u.type = "text"; u.name = "username"; u.id = "at-username"; u.maxLength = 24;
-  u.autocomplete = "username"; u.spellcheck = false; u.autocapitalize = "none";
+  u.autocomplete = "username"; noAutoFix(u);
   u.placeholder = "pick a name";
   const uGen = el("button", "iconbtn auth-gen");
   uGen.type = "button"; uGen.innerHTML = ICONS.dice; uGen.title = "Random username"; uGen.setAttribute("aria-label", "Random username");
@@ -2511,6 +2647,7 @@ function openAuthModal(mode, opts) {
   const p = el("input");
   p.type = "password"; p.name = "password"; p.id = "at-password"; p.maxLength = 200;
   p.placeholder = "6+ characters";
+  noAutoFix(p);
   const pEye = el("button", "iconbtn auth-gen");
   pEye.type = "button"; pEye.innerHTML = ICONS.eye; pEye.title = "Show password"; pEye.setAttribute("aria-label", "Show password");
   const pGen = el("button", "iconbtn auth-gen");
@@ -2519,11 +2656,7 @@ function openAuthModal(mode, opts) {
   pWrap.appendChild(pRow);
 
   const keep = el("div", "auth-keep");
-  const keepTxt = el("span", null, "Jot these down — or let your browser save them.");
-  const copyBtn = el("button", "btn btn-ghost");
-  copyBtn.type = "button";
-  copyBtn.innerHTML = ICONS.copy + "<span>Copy login</span>";
-  keep.append(keepTxt, copyBtn);
+  keep.appendChild(el("span", null, "Next screen shows your login with a Copy button — save it there."));
 
   const err = el("div", "auth-err");
   err.setAttribute("role", "alert");
@@ -2571,17 +2704,28 @@ function openAuthModal(mode, opts) {
     go.focus();
   });
   p.addEventListener("input", () => { if (mode === "register") keep.hidden = !p.value; });
-  copyBtn.addEventListener("click", async () => {
-    const ok = await copyText("ALL·TIMERS login\nUsername: " + u.value.trim().toLowerCase() + "\nPassword: " + p.value);
-    toast(ok ? "Login copied" : "Couldn't reach the clipboard — write it down");
-  });
+  /* pasting the whole copied login into either box fills both */
+  const smartPaste = e => {
+    const t = (e.clipboardData || window.clipboardData).getData("text") || "";
+    const c = parseLogin(t);
+    if (!c) return;
+    e.preventDefault();
+    u.value = c.user;
+    p.value = c.pass;
+    err.textContent = "";
+    (mode === "login" ? go : p).focus();
+  };
+  u.addEventListener("paste", smartPaste);
+  p.addEventListener("paste", smartPaste);
   later.addEventListener("click", () => { localStorage.setItem("alltimers.welcomed", "1"); m.close(); });
 
   form.addEventListener("submit", async e => {
     e.preventDefault();
     err.textContent = "";
-    const name = u.value.trim().toLowerCase();
-    const pass = p.value;
+    const pc = parseLogin(u.value);           // whole copied block pasted into the username box
+    if (pc) { u.value = pc.user; p.value = pc.pass; }
+    const name = cleanCred(u.value).toLowerCase();
+    const pass = cleanCred(p.value);
     if (mode === "register") {
       if (!USER_RE.test(name)) { err.textContent = "Username: 3–24 letters, numbers, dots, dashes or underscores"; u.focus(); return; }
       if (pass.length < 6) { err.textContent = "Password needs at least 6 characters"; p.focus(); return; }
@@ -2593,7 +2737,14 @@ function openAuthModal(mode, opts) {
     u.value = name;    // and the exact username that was used
     try {
       const guest = state;
-      if (mode === "register") await API.register(name, pass); else await API.login(name, pass);
+      let verified = null;
+      if (mode === "register") {
+        await API.register(name, pass);
+        // prove it: sign in with exactly what we're about to show you
+        try { await API.login(name, pass); verified = true; } catch (ve) { verified = ve.offline ? null : false; }
+      } else {
+        await loginTolerant(name, pass);
+      }
       localStorage.setItem("alltimers.welcomed", "1");
       let remote = null;
       try { remote = await API.load(); } catch { }
@@ -2619,7 +2770,7 @@ function openAuthModal(mode, opts) {
       const asked = await askBrowserToSave(name, pass);
       if (mode === "register") {
         // new account: always show the login once, with a way to keep it
-        showLoginCard(m, { title: "You're in!", name, pass, asked, onDone: jumpIn });
+        showLoginCard(m, { title: "You're in!", name, pass, asked, verified, onDone: jumpIn });
       } else {
         m.onClose = () => { };
         m.close();
@@ -2634,6 +2785,36 @@ function openAuthModal(mode, opts) {
   });
 
   setMode(mode);
+}
+
+/* Credentials are compared exactly, so strip what phones and notes apps
+   sneak in: surrounding spaces, non-breaking spaces, zero-width characters. */
+function cleanCred(v) {
+  return String(v || "").replace(/[\u200B-\u200D\u2060\uFEFF]/g, "").replace(/\u00A0/g, " ").trim();
+}
+/* "Username: x / Password: y" (our Copy login text, or a note made from it) */
+function parseLogin(text) {
+  const t = String(text || "");
+  const mu = t.match(/user(?:name)?\s*[:=]\s*(\S+)/i), mp = t.match(/pass(?:word)?\s*[:=]\s*(\S+)/i);
+  return mu && mp ? { user: cleanCred(mu[1]).toLowerCase(), pass: cleanCred(mp[1]) } : null;
+}
+function noAutoFix(inp) {
+  inp.autocapitalize = "none";
+  inp.setAttribute("autocapitalize", "none");
+  inp.setAttribute("autocorrect", "off");
+  inp.spellcheck = false;
+}
+/* Sign in exactly first; if that fails, try the usual phone mangles of a
+   generated password (a capitalized first letter, or "smart" dashes). */
+async function loginTolerant(name, pass) {
+  try { return await API.login(name, pass); }
+  catch (e) {
+    if (!/wrong username or password/i.test(e.message)) throw e;
+    const alts = [...new Set([pass.toLowerCase(), pass.replace(/[\u2010-\u2015\u2212]/g, "-"), pass.replace(/[\u2010-\u2015\u2212]/g, "-").toLowerCase()])]
+      .filter(x => x !== pass);
+    for (const a of alts) { try { return await API.login(name, a); } catch { } }
+    throw e;
+  }
 }
 
 /* Ask the browser's password manager to keep this login. Chrome, Edge and
@@ -2670,6 +2851,11 @@ function showLoginCard(m, o) {
   const pv = el("span", "cred-val", o.pass);
   rowP.append(el("span", "cred-lbl", "Password"), pv);
   card.append(rowU, rowP);
+  const ver = el("div", "cred-ver " + (o.verified === false ? "bad" : o.verified ? "good" : "unk"),
+    o.verified === false ? "⚠ This password didn't check out — open your name (top right) → Change password and set it again."
+    : o.verified ? "✓ Checked: this exact username and password sign in."
+    : "");
+  if (o.verified !== null && o.verified !== undefined) card.appendChild(ver);
   const btns = el("div", "cred-btns");
   const copy = el("button", "btn");
   copy.type = "button";
@@ -2722,6 +2908,7 @@ function openChangePassword() {
   const row = el("div", "auth-row");
   const p = el("input");
   p.type = "password"; p.name = "new-password"; p.id = "at-new-password"; p.autocomplete = "new-password"; p.placeholder = "6+ characters";
+  noAutoFix(p);
   const eye = el("button", "iconbtn auth-gen");
   eye.type = "button"; eye.innerHTML = ICONS.eye; eye.setAttribute("aria-label", "Show password");
   const dice = el("button", "iconbtn auth-gen");
@@ -2739,14 +2926,16 @@ function openChangePassword() {
   form.addEventListener("submit", async e => {
     e.preventDefault();
     err.textContent = "";
-    const pass = p.value;
+    const pass = cleanCred(p.value);
     if (pass.length < 6) { err.textContent = "Password needs at least 6 characters"; return; }
     go.disabled = true; go.textContent = "Saving…";
     show(false);
     try {
       await API.changePassword(pass);
       const asked = await askBrowserToSave(API.user, pass);
-      showLoginCard(m, { title: "Password changed", name: API.user, pass, asked, onDone: () => { } });
+      let verified = null;
+      try { await API.login(API.user, pass); verified = true; } catch (ve) { verified = ve.offline ? null : false; }
+      showLoginCard(m, { title: "Password changed", name: API.user, pass, asked, verified, onDone: () => { } });
     } catch (e2) {
       err.textContent = e2.message || "Something went wrong";
       go.disabled = false; go.textContent = "Save new password";
@@ -2757,6 +2946,7 @@ function openChangePassword() {
 
 /* right after signing up/in: straight to ranking */
 function jumpIn() {
+  if (/^#\/u\//.test(location.hash)) { route(); return; }
   if (!state.lists.length) { location.hash = "#/"; route(); openNewListModal(); return; }
   if (state.lists.length === 1) {
     const target = "#/list/" + state.lists[0].id;
@@ -2953,6 +3143,7 @@ function renderList(id, opts) {
   sub.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); sub.blur(); } });
   sub.addEventListener("paste", plainPaste);
   head.appendChild(sub);
+  head.appendChild(buildShareRow(list));
   app.appendChild(head);
 
   /* toolbar (frosted, sticky) */
@@ -2978,11 +3169,13 @@ function renderList(id, opts) {
   const find = el("label", "find");
   find.innerHTML = ICONS.search;
   const fi = el("input");
-  fi.type = "search"; fi.placeholder = "Find in list"; fi.autocomplete = "off";
+  fi.type = "search"; fi.placeholder = "Find in this list"; fi.autocomplete = "off";
   fi.setAttribute("aria-label", "Find in list");
   const fc = el("span", "find-count");
   find.append(fi, fc);
-  right.appendChild(find);
+  // "find in list" lives at the bottom; the top is for adding things
+  const findWrap = el("div", "find-wrap");
+  findWrap.appendChild(find);
 
   let findIdx = -1;
   function runFind(advance) {
@@ -3070,11 +3263,15 @@ function renderList(id, opts) {
   const ol = el("ol", "rank-list");
   ol.id = "rankList";
   ol.dataset.listId = list.id;
+  app.appendChild(buildAddBar(list, tpl, ol));
   app.appendChild(ol);
   drawRows(list, ol, { intro: !opts.quiet });
 
   if (isTv(list)) app.appendChild(buildDiscover(list, ol));
-  app.appendChild(buildAddBar(list, tpl, ol));
+  const boardSlot = el("div", "board-slot");
+  app.appendChild(boardSlot);
+  paintOwnBoard(list, boardSlot);
+  if (list.items.length) app.appendChild(findWrap);
 
   const pf = el("div", "print-footer");
   pf.innerHTML = "<span>ALL·TIMERS</span><span>" + escapeHTML(list.title) + " · " + fmtDate(Date.now()) + "</span>";
@@ -3791,7 +3988,7 @@ function drawRows(list, ol, opts) {
     ol.classList.remove("finding");
     const es = el("li", "empty-state");
     es.appendChild(el("div", "big", "No. 1 is waiting"));
-    es.appendChild(el("div", null, "Start typing below — suggestions bring the artwork with them."));
+    es.appendChild(el("div", null, "Start typing above — suggestions bring the artwork with them."));
     ol.appendChild(es);
     return;
   }
@@ -4936,6 +5133,490 @@ document.addEventListener("keydown", e => {
   }
 });
 
+
+/* ============================================================
+   SHARED LISTS + MESSAGE BOARDS
+   Lists are private until their owner flips the Public switch.
+   Anything that comes from someone else's account is treated as
+   untrusted: text only, https images only, plain colors only.
+   ============================================================ */
+const strOf = (v, n) => typeof v === "string" ? v.slice(0, n) : (typeof v === "number" ? String(v).slice(0, n) : "");
+const safeImg = u => { const x = https(strOf(u, 2000)); return /^https:\/\/[^\s"'()<>\\]+$/i.test(x) ? x : ""; };
+const safeColor = c => { const x = strOf(c, 60).trim(); return /^#[0-9a-f]{3,8}$/i.test(x) || /^(rgb|hsl)a?\([0-9.,%\s\/deg]+\)$/i.test(x) ? x : ""; };
+const LOOKS = ["plain", "tint", "glow", "scene", "bold", "backdrop"];
+function sanitizeList(l) {
+  l = l && typeof l === "object" ? l : {};
+  const items = (Array.isArray(l.items) ? l.items : []).slice(0, 1500)
+    .filter(it => it && typeof it === "object")
+    .map(it => ({
+      id: strOf(it.id, 64) || uid(),
+      title: strOf(it.title, 200),
+      note: strOf(it.note, 300),
+      img: safeImg(it.img), imgHi: safeImg(it.imgHi), bg: safeImg(it.bg),
+      c1: safeColor(it.c1), c2: safeColor(it.c2),
+      palette: Array.isArray(it.palette) ? it.palette.slice(0, 6).map(safeColor).filter(Boolean) : [],
+      look: LOOKS.includes(it.look) ? it.look : undefined,
+      unranked: !!it.unranked,
+    }))
+    .filter(it => it.title);
+  const out = {
+    id: strOf(l.id, 64), title: strOf(l.title, 200) || "Untitled list", subtitle: strOf(l.subtitle, 400),
+    theme: themeOf(strOf(l.theme, 40)).id, template: strOf(l.template, 40),
+    density: l.density === "compact" ? "compact" : "cozy", items,
+  };
+  normalize(out);
+  return out;
+}
+const cleanComments = d => (Array.isArray(d) ? d : [])
+  .filter(c => c && typeof c === "object")
+  .map(c => ({ id: Number(c.id), author: strOf(c.author, 24), body: strOf(c.body, 1000), at: strOf(c.at, 40) }))
+  .filter(c => c.id && c.author && c.body);
+const hueOf = name => { let h = 0; for (const ch of String(name)) h = (h * 31 + ch.codePointAt(0)) >>> 0; return h % 360; };
+function avatarOf(name, cls) {
+  const a = el("span", "avatar" + (cls ? " " + cls : ""), (String(name)[0] || "?").toUpperCase());
+  a.style.setProperty("--ah", hueOf(name));
+  a.setAttribute("aria-hidden", "true");
+  return a;
+}
+function ago(iso) {
+  const t = Date.parse(iso);
+  if (!t) return "";
+  const s = Math.max(0, (Date.now() - t) / 1000);
+  if (s < 60) return "just now";
+  if (s < 3600) return Math.floor(s / 60) + "m ago";
+  if (s < 86400) return Math.floor(s / 3600) + "h ago";
+  if (s < 86400 * 7) return Math.floor(s / 86400) + "d ago";
+  return fmtDate(t);
+}
+const publicUrl = (owner, id) => location.origin + location.pathname + "#/u/" + owner + "/" + id;
+const communityError = e => /set up yet|PGRST202|could not find/i.test(e && e.message || "")
+  ? "Shared lists need one more setup step: run alltimers-community.sql in the Supabase SQL editor."
+  : (e && e.message) || "Couldn't load shared lists";
+
+/* how many comments you've already seen on each of your public lists */
+const Seen = {
+  KEY: "alltimers.seenTalk",
+  all() { try { return JSON.parse(localStorage.getItem(this.KEY) || "{}") || {}; } catch { return {}; } },
+  get(k) { return this.all()[k] || 0; },
+  mark(k, n) { const a = this.all(); a[k] = n; try { localStorage.setItem(this.KEY, JSON.stringify(a)); } catch { } },
+};
+
+/* the front-page feed, cached briefly so bouncing between pages is instant */
+const Community = (() => {
+  let p = null, at = 0;
+  return {
+    get() {
+      if (!p || Date.now() - at > 30000) { at = Date.now(); p = API.publicLists().then(d => Array.isArray(d) ? d : []); p.catch(() => { p = null; }); }
+      return p;
+    },
+    invalidate() { p = null; },
+  };
+})();
+
+function buildShareRow(list) {
+  const row = el("div", "share-row");
+  if (API.mode !== "supabase") return row;
+  const sw = el("button", "pub-switch");
+  sw.type = "button";
+  sw.setAttribute("role", "switch");
+  const hint = el("span", "pub-hint");
+  const link = el("button", "btn btn-ghost pub-link");
+  link.type = "button";
+  link.innerHTML = ICONS.link + "<span>Copy link</span>";
+  const paint = () => {
+    const on = !!list.public;
+    sw.classList.toggle("on", on);
+    sw.setAttribute("aria-checked", on ? "true" : "false");
+    sw.setAttribute("aria-label", "Public list");
+    sw.innerHTML = '<span class="knob"></span>' + (on ? ICONS.globe : "") + "<span>" + (on ? "Public" : "Private") + "</span>";
+    hint.textContent = on ? "On everyone's front page · signed-in people can comment" : "Only you can see this list";
+    link.hidden = !on;
+  };
+  sw.addEventListener("click", async () => {
+    if (!API.user) {
+      toast("Sign in to share a list", { action: { label: "Sign in", fn: () => openAuthModal("register") } });
+      return;
+    }
+    list.public = !list.public;
+    paint();
+    persist(list);
+    Community.invalidate();
+    const slot = document.querySelector(".board-slot");
+    if (slot) paintOwnBoard(list, slot);
+    await doPush();   // straight to the server so it shows up for others right away
+    toast(list.public ? "Public — it's on everyone's front page" : "Private again — only you can see it",
+      list.public ? { action: { label: "Copy link", fn: () => link.click() } } : undefined);
+  });
+  link.addEventListener("click", async () => {
+    const ok = await copyText(publicUrl(API.user, list.id));
+    toast(ok ? "Link copied — anyone with it can see this list" : "Couldn't reach the clipboard");
+  });
+  paint();
+  row.append(sw, hint, link);
+  return row;
+}
+
+function paintOwnBoard(list, slot) {
+  slot.innerHTML = "";
+  if (API.mode !== "supabase" || !API.user || !list.public) return;
+  slot.appendChild(buildBoard(API.user, list.id, null));
+}
+
+function refreshBoards() {
+  document.querySelectorAll(".board").forEach(b => { if (b._refresh) b._refresh(); });
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refreshBoards(); });
+
+function buildBoard(owner, listId, initial) {
+  const sec = el("section", "board");
+  const head = el("div", "board-head");
+  const h3 = el("h3");
+  h3.innerHTML = "Talk about <em>this list</em>";
+  const cnt = el("span", "board-count");
+  head.append(h3, cnt);
+  const feed = el("div", "board-feed");
+  feed.setAttribute("aria-live", "polite");
+  sec.append(head, feed);
+  const key = owner + "/" + listId;
+  const mine = () => !!API.user && API.user === owner;
+  let items = [];
+
+  function paint() {
+    feed.innerHTML = "";
+    cnt.textContent = items.length ? plural(items.length, "comment") : "";
+    if (mine()) Seen.mark(key, items.length);
+    if (!items.length) {
+      feed.appendChild(el("div", "board-empty", mine()
+        ? "No comments yet. Copy the link and let the arguing begin."
+        : "No comments yet. Start the conversation."));
+      return;
+    }
+    for (const c of items) {
+      const row = el("div", "post" + (c.author === owner ? " by-owner" : ""));
+      const main = el("div", "post-main");
+      const meta = el("div", "post-meta");
+      meta.appendChild(el("b", null, c.author));
+      if (c.author === owner) meta.appendChild(el("span", "post-tag", "List owner"));
+      meta.appendChild(el("span", "post-time", ago(c.at)));
+      main.append(meta, el("div", "post-body", c.body));
+      row.append(avatarOf(c.author), main);
+      if (API.user && (API.user === c.author || mine())) {
+        const del = el("button", "iconbtn post-del");
+        del.type = "button";
+        del.innerHTML = ICONS.x;
+        del.title = "Delete comment";
+        del.setAttribute("aria-label", "Delete comment by " + c.author);
+        del.addEventListener("click", async () => {
+          if (!confirm("Delete this comment?")) return;
+          try { await API.deleteComment(c.id); items = items.filter(x => x.id !== c.id); paint(); Community.invalidate(); }
+          catch (e) { toast(e.message); }
+        });
+        row.appendChild(del);
+      }
+      feed.appendChild(row);
+    }
+  }
+
+  if (API.user) {
+    const form = el("form", "board-form");
+    const ta = el("textarea", "board-input");
+    ta.rows = 1;
+    ta.maxLength = 1000;
+    ta.placeholder = mine() ? "Reply to the comments…" : "What do you think of " + owner + "'s list?";
+    ta.setAttribute("aria-label", "Write a comment");
+    const post = el("button", "btn btn-accent", "Post");
+    post.type = "submit";
+    form.append(avatarOf(API.user), ta, post);
+    const grow = () => { ta.style.height = "auto"; ta.style.height = Math.min(220, ta.scrollHeight + 2) + "px"; };
+    ta.addEventListener("input", grow);
+    ta.addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); post.click(); } });
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const body = ta.value.trim();
+      if (!body || post.disabled) return;
+      post.disabled = true;
+      try {
+        const c = cleanComments([await API.postComment(owner, listId, body)])[0];
+        if (c) items.push(c);
+        ta.value = ""; grow();
+        paint();
+        Community.invalidate();
+        const last = feed.lastElementChild;
+        if (last && last.scrollIntoView) last.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      } catch (err) {
+        toast(err.message);
+        if (!API.token) route();
+      }
+      post.disabled = false;
+    });
+    sec.appendChild(form);
+  } else {
+    const join = el("button", "btn btn-accent board-join");
+    join.type = "button";
+    join.innerHTML = ICONS.user + "<span>Sign in to join the conversation</span>";
+    join.addEventListener("click", () => openAuthModal("register"));
+    sec.appendChild(join);
+  }
+
+  let busy = false;
+  async function refresh() {
+    if (busy || !document.contains(sec)) return;
+    busy = true;
+    try {
+      const d = await API.comments(owner, listId);
+      if (d === null) { feed.innerHTML = ""; feed.appendChild(el("div", "board-empty", "This list is private now.")); }
+      else { items = cleanComments(d); paint(); }
+    } catch (e) {
+      if (!items.length) { feed.innerHTML = ""; feed.appendChild(el("div", "board-empty", communityError(e))); }
+    }
+    busy = false;
+  }
+  sec._refresh = refresh;
+  if (initial) { items = cleanComments(initial); paint(); }
+  else { feed.appendChild(el("div", "board-empty", "Loading comments…")); setTimeout(refresh, 0); }
+  return sec;
+}
+
+/* "Everyone's lists" on the front page */
+function buildCommunity() {
+  const sec = el("section", "community");
+  const head = el("div", "community-head");
+  const txt = el("div");
+  const h2 = el("h2");
+  h2.innerHTML = "Everyone's <em>lists</em>";
+  txt.append(h2, el("p", null, "Lists people have made public. Open one to see it and join the conversation."));
+  head.appendChild(txt);
+  sec.appendChild(head);
+  const grid = el("div", "card-grid");
+  grid.appendChild(el("div", "community-empty", "Loading shared lists…"));
+  sec.appendChild(grid);
+  Community.get().then(rows => {
+    if (!document.contains(sec)) return;
+    grid.innerHTML = "";
+    const others = rows.filter(r => r && r.owner !== API.user);
+    const mineN = rows.filter(r => r && r.owner === API.user).length;
+    if (!others.length) {
+      grid.appendChild(el("div", "community-empty", mineN
+        ? "Your public " + (mineN === 1 ? "list is" : "lists are") + " showing here for everyone else. Nobody else has shared one yet."
+        : "Nobody has shared a list yet. Open one of yours and flip the switch to Public."));
+    }
+    others.forEach((r, i) => grid.appendChild(communityCard(r, i)));
+    // comment counts on your own public lists, with "new" since you last looked
+    for (const r of rows) {
+      if (!r || r.owner !== API.user) continue;
+      const k = r.owner + "/" + r.id;
+      const n = Number(r.comments) || 0;
+      document.querySelectorAll('.card-talk[data-talk="' + CSS.escape(k) + '"]').forEach(t => {
+        const fresh = n - Seen.get(k);
+        t.innerHTML = ICONS.chat;
+        t.appendChild(el("span", null, fresh > 0 ? fresh + " new" : String(n)));
+        t.classList.toggle("new", fresh > 0);
+        t.title = plural(n, "comment");
+      });
+    }
+  }).catch(e => {
+    if (!document.contains(sec)) return;
+    grid.innerHTML = "";
+    grid.appendChild(el("div", "community-empty", communityError(e)));
+  });
+  return sec;
+}
+
+function communityCard(r, i) {
+  const owner = strOf(r.owner, 24), id = strOf(r.id, 64);
+  const th = themeOf(strOf(r.theme, 40));
+  const top = (Array.isArray(r.top) ? r.top : []).filter(t => t && typeof t === "object" && !t.unranked);
+  const card = el("div", "list-card");
+  card.setAttribute("role", "link");
+  card.tabIndex = 0;
+  card.dataset.theme = th.id;
+  card.dataset.tone = th.tone;
+  const lead = top.map(t => safeColor(t.c1)).find(Boolean);
+  if (lead) card.style.setProperty("--lc", lead);
+  card.style.animation = "rise .7s var(--spring) backwards";
+  card.style.animationDelay = (i * 60) + "ms";
+  const title = strOf(r.title, 200) || "Untitled list";
+  card.setAttribute("aria-label", "Open " + owner + "'s list: " + title);
+  const open = () => { location.hash = "#/u/" + owner + "/" + id; };
+  card.addEventListener("click", open);
+  card.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target === card) { e.preventDefault(); open(); } });
+
+  const arts = top.map(t => safeImg(t.img)).filter(Boolean).slice(0, 4);
+  if (arts.length) {
+    const strip = el("div", "card-art");
+    strip.style.gridTemplateColumns = "repeat(" + arts.length + ",1fr)";
+    for (const src of arts) {
+      const im = el("img");
+      im.src = src; im.alt = ""; im.loading = "lazy"; im.referrerPolicy = "no-referrer";
+      im.addEventListener("error", () => {
+        im.remove();
+        if (!strip.querySelector("img")) strip.remove();
+        else strip.style.gridTemplateColumns = "repeat(" + strip.querySelectorAll("img").length + ",1fr)";
+      }, { once: true });
+      strip.appendChild(im);
+    }
+    card.appendChild(strip);
+  }
+  const who = el("div", "card-owner");
+  who.append(avatarOf(owner), el("span", null, owner));
+  card.appendChild(who);
+  card.appendChild(el("h3", null, title));
+  const pv = el("div", "card-preview");
+  const top3 = top.slice(0, 3);
+  if (!top3.length) pv.appendChild(el("div", "pv", "Nothing ranked yet."));
+  else top3.forEach((t, k) => {
+    const row = el("div", "pv");
+    row.appendChild(el("b", null, String(k + 1)));
+    row.appendChild(el("span", null, strOf(t.title, 200)));
+    pv.appendChild(row);
+  });
+  card.appendChild(pv);
+  const meta = el("div", "card-meta");
+  const n = Number(r.count) || 0, c = Number(r.comments) || 0;
+  meta.appendChild(el("span", "card-count", plural(n, "entry", "entries")));
+  const talk = el("span", "card-talk");
+  talk.innerHTML = ICONS.chat;
+  talk.appendChild(el("span", null, c ? String(c) : "Say something"));
+  meta.appendChild(talk);
+  card.appendChild(meta);
+  return card;
+}
+
+/* someone's public list: read-only rows + the message board */
+async function renderPublic(owner, id) {
+  enrichGen++;
+  Quick.stop();
+  Ambient.release();
+  if (bandIO) bandIO.disconnect();
+  View.listId = null; View.findQ = ""; View.pub = owner + "/" + id;
+  const gen = ++pubGen;
+  setChrome("studio", owner + "'s list");
+  setAmbient(null);
+  const app = document.getElementById("app");
+  app.innerHTML = "";
+  app.appendChild(buildTopbar(false));
+  const back = el("a", "backlink");
+  back.href = "#/";
+  back.innerHTML = ICONS.back + "<span>All lists</span>";
+  app.appendChild(back);
+  const wait = el("div", "pub-loading");
+  wait.append(el("span", "spin"), el("span", null, "Loading " + owner + "'s list…"));
+  app.appendChild(wait);
+
+  let d;
+  try { d = await API.publicList(owner, id); }
+  catch (e) { if (gen === pubGen) wait.textContent = communityError(e); return; }
+  if (gen !== pubGen) return;
+  wait.remove();
+  if (!d || !d.list) {
+    const es = el("div", "empty-state");
+    es.appendChild(el("div", "big", "This list is private"));
+    es.appendChild(el("div", null, owner === API.user && getList(id)
+      ? "It's yours — open it and flip the switch to Public to share it."
+      : "Its owner may have switched it back to private, or deleted it."));
+    app.appendChild(es);
+    return;
+  }
+  const list = sanitizeList(d.list);
+  setChrome(list.theme, list.title);
+
+  const head = el("div", "list-head");
+  const eyebrow = el("div", "eyebrow");
+  const who = el("span", "view-owner");
+  who.append(avatarOf(owner), el("span", null, owner + "'s list"));
+  eyebrow.appendChild(who);
+  const rc = rankedCount(list);
+  eyebrow.appendChild(el("span", null, "· " + rc + " ranked" + (list.items.length - rc ? " · " + (list.items.length - rc) + " unranked" : "")));
+  head.appendChild(eyebrow);
+  head.appendChild(el("h1", "list-title", list.title));
+  if (list.subtitle) head.appendChild(el("div", "list-sub", list.subtitle));
+  const tools = el("div", "view-tools");
+  if (owner === API.user && getList(id)) {
+    const edit = el("a", "btn");
+    edit.href = "#/list/" + id;
+    edit.textContent = "Edit this list";
+    tools.appendChild(edit);
+  }
+  const copy = el("button", "btn btn-ghost");
+  copy.type = "button";
+  copy.innerHTML = ICONS.link + "<span>Copy link</span>";
+  copy.addEventListener("click", async () => {
+    const ok = await copyText(publicUrl(owner, id));
+    toast(ok ? "Link copied" : "Couldn't reach the clipboard");
+  });
+  tools.appendChild(copy);
+  head.appendChild(tools);
+  app.appendChild(head);
+
+  const ol = el("ol", "rank-list view-only");
+  ol.classList.toggle("compact", list.density === "compact");
+  if (!list.items.length) {
+    const es = el("li", "empty-state");
+    es.appendChild(el("div", "big", "Nothing here yet"));
+    es.appendChild(el("div", null, owner + " hasn't ranked anything on this list yet."));
+    ol.appendChild(es);
+  }
+  list.items.forEach((item, i) => {
+    if (i === rc) {
+      const sh = el("li", "view-shelf", "Unranked");
+      sh.appendChild(el("small", null, "seen, not placed yet"));
+      ol.appendChild(sh);
+    }
+    const row = buildViewRow(list, item, i, rc);
+    row.style.setProperty("--i", Math.min(i, 14));
+    ol.appendChild(row);
+  });
+  app.appendChild(ol);
+  observeBgs(ol);
+  setAmbient(list);
+  app.appendChild(buildBoard(owner, list.id, d.comments));
+}
+
+function buildViewRow(list, item, index, rc) {
+  const unr = !!item.unranked;
+  const li = el("li", "rank-row");
+  if (!unr && index === 0) li.classList.add("is-top");
+  else if (!unr && index < 3) li.classList.add("is-podium");
+  if (unr) li.classList.add("unranked");
+  const hasArt = !!(item.img || item.bg);
+  const look = normLook(item.look) || (hasArt ? "glow" : (item.c1 ? "tint" : "plain"));
+  const pal = item.palette || [];
+  if (item.c1) {
+    li.style.setProperty("--p1", item.c1);
+    li.style.setProperty("--p2", pal[1] || item.c2 || item.c1);
+    li.style.setProperty("--p3", pal[2] || item.c2 || item.c1);
+  }
+  if (look === "scene" && hasArt) {
+    li.classList.add("look-scene");
+    if (!(pal.length && item.c1)) li.style.setProperty("--p1", "#0A0C10");
+    const bg = el("div", "row-bg");
+    lazyBg(bg, item.bg || item.imgHi || item.img);
+    li.appendChild(bg);
+    li.appendChild(el("div", "row-scrim"));
+  } else if (look === "bold" && item.c1) {
+    li.classList.add("look-bold");
+    li.style.setProperty("--row-ink", relLuma(item.c1) > 160 ? "#15171C" : "#FFFFFF");
+  } else if (look === "glow" && item.c1) li.classList.add("look-glow");
+  else if (item.c1 && look !== "plain") li.classList.add("look-tint");
+  li.appendChild(el("div", "rank-num", unr ? "–" : String(index + 1)));
+  if (item.img) {
+    li.classList.add("has-art");
+    const art = el("div", "row-art");
+    const im = el("img");
+    im.src = (!unr && index === 0 && item.imgHi) ? item.imgHi : item.img;
+    im.alt = ""; im.loading = "lazy"; im.decoding = "async"; im.referrerPolicy = "no-referrer";
+    im.addEventListener("error", () => { art.remove(); li.classList.remove("has-art"); }, { once: true });
+    art.appendChild(im);
+    li.appendChild(art);
+  }
+  const body = el("div", "row-body");
+  if (!unr && index === 0 && rc > 1 && list.density !== "compact") body.appendChild(el("div", "crown", "The GOAT"));
+  body.appendChild(el("div", "row-title", item.title));
+  if (item.note) body.appendChild(el("div", "row-note", item.note));
+  li.appendChild(body);
+  return li;
+}
+
 /* ------------------------------ boot ----------------------- */
 route();
 (async () => {
@@ -4944,7 +5625,7 @@ route();
   if (!API.token) {
     // first visit with accounts on: a friendly invitation (once)
     if (!localStorage.getItem("alltimers.welcomed")) setTimeout(() => {
-      if (!API.user && !document.querySelector(".modal-veil")) openAuthModal("register", { welcome: true });
+      if (!API.user && !document.querySelector(".modal-veil") && !/^#\/u\//.test(location.hash)) openAuthModal("register", { welcome: true });
     }, 700);
     return;
   }
