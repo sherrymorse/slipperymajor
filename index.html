@@ -300,7 +300,7 @@ input,textarea{font-family:inherit}
 }
 .rank-row.has-art{grid-template-columns:80px 62px 1fr auto}
 .rank-row:hover{box-shadow:var(--shadow-2)}
-.rank-row > :not(.row-bg):not(.row-scrim):not(.bloom):not(.tier-frame):not(.tier-inner){position:relative;z-index:1}
+.rank-row > :not(.row-bg):not(.row-scrim):not(.bloom):not(.tier-frame):not(.tier-inner):not(.sig-bar):not(.sig-hint){position:relative;z-index:1}
 @media (prefers-reduced-motion: reduce){.row-bg,.rank-row:hover .row-bg{transform:none;transition:none}}
 
 /* podium */
@@ -1242,6 +1242,8 @@ button.react:active{transform:scale(.94)}
 .card-owner:hover{color:var(--ink)}
 
 .feed{display:grid;gap:8px}
+.feed-item[hidden],.feed-sep[hidden]{display:none}
+.feed-more-btn{justify-self:start;margin-top:4px}
 .feed-sep{margin:10px 2px 2px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim)}
 .feed-item{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;padding:10px 14px 10px 10px;border-radius:20px;text-decoration:none;color:var(--ink);
   background:var(--surface);box-shadow:var(--shadow-1);transition:transform .3s var(--spring)}
@@ -1394,6 +1396,104 @@ div.uni-m{cursor:default}
 .rank-row.is-universe:has(.uni-members:not([hidden])) > .rank-num{align-items:flex-start;padding-top:20px}
 .rank-row.is-universe:has(.uni-members:not([hidden])) > .row-art{align-self:start;margin-top:16px}
 .rank-row.is-universe:has(.uni-members:not([hidden])) > .row-ctl{align-self:start;margin-top:16px}
+
+/* ============================================================
+   v12 — bigger, glowing top three; quick signals
+   ============================================================ */
+:root{
+  --platinum:linear-gradient(128deg,#ffffff 0%,#dbe7f7 20%,#8fa8c8 44%,#f2f7ff 62%,#9fb5d2 82%,#e6eef9 100%);
+  --platinum-ink:linear-gradient(170deg,#ffffff 0%,#d6e4f7 42%,#8ea7c7 100%);
+}
+[data-tone="light"]{--platinum-ink:linear-gradient(170deg,#8aa3c4 0%,#58708f 55%,#3e536f 100%)}
+/* #1: the biggest slot, a warm gold aura */
+.rank-row.is-top{min-height:204px}
+.rank-row.look-scene.is-top{min-height:218px}
+.rank-row.is-top,.rank-row.is-top:not(.has-art){grid-template-columns:126px 1fr auto}
+.rank-row.is-top.has-art{grid-template-columns:126px 116px 1fr auto}
+.rank-row.is-top .row-art{width:116px;height:166px;border-radius:20px}
+.rank-row.is-top .rank-num{font-size:106px}
+.rank-row.is-top .row-title{font-size:36px}
+.rank-row.tier-1{
+  box-shadow:var(--shadow-2), 0 0 0 1px rgba(240,205,120,.5), 0 0 30px -4px rgba(244,204,112,.62), 0 0 110px -22px rgba(232,186,92,.7),
+    0 40px 90px -46px color-mix(in oklab, var(--p1) 80%, transparent)}
+.rank-row.tier-1:hover{box-shadow:var(--shadow-2), 0 0 0 1px rgba(240,205,120,.6), 0 0 38px -4px rgba(244,204,112,.72), 0 0 130px -20px rgba(232,186,92,.78),
+    0 40px 90px -46px color-mix(in oklab, var(--p1) 80%, transparent)}
+[data-tone="light"] .rank-row.tier-1{box-shadow:var(--shadow-2), 0 0 0 1px rgba(196,150,60,.45), 0 0 26px -4px rgba(214,166,70,.5), 0 0 90px -24px rgba(214,166,70,.55)}
+/* #2–#3: bigger slots with a cool platinum aura */
+.rank-row.is-podium{min-height:132px}
+.rank-row.is-podium,.rank-row.is-podium:not(.has-art){grid-template-columns:98px 1fr auto}
+.rank-row.is-podium.has-art{grid-template-columns:98px 80px 1fr auto}
+.rank-row.is-podium .row-art{width:80px;height:114px;border-radius:16px}
+.rank-row.is-podium .rank-num{font-size:64px}
+.rank-row.is-podium .row-title{font-size:22px}
+.rank-row.tier-3{--frame:var(--platinum);--frame-o:.95;
+  box-shadow:var(--shadow-1), 0 0 0 1px rgba(200,218,242,.38), 0 0 24px -6px rgba(168,198,240,.6), 0 0 70px -24px rgba(150,185,235,.6)}
+[data-tone="light"] .rank-row.tier-3{box-shadow:var(--shadow-1), 0 0 0 1px rgba(120,150,190,.35), 0 0 22px -6px rgba(120,160,215,.45), 0 0 60px -26px rgba(120,160,215,.5)}
+.rank-row.tier-3 .rank-num,.rank-row.look-scene.tier-3 .rank-num,.rank-row.look-bold.tier-3 .rank-num{
+  background:var(--platinum-ink);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 14px rgba(150,185,235,.4))}
+.rank-row.tier-3 .row-art{box-shadow:0 0 0 1px rgba(220,232,250,.45), 0 18px 32px -14px color-mix(in oklab, var(--p1) 80%, rgb(var(--sh))), 0 2px 6px rgb(var(--sh) / .2)}
+/* #4–#5: regular size, silver hairline only */
+.rank-row.tier-5{min-height:104px;box-shadow:var(--shadow-1)}
+@media (max-width:640px){
+  .rank-row.is-top{min-height:156px}
+  .rank-row.is-top,.rank-row.is-top:not(.has-art){grid-template-columns:76px 1fr auto}
+  .rank-row.is-top.has-art{grid-template-columns:76px 84px 1fr auto}
+  .rank-row.is-top .row-art{width:84px;height:120px;border-radius:16px}
+  .rank-row.is-top .rank-num{font-size:72px}
+  .rank-row.is-top .row-title{font-size:26px}
+  .rank-row.is-podium,.rank-row.is-podium:not(.has-art){grid-template-columns:66px 1fr auto}
+  .rank-row.is-podium.has-art{grid-template-columns:66px 62px 1fr auto}
+  .rank-row.is-podium .row-art{width:62px;height:88px}
+  .rank-row.is-podium .rank-num{font-size:50px}
+  .rank-row.is-podium .row-title{font-size:19px}
+  .rank-row.is-podium{min-height:116px}
+}
+
+/* signals */
+.sig-strip{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.sig-chip{display:inline-flex;align-items:center;gap:3px;height:22px;padding:0 7px;border-radius:999px;font-size:11.5px;font-weight:800;
+  background:color-mix(in oklab, currentColor 11%, transparent);opacity:.9}
+.sig-chip svg{width:12px;height:12px}
+.sig-chip .sg-em{font-size:12px;line-height:1}
+.sig-chip.mine{box-shadow:inset 0 0 0 1.5px color-mix(in oklab, var(--accent) 70%, transparent);opacity:1}
+.sig-chip.k-up{color:var(--up)}
+.sig-chip.k-down{color:var(--down)}
+.rank-row.look-scene .sig-chip,.rank-row.look-bold .sig-chip{background:rgba(0,0,0,.35);color:#fff}
+.rank-row.look-scene .sig-chip.k-up,.rank-row.look-bold .sig-chip.k-up{color:#7cf0ad}
+.rank-row.look-scene .sig-chip.k-down,.rank-row.look-bold .sig-chip.k-down{color:#ff9a9a}
+.sig-bar{position:absolute;right:12px;top:50%;z-index:6;display:flex;gap:3px;padding:4px;border-radius:16px;
+  background:color-mix(in oklab, var(--surface) 82%, transparent);box-shadow:0 10px 30px -10px rgb(0 0 0 / .55), 0 0 0 1px color-mix(in oklab, var(--ink) 10%, transparent);
+  opacity:0;pointer-events:none;transform:translate(10px,-50%) scale(.96);transform-origin:right center;
+  transition:opacity .18s var(--ease), transform .28s var(--spring)}
+.rank-row.look-scene .sig-bar,.rank-row.look-bold .sig-bar{background:rgba(10,12,18,.72);color:#fff}
+.sig-btn{display:inline-flex;align-items:center;justify-content:center;gap:2px;min-width:36px;height:36px;padding:0 6px;border:none;border-radius:12px;
+  background:transparent;color:inherit;font-size:11.5px;font-weight:800;cursor:pointer;transition:background .15s, transform .2s var(--spring)}
+.sig-btn svg{width:16px;height:16px}
+.sig-btn .sg-em{font-size:17px;line-height:1}
+.sig-btn b:empty{display:none}
+.sig-btn:hover{background:color-mix(in oklab, currentColor 12%, transparent)}
+.sig-btn.on{background:color-mix(in oklab, var(--accent) 26%, transparent);box-shadow:inset 0 0 0 1.5px color-mix(in oklab, var(--accent) 65%, transparent)}
+.sig-btn.k-up.on{background:var(--up);color:#04210F;box-shadow:none}
+.sig-btn.k-down.on{background:var(--down);color:#fff;box-shadow:none}
+.sig-btn.pop{animation:sigpop .32s var(--spring)}
+@keyframes sigpop{40%{transform:scale(1.22)}}
+.sig-btn.k-take{border-left:1px solid color-mix(in oklab, currentColor 14%, transparent);border-radius:0 12px 12px 0;margin-left:2px}
+.sig-btn.k-take.done{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--accent-ink)}
+.sig-hint{position:absolute;right:12px;bottom:10px;z-index:5;width:18px;height:18px;opacity:.32;pointer-events:none;display:none}
+.sig-hint svg{width:18px;height:18px}
+@media (hover:hover){
+  .rank-row.has-sig:hover .sig-bar,.rank-row.has-sig:focus-within .sig-bar{opacity:1;pointer-events:auto;transform:translate(0,-50%) scale(1)}
+}
+@media (hover:none){ .rank-row.has-sig .sig-hint{display:block} }
+.rank-row.sig-open .sig-bar{opacity:1;pointer-events:auto;transform:translate(0,-50%) scale(1)}
+.rank-row.sig-open .sig-hint{display:none!important}
+.rank-row.has-sig{cursor:pointer}
+@media (max-width:640px){
+  .sig-bar{right:8px;gap:1px;padding:3px;border-radius:14px}
+  .sig-btn{min-width:34px;height:38px;padding:0 4px}
+}
+@media print{.sig-bar,.sig-hint{display:none!important}}
 </style>
 </head>
 <body>
@@ -1609,6 +1709,7 @@ const API = {
   react(owner, id, kind) { return this.authed("at_react", { p_owner: owner, p_list: id, p_kind: kind }); },
   vote(owner, id, item, dir) { return this.authed("at_vote", { p_owner: owner, p_list: id, p_item: item, p_dir: dir }); },
   take(owner, id, item) { return this.authed("at_take", { p_owner: owner, p_list: id, p_item: item }); },
+  mark(owner, id, item, kind) { return this.authed("at_mark", { p_owner: owner, p_list: id, p_item: item, p_kind: kind }); },
   follow(user, on) { return this.authed("at_follow", { p_user: user, p_on: !!on }); },
   logChanges(id, events) { return this.authed("at_log", { p_list: id, p_events: events }); },
   feed() { return this.rpc("at_feed", { p_token: this.token || null }); },
@@ -2291,7 +2392,7 @@ const getList = id => state.lists.find(l => l.id === id);
 
 /* the view that's on screen right now */
 const View = { listId: null, findQ: "", pub: null, eng: null, tabs: {}, uniOpen: new Set() };
-const APP_VERSION = "v11";
+const APP_VERSION = "v12";
 let pubGen = 0;
 
 /* ---- sync ---- */
@@ -4310,7 +4411,8 @@ function buildMilestone(n) {
 function applyTier(li, index, unr) {
   if (unr) return;
   if (index === 0) li.classList.add("is-top", "tier-1");
-  else if (index < 5) li.classList.add("is-podium", "tier-5");
+  else if (index < 3) li.classList.add("is-podium", "tier-3");
+  else if (index < 5) li.classList.add("tier-5");
   else if (index < 10) li.classList.add("tier-10");
   else return;
   li.appendChild(el("div", "tier-frame"));
@@ -5961,7 +6063,7 @@ async function renderPublic(owner, id) {
     }
     const row = buildViewRow(list, item, i, rc);
     row.style.setProperty("--i", Math.min(i, 14));
-    row.appendChild(rowActions(owner, list, item, e, mine));
+    attachSignals(row, owner, list, item, e, mine);
     ol.appendChild(row);
   });
   const rankPane = el("div", "pane");
@@ -6005,9 +6107,10 @@ function paintEngLine(line, owner, id, e, interactive) {
   }
   if (reacts.childNodes.length) line.appendChild(reacts);
   const facts = [];
-  const votes = Object.values(e.votes || {}).reduce((n, v) => n + (v.up || 0) + (v.down || 0), 0);
+  const votes = Object.values(e.votes || {}).reduce((n, v) => n + (v.up || 0) + (v.down || 0) + (v.spot || 0), 0)
+    + Object.values(e.marks || {}).reduce((n, v) => n + (v.gem || 0) + (v.felloff || 0) + (v.want || 0), 0);
   const takes = Object.values(e.takes || {}).reduce((n, v) => n + (Number(v) || 0), 0);
-  if (votes) facts.push(plural(votes, "vote") + " on picks");
+  if (votes) facts.push(plural(votes, "signal") + " on picks");
   if (takes) facts.push(plural(takes, "pick") + " taken");
   if (e.comments) facts.push(plural(e.comments, "comment"));
   if (!interactive && !reacts.childNodes.length && !facts.length) facts.push("No reactions yet");
@@ -6037,48 +6140,156 @@ function followButton(user, e) {
   return b;
 }
 
-/* on someone else's row: too low ▲ / too high ▼ votes, and + to take the pick */
-function rowActions(owner, list, item, e, mine) {
-  const box = el("div", "row-acts");
-  const v = (e.votes && e.votes[item.id]) || { up: 0, down: 0, mine: null };
-  const unr = !!item.unranked;
-  if (!unr) {
-    const mk = (dir, icon, label) => {
-      const b = el("button", "vote-btn " + (dir > 0 ? "up" : "down"));
-      b.type = "button";
-      b.title = label;
-      b.setAttribute("aria-label", label + " — " + item.title);
-      const paint = () => {
-        b.classList.toggle("on", v.mine === dir);
-        b.innerHTML = icon + "<span>" + ((dir > 0 ? v.up : v.down) || "") + "</span>";
-      };
-      paint();
-      b.addEventListener("click", async () => {
-        if (mine) { toast("That's your list — this shows what others think"); return; }
-        if (!API.user) { signInPrompt("Sign in to vote"); return; }
-        try {
-          const r = await API.vote(owner, list.id, item.id, v.mine === dir ? 0 : dir);
-          Object.assign(v, r || { up: 0, down: 0, mine: null });
-          if (e.votes) e.votes[item.id] = v;
-          box.querySelectorAll(".vote-btn").forEach(x => x._paint());
-          Community.invalidate();
-        } catch (err) { toast(err.message); }
-      });
-      b._paint = paint;
-      return b;
-    };
-    box.append(mk(1, ICONS.upv, "Too low — should be higher"), mk(-1, ICONS.downv, "Too high — should be lower"));
+/* ============================================================
+   SIGNALS — quick, icon-only calls on a pick. Hidden until you
+   hover (mouse) or tap the row (touch); the totals sit quietly
+   under the title only once someone has used them.
+   ============================================================ */
+const SIGNALS = [
+  { key: "up",      vote: 1,  icon: "upv",   label: "Too low — should be higher" },
+  { key: "down",    vote: -1, icon: "downv", label: "Too high — should be lower" },
+  { key: "spot",    vote: 2,  emoji: "🎯",   label: "Spot on — right where it belongs" },
+  { key: "gem",     mark: 1,  emoji: "💎",   label: "Underrated gem — more people should see it" },
+  { key: "felloff", mark: 1,  emoji: "📉",   label: "Fell off — later seasons or the ending drag it down" },
+  { key: "want",    mark: 1,  emoji: "👀",   label: "Want to watch — this list sold me" },
+];
+const sigGlyph = g => g.emoji ? '<span class="sg-em">' + g.emoji + "</span>" : ICONS[g.icon];
+function sigState(e, id) {
+  const v = (e.votes && e.votes[id]) || {};
+  const m = (e.marks && e.marks[id]) || {};
+  const mineM = new Set(Array.isArray(m.mine) ? m.mine : []);
+  const out = {};
+  for (const g of SIGNALS) {
+    if (g.vote) out[g.key] = { n: Number(v[g.key]) || 0, mine: v.mine === g.vote };
+    else out[g.key] = { n: Number(m[g.key]) || 0, mine: mineM.has(g.key) };
   }
-  if (!mine) {
-    const take = el("button", "take-btn");
-    take.type = "button";
-    take.innerHTML = ICONS.plus;
-    take.title = "Add to my list";
-    take.setAttribute("aria-label", "Add " + item.title + " to my list");
-    take.addEventListener("click", () => takePick(owner, list, item, take));
-    box.appendChild(take);
+  out.take = { n: Number((e.takes || {})[id]) || 0, mine: false };
+  return out;
+}
+/* the quiet totals line: "▲2 🎯3 💎1 +1" */
+function sigStrip(e, id) {
+  const st = sigState(e, id);
+  const box = el("div", "sig-strip");
+  for (const g of SIGNALS) {
+    if (!st[g.key].n) continue;
+    const c = el("span", "sig-chip k-" + g.key + (st[g.key].mine ? " mine" : ""));
+    c.title = g.label;
+    c.innerHTML = sigGlyph(g) + "<b>" + st[g.key].n + "</b>";
+    box.appendChild(c);
   }
-  return box;
+  if (st.take.n) {
+    const c = el("span", "sig-chip k-take");
+    c.title = "Added to other people's lists";
+    c.innerHTML = ICONS.plus + "<b>" + st.take.n + "</b>";
+    box.appendChild(c);
+  }
+  return box.childNodes.length ? box : null;
+}
+function closeSigBars(except) {
+  document.querySelectorAll(".rank-row.sig-open").forEach(r => { if (r !== except) r.classList.remove("sig-open"); });
+}
+document.addEventListener("pointerdown", ev => {
+  if (!ev.target.closest || !ev.target.closest(".rank-row.sig-open")) closeSigBars(null);
+}, true);
+
+function attachSignals(row, owner, list, item, e, mine) {
+  const body = row.querySelector(".row-body");
+  const paintStrip = () => {
+    const old = body.querySelector(".sig-strip");
+    const fresh = sigStrip(e, item.id);
+    if (old) old.remove();
+    if (fresh) body.appendChild(fresh);
+  };
+  paintStrip();
+  if (mine) return;
+  row.classList.add("has-sig");
+  const bar = el("div", "sig-bar");
+  bar.setAttribute("role", "toolbar");
+  bar.setAttribute("aria-label", "Signals for " + item.title);
+  const btns = [];
+  const paintBar = () => {
+    const st = sigState(e, item.id);
+    for (const [g, b] of btns) {
+      const s = st[g.key];
+      b.classList.toggle("on", s.mine);
+      b.setAttribute("aria-pressed", s.mine ? "true" : "false");
+      b.querySelector("b").textContent = s.n ? String(s.n) : "";
+    }
+  };
+  for (const g of SIGNALS) {
+    if (g.vote && item.unranked) continue;   // placement calls only make sense on ranked picks
+    const b = el("button", "sig-btn k-" + g.key);
+    b.type = "button";
+    b.title = g.label;
+    b.setAttribute("aria-label", g.label + " — " + item.title);
+    b.innerHTML = sigGlyph(g) + "<b></b>";
+    b.addEventListener("click", async ev => {
+      ev.stopPropagation();
+      if (!API.user) { signInPrompt("Sign in to rate picks"); return; }
+      vibrate(8);
+      b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+      const prevV = JSON.parse(JSON.stringify((e.votes || {})[item.id] || null));
+      const prevM = JSON.parse(JSON.stringify((e.marks || {})[item.id] || null));
+      try {
+        if (g.vote) {
+          // optimistic: one placement call at a time
+          e.votes = e.votes || {};
+          const v = e.votes[item.id] = e.votes[item.id] || { up: 0, down: 0, spot: 0, mine: null };
+          const k = d => SIGNALS.find(x => x.vote === d).key;
+          if (v.mine) v[k(v.mine)] = Math.max(0, (v[k(v.mine)] || 0) - 1);
+          const next = v.mine === g.vote ? 0 : g.vote;
+          if (next) v[k(next)] = (v[k(next)] || 0) + 1;
+          v.mine = next || null;
+          paintBar(); paintStrip();
+          e.votes[item.id] = Object.assign(v, await API.vote(owner, list.id, item.id, next));
+        } else {
+          e.marks = e.marks || {};
+          const m = e.marks[item.id] = e.marks[item.id] || { gem: 0, felloff: 0, want: 0, mine: [] };
+          const on = (m.mine || []).includes(g.key);
+          m[g.key] = Math.max(0, (m[g.key] || 0) + (on ? -1 : 1));
+          m.mine = on ? m.mine.filter(x => x !== g.key) : (m.mine || []).concat(g.key);
+          paintBar(); paintStrip();
+          e.marks[item.id] = await API.mark(owner, list.id, item.id, g.key);
+        }
+        paintBar(); paintStrip();
+        Community.invalidate();
+        announce(g.label.split(" — ")[0] + (b.classList.contains("on") ? " — saved" : " — removed"));
+      } catch (err) {
+        if (e.votes) { if (prevV) e.votes[item.id] = prevV; else delete e.votes[item.id]; }
+        if (e.marks) { if (prevM) e.marks[item.id] = prevM; else delete e.marks[item.id]; }
+        paintBar(); paintStrip();
+        toast(err.message);
+      }
+    });
+    btns.push([g, b]);
+    bar.appendChild(b);
+  }
+  const take = el("button", "sig-btn k-take");
+  take.type = "button";
+  take.title = "Add to my list";
+  take.setAttribute("aria-label", "Add " + item.title + " to my list");
+  take.innerHTML = ICONS.plus + "<b></b>";
+  take.addEventListener("click", ev => { ev.stopPropagation(); takePick(owner, list, item, take); });
+  bar.appendChild(take);
+  paintBar();
+  row.appendChild(bar);
+  // a faint hint on touch screens that the row has something to tap
+  const hint = el("span", "sig-hint");
+  hint.innerHTML = ICONS.dots;
+  hint.setAttribute("aria-hidden", "true");
+  row.appendChild(hint);
+  // quick press: tap the row to show the icons, tap again (or anywhere else) to hide
+  row.tabIndex = 0;
+  row.addEventListener("click", ev => {
+    if (ev.target.closest(".sig-bar, .uni-toggle, a, button")) return;
+    const open = !row.classList.contains("sig-open");
+    closeSigBars(row);
+    row.classList.toggle("sig-open", open);
+  });
+  row.addEventListener("keydown", ev => {
+    if ((ev.key === "Enter" || ev.key === " ") && ev.target === row) { ev.preventDefault(); row.click(); }
+    if (ev.key === "Escape") row.classList.remove("sig-open");
+  });
 }
 
 /* bring someone's pick onto your own list (Unranked), artwork and all */
@@ -6126,24 +6337,16 @@ function takePick(owner, srcList, item, btn) {
 
 /* what people think of each pick, on your own rows */
 function tallyEl(itemId) {
-  const e = View.eng;
-  if (!e) return null;
-  const v = (e.votes || {})[itemId], t = (e.takes || {})[itemId];
-  if (!v && !t) return null;
-  const box = el("div", "row-tally");
-  if (v && v.up) { const s = el("span", "t-up"); s.innerHTML = ICONS.upv + "<b>" + v.up + "</b> too low"; box.appendChild(s); }
-  if (v && v.down) { const s = el("span", "t-down"); s.innerHTML = ICONS.downv + "<b>" + v.down + "</b> too high"; box.appendChild(s); }
-  if (t) { const s = el("span", "t-take"); s.innerHTML = ICONS.plus + "<b>" + t + "</b> took it"; box.appendChild(s); }
-  return box.childNodes.length ? box : null;
+  return View.eng ? sigStrip(View.eng, itemId) : null;
 }
 
 /* a compact "🔥 4 · 💬 2" for cards */
 function engSummary(r) {
   const box = el("span", "card-eng");
-  const reacts = Number(r.reactions) || 0, comments = Number(r.comments) || 0, votes = Number(r.votes) || 0, takes = Number(r.takes) || 0;
+  const reacts = Number(r.reactions) || 0, comments = Number(r.comments) || 0, votes = (Number(r.votes) || 0) + (Number(r.marks) || 0), takes = Number(r.takes) || 0;
   const bits = [];
   if (reacts) bits.push("🔥 " + reacts);
-  if (votes) bits.push("▲▼ " + votes);
+  if (votes) bits.push("🎯 " + votes);
   if (takes) bits.push("+" + takes);
   if (comments) bits.push("💬 " + comments);
   box.textContent = bits.length ? bits.join("  ") : "New";
@@ -6229,9 +6432,17 @@ function paintFeed(sec, events) {
   }
   groups.sort((a, b) => (b.followed - a.followed) || (Date.parse(b.at) - Date.parse(a.at)));
   let lastFollowed = null;
-  for (const g of groups.slice(0, 40)) {
+  const FIRST = 8;
+  let more = null;
+  groups.slice(0, 40).forEach((g, gi) => {
+    if (gi === FIRST) {
+      more = el("button", "btn btn-ghost feed-more-btn", "Show " + plural(Math.min(groups.length, 40) - FIRST, "more change"));
+      more.type = "button";
+    }
     if (API.user && g.followed !== lastFollowed) {
-      grid.appendChild(el("div", "feed-sep", g.followed ? "People you follow" : "Everyone"));
+      const sep = el("div", "feed-sep", g.followed ? "People you follow" : "Everyone");
+      if (gi >= FIRST) sep.hidden = true;
+      grid.appendChild(sep);
       lastFollowed = g.followed;
     }
     const row = el("a", "feed-item");
@@ -6246,7 +6457,12 @@ function paintFeed(sec, events) {
     if (g.texts.length > 1) body.appendChild(el("div", "feed-more", "also " + g.texts.slice(1).join(" · ")));
     body.appendChild(el("div", "feed-meta", (g.title || "a list") + " · " + ago(g.at)));
     row.append(art, body);
+    if (gi >= FIRST) row.hidden = true;
     grid.appendChild(row);
+  });
+  if (more) {
+    more.addEventListener("click", () => { grid.querySelectorAll(".feed-item[hidden], .feed-sep[hidden]").forEach(n => { n.hidden = false; }); more.remove(); });
+    grid.appendChild(more);
   }
 }
 
