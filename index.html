@@ -300,7 +300,7 @@ input,textarea{font-family:inherit}
 }
 .rank-row.has-art{grid-template-columns:80px 62px 1fr auto}
 .rank-row:hover{box-shadow:var(--shadow-2)}
-.rank-row > :not(.row-bg):not(.row-scrim):not(.bloom){position:relative;z-index:1}
+.rank-row > :not(.row-bg):not(.row-scrim):not(.bloom):not(.tier-frame):not(.tier-inner){position:relative;z-index:1}
 @media (prefers-reduced-motion: reduce){.row-bg,.rank-row:hover .row-bg{transform:none;transition:none}}
 
 /* podium */
@@ -1281,6 +1281,119 @@ body.drag-active .appbar{opacity:.4;pointer-events:none}
   .tab{font-size:14.5px}
 }
 @media print{.appbar,.tabs,.row-acts{display:none!important}}
+
+/* ============================================================
+   v11 — tiers (#1 · top five · top ten) and universes
+   ============================================================ */
+:root{
+  --gilt:linear-gradient(128deg,#fff4cf 0%,#e9c675 18%,#b4862f 42%,#f6dc93 62%,#a8772a 82%,#f1d488 100%);
+  --gilt-ink:linear-gradient(170deg,#ffeebc 0%,#e2b75e 38%,#a9782a 70%,#e8c876 100%);
+  --silver:linear-gradient(128deg,#ffffff 0%,#dfe3ea 22%,#9aa2ae 46%,#f4f6f9 64%,#a9b0bb 84%,#e8ebf0 100%);
+  --silver-ink:linear-gradient(170deg,#ffffff 0%,#d4d9e1 45%,#98a0ac 100%);
+  --bronze:linear-gradient(128deg,#f8dcc0 0%,#cf9461 34%,#8c5631 62%,#e6b58a 100%);
+}
+[data-tone="light"]{
+  --gilt-ink:linear-gradient(170deg,#d9a73f 0%,#a7741f 50%,#7d5414 100%);
+  --silver-ink:linear-gradient(170deg,#9aa3b0 0%,#68717f 55%,#4b5360 100%);
+}
+.rank-row > .tier-frame{position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;padding:1px;
+  background:var(--frame);opacity:var(--frame-o, 1);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);overflow:hidden}
+.rank-row > .tier-inner{position:absolute;inset:7px;z-index:3;pointer-events:none;border-radius:calc(var(--r-xl) - 7px);
+  border:1px solid rgba(233,198,117,.28)}
+/* #1 — gilt double rule, a slow glint along the edge, gold numeral, a quiet title card */
+.rank-row.tier-1{--frame:var(--gilt);
+  box-shadow:var(--shadow-2), 0 0 0 1px rgba(180,134,47,.18), 0 36px 80px -42px rgba(214,170,80,.55), 0 34px 70px -40px color-mix(in oklab, var(--p1) 80%, transparent)}
+.rank-row.tier-1 > .tier-frame{padding:1.5px}
+.rank-row.tier-1 > .tier-frame::before{content:"";position:absolute;top:-60%;bottom:-60%;left:-40%;width:38%;
+  background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.95) 50%,transparent 100%);
+  transform:translateX(-120%) skewX(-18deg);animation:glint 3.4s .5s cubic-bezier(.3,.6,.25,1) 1 both}
+.rank-row.tier-1:hover > .tier-frame::before{animation:glint2 1.8s cubic-bezier(.3,.6,.25,1) 1 both}
+@keyframes glint{to{transform:translateX(420%) skewX(-18deg)}}
+@keyframes glint2{from{transform:translateX(-120%) skewX(-18deg)}to{transform:translateX(420%) skewX(-18deg)}}
+.rank-row.tier-1 .rank-num,.rank-row.look-scene.tier-1 .rank-num,.rank-row.look-bold.tier-1 .rank-num{
+  background:var(--gilt-ink);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 18px rgba(180,134,47,.42))}
+.rank-row.tier-1 .row-art{box-shadow:0 0 0 1px rgba(246,220,147,.55), 0 26px 44px -18px color-mix(in oklab, var(--p1) 85%, rgb(var(--sh))), 0 3px 8px rgb(var(--sh) / .22)}
+.rank-row.tier-1 .crown,.rank-row.tier-1 .crown{display:flex;align-items:center;gap:10px;padding:0;border-radius:0;background:none;box-shadow:none;margin-bottom:10px;width:max-content}
+.rank-row.tier-1 .crown span{font-size:10.5px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;padding-left:.32em;
+  background:var(--gilt-ink);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rank-row.tier-1 .crown i{display:block;width:26px;height:1px;background:var(--gilt);opacity:.85}
+.rank-row.tier-1.look-scene .crown span,.rank-row.tier-1.look-bold .crown span{background:linear-gradient(170deg,#fff1c6,#e2b75e 60%,#c79a46);-webkit-background-clip:text;background-clip:text}
+/* #2–#5 — a champagne-silver hairline and silver numerals */
+.rank-row.tier-5{--frame:var(--silver);--frame-o:.78;box-shadow:var(--shadow-1), 0 22px 46px -32px rgba(150,160,175,.45)}
+.rank-row.tier-5 .rank-num,.rank-row.look-scene.tier-5 .rank-num,.rank-row.look-bold.tier-5 .rank-num{
+  background:var(--silver-ink);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rank-row.tier-5 .row-art{box-shadow:0 0 0 1px rgba(255,255,255,.28), 0 14px 26px -12px color-mix(in oklab, var(--p1) 75%, rgb(var(--sh))), 0 2px 5px rgb(var(--sh) / .18)}
+/* #6–#10 — the faintest bronze edge */
+.rank-row.tier-10{--frame:var(--bronze);--frame-o:.42}
+.rank-row.tier-10 .rank-num,.rank-row.look-scene.tier-10 .rank-num,.rank-row.look-bold.tier-10 .rank-num{
+  background:var(--bronze);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.92}
+/* the dividers after #5 and #10 */
+.milestone[data-at="5"],.milestone[data-at="10"]{font-size:15px;letter-spacing:.04em;margin:12px 4px}
+.milestone[data-at="5"]{color:color-mix(in oklab, #b4862f 70%, var(--ink-dim))}
+.milestone[data-at="5"]::before,.milestone[data-at="5"]::after{background:linear-gradient(90deg,transparent,rgba(180,134,47,.45))}
+.milestone[data-at="5"]::after{background:linear-gradient(90deg,rgba(180,134,47,.45),transparent)}
+.compact .rank-row > .tier-inner{display:none}
+@media (prefers-reduced-motion: reduce){.rank-row.tier-1 > .tier-frame::before{display:none}}
+@media print{.tier-frame,.tier-inner{display:none}}
+
+/* universes */
+.uni-tag{display:inline-flex;align-items:center;gap:6px;margin-bottom:5px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.82}
+.uni-tag svg{width:14px;height:14px}
+.row-art.stack{position:relative;overflow:visible;background:none;box-shadow:none}
+.row-art.stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;
+  box-shadow:0 10px 22px -10px rgb(0 0 0 / .6), 0 0 0 1px rgba(255,255,255,.12);
+  z-index:calc(3 - var(--k));transform-origin:50% 90%}
+.row-art.stack img:nth-child(2){transform:translateX(-14%) rotate(-7deg) scale(.9);filter:brightness(.82)}
+.row-art.stack img:nth-child(3){transform:translateX(14%) rotate(7deg) scale(.9);filter:brightness(.72)}
+.rank-row:hover .row-art.stack img:nth-child(2){transform:translateX(-22%) rotate(-10deg) scale(.9)}
+.rank-row:hover .row-art.stack img:nth-child(3){transform:translateX(22%) rotate(10deg) scale(.9)}
+.row-art.stack img{transition:transform .5s var(--spring)}
+.uni-wrap{margin-top:8px}
+.uni-toggle{display:inline-flex;align-items:center;gap:5px;padding:5px 10px 5px 12px;border:none;border-radius:999px;font-size:12px;font-weight:750;cursor:pointer;
+  color:inherit;background:color-mix(in oklab, currentColor 12%, transparent)}
+.uni-toggle svg{width:13px;height:13px;transition:transform .3s var(--ease)}
+.uni-toggle.open svg{transform:rotate(180deg)}
+.uni-members{display:grid;gap:6px;margin-top:10px}
+.uni-members[hidden]{display:none}
+.uni-m{display:flex;align-items:center;gap:10px;padding:6px 10px 6px 6px;border:none;border-radius:14px;text-align:left;color:inherit;font:inherit;
+  background:color-mix(in oklab, currentColor 9%, transparent);cursor:pointer}
+div.uni-m{cursor:default}
+.uni-th{flex:none;width:30px;height:42px;border-radius:7px;overflow:hidden;background:color-mix(in oklab, currentColor 14%, transparent)}
+.uni-th img{width:100%;height:100%;object-fit:cover;display:block}
+.uni-tx{display:flex;flex-direction:column;min-width:0}
+.uni-tx b{font-size:13.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uni-tx small{font-size:11.5px;opacity:.72;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uni-sheet h2{margin:2px 0 6px}
+.uni-sec{margin:16px 0 8px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim)}
+.uni-chips{display:flex;gap:8px;flex-wrap:wrap}
+.uni-chips.small{margin-top:8px}
+.uni-chip{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border:none;border-radius:999px;font-weight:700;font-size:13.5px;cursor:pointer;
+  color:var(--ink);background:color-mix(in oklab, var(--accent) 14%, var(--surface));box-shadow:inset 0 0 0 1.5px color-mix(in oklab, var(--accent) 40%, transparent)}
+.uni-chip svg{width:15px;height:15px;color:var(--accent)}
+.uni-chip small{font-size:11px;font-weight:800;color:var(--ink-dim)}
+.uni-chip.ghost{height:32px;font-size:12.5px;background:color-mix(in oklab, var(--ink) 6%, transparent);box-shadow:none}
+.uni-name{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.uni-name span{font-size:12px;font-weight:750;color:var(--ink-dim)}
+.uni-name input,.uni-filter{height:46px;border:none;border-radius:14px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--surface-2)}
+.uni-name input:focus,.uni-filter:focus{outline:none;box-shadow:0 0 0 3px color-mix(in oklab, var(--accent) 30%, transparent)}
+.uni-filter{width:100%;margin-bottom:8px;height:40px}
+.uni-list{display:grid;gap:6px;max-height:min(42vh, 340px);overflow-y:auto;overscroll-behavior:contain}
+.uni-row{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:14px;background:color-mix(in oklab, var(--ink) 4%, transparent)}
+.uni-row.check{cursor:pointer}
+.uni-row.check input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.uni-row.rel{background:color-mix(in oklab, var(--accent) 9%, transparent)}
+.uni-row .uni-tx{flex:1}
+.uni-row.gone{opacity:.4;text-decoration:line-through}
+.uni-row[hidden]{display:none}
+.uni-sheet .share-done{margin-top:16px;position:sticky;bottom:0;z-index:2;box-shadow:0 -14px 24px -6px var(--surface), var(--shadow-1)}
+.uni-sheet .uni-list.pick{max-height:min(34vh, 300px)}
+/* an opened universe keeps its number and posters at the top, not floating mid-row */
+.rank-row.is-universe:has(.uni-members:not([hidden])) > .rank-num{align-items:flex-start;padding-top:20px}
+.rank-row.is-universe:has(.uni-members:not([hidden])) > .row-art{align-self:start;margin-top:16px}
+.rank-row.is-universe:has(.uni-members:not([hidden])) > .row-ctl{align-self:start;margin-top:16px}
 </style>
 </head>
 <body>
@@ -2177,8 +2290,8 @@ Store.save(state, cacheKey());
 const getList = id => state.lists.find(l => l.id === id);
 
 /* the view that's on screen right now */
-const View = { listId: null, findQ: "", pub: null, eng: null, tabs: {} };
-const APP_VERSION = "v10";
+const View = { listId: null, findQ: "", pub: null, eng: null, tabs: {}, uniOpen: new Set() };
+const APP_VERSION = "v11";
 let pubGen = 0;
 
 /* ---- sync ---- */
@@ -2196,7 +2309,7 @@ function setSync(s) {
   if (n) paintSync(n);
 }
 function persist(list) {
-  if (list) list.updatedAt = Date.now();
+  if (list) { list.updatedAt = Date.now(); syncUniverses(list); }
   Store.save(state, cacheKey());
   schedulePush();
   if (list) Activity.changed(list);
@@ -2296,6 +2409,9 @@ const History = (() => {
 
 /* ------------------------------ icons ---------------------- */
 const ICONS = {
+  uni:   '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="2.4"/><ellipse cx="8" cy="8" rx="6.6" ry="2.8" transform="rotate(-24 8 8)"/><circle cx="13.1" cy="5.3" r=".9" fill="currentColor" stroke="none"/></svg>',
+  split: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13.5V9.2L3.6 4.8M8 9.2l4.4-4.4M3.4 7.4V4.6h2.8M12.6 7.4V4.6H9.8"/></svg>',
+  chev:  '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg>',
   lock:  '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="7" width="9.6" height="6.6" rx="1.8"/><path d="M5.4 7V5.2a2.6 2.6 0 015.2 0V7"/></svg>',
   plus:  '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3.2v9.6M3.2 8h9.6"/></svg>',
   dots:  '<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="3.5" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="12.5" cy="8" r="1.4"/></svg>',
@@ -3152,7 +3268,393 @@ function openNewListModal() {
 /* ============================================================
    LIST VIEW
    ============================================================ */
-const itemMatches = (it, q) => normTitle(it.title + " " + (it.note || "")).includes(q);
+const itemMatches = (it, q) => normTitle(it.title + " " + (it.note || "") +
+  (isUni(it) ? " " + it.members.map(m => m.title).join(" ") : "")).includes(q);
+
+/* ============================================================
+   UNIVERSES — any shows you want counted as one entry
+   (Dexter + New Blood + Resurrection…). Fully optional, named
+   whatever you like, and split back apart any time.
+   ============================================================ */
+const isUni = it => !!(it && it.kind === "universe" && Array.isArray(it.members));
+function findItem(list, id) {
+  if (!list) return null;
+  for (const it of list.items) {
+    if (it.id === id) return it;
+    if (isUni(it)) { const m = it.members.find(x => x.id === id); if (m) return m; }
+  }
+  return null;
+}
+const parentOf = (list, id) => list ? list.items.find(it => isUni(it) && it.members.some(m => m.id === id)) || null : null;
+/* "Dexter: Resurrection" → "Dexter", "Star Trek: The Next Generation" → "Star Trek" */
+function baseTitle(t) {
+  let x = String(t || "").replace(/\s*\(.*?\)\s*/g, " ").replace(/\s+/g, " ").trim();
+  const cut = x.search(/\s*[:–—|]\s|\s+-\s/);
+  if (cut > 0) x = x.slice(0, cut);
+  return x.trim();
+}
+const relatedTo = (a, b) => {
+  const x = normTitle(baseTitle(a)), y = normTitle(baseTitle(b));
+  if (!x || !y) return false;
+  return x === y || normTitle(b).startsWith(x + " ") || normTitle(a).startsWith(y + " ");
+};
+/* the shared leading words of the titles, else the first one's base */
+function suggestUniName(titles) {
+  const bases = titles.map(baseTitle).filter(Boolean);
+  if (!bases.length) return "";
+  const words = bases.map(b => b.split(" "));
+  let n = 0;
+  while (words.every(w => w[n] && w[n].toLowerCase() === words[0][n].toLowerCase())) n++;
+  let name = words[0].slice(0, n).join(" ");
+  if (!name || /^(the|a|an)$/i.test(name)) name = bases[0];
+  return name;
+}
+/* the universe's own art follows its cover show unless you picked art for it */
+function syncUniverses(list) {
+  for (const u of list.items) {
+    if (!isUni(u)) continue;
+    for (const m of u.members) { delete m.unranked; }
+    if (u.artPicked) continue;
+    const c = u.members.find(m => m.img || m.bg);
+    for (const k of ["img", "imgHi", "bg", "c1", "c2", "palette"]) {
+      if (c && c[k] !== undefined) u[k] = Array.isArray(c[k]) ? c[k].slice() : c[k];
+      else delete u[k];
+    }
+  }
+}
+const uniMemberLine = u => u.members.map(m => m.title).join(" · ");
+function uniTag(u) {
+  const t = el("div", "uni-tag");
+  t.innerHTML = ICONS.uni + "<span>Universe · " + plural(u.members.length, "show") + "</span>";
+  return t;
+}
+function uniStack(u) {
+  if (!isUni(u) || u.artPicked) return null;
+  const arts = u.members.filter(m => m.img).slice(0, 3);
+  if (arts.length < 2) return null;
+  const art = el("div", "row-art stack s" + arts.length);
+  arts.forEach((m, k) => {
+    const im = el("img");
+    im.src = m.img; im.alt = ""; im.loading = "lazy"; im.decoding = "async"; im.referrerPolicy = "no-referrer";
+    im.style.setProperty("--k", k);
+    im.addEventListener("error", () => im.remove(), { once: true });
+    art.appendChild(im);
+  });
+  return art;
+}
+/* "Show the 3 shows" — expands the members under the universe */
+function uniMembers(list, u, ol, readOnly) {
+  const wrap = el("div", "uni-wrap");
+  const open = View.uniOpen.has(u.id);
+  const tog = el("button", "uni-toggle" + (open ? " open" : ""));
+  tog.type = "button";
+  const box = el("div", "uni-members");
+  box.hidden = !open;
+  const paintTog = () => { tog.innerHTML = "<span>" + (box.hidden ? "Show the " + plural(u.members.length, "show") : "Hide") + "</span>" + ICONS.chev; tog.classList.toggle("open", !box.hidden); };
+  tog.addEventListener("click", e => {
+    e.stopPropagation();
+    box.hidden = !box.hidden;
+    if (box.hidden) View.uniOpen.delete(u.id); else View.uniOpen.add(u.id);
+    paintTog();
+  });
+  tog.addEventListener("pointerdown", e => e.stopPropagation());
+  for (const m of u.members) {
+    const b = el(readOnly ? "div" : "button", "uni-m");
+    if (!readOnly) { b.type = "button"; b.title = "Options for " + m.title; }
+    const th = el("span", "uni-th");
+    if (m.img) { const im = el("img"); im.src = m.img; im.alt = ""; im.loading = "lazy"; im.addEventListener("error", () => im.remove(), { once: true }); th.appendChild(im); }
+    const tx = el("span", "uni-tx");
+    tx.appendChild(el("b", null, m.title));
+    if (m.note) tx.appendChild(el("small", null, m.note));
+    b.append(th, tx);
+    if (!readOnly) {
+      b.addEventListener("pointerdown", e => e.stopPropagation());
+      b.addEventListener("click", e => { e.stopPropagation(); openMemberSheet(list, u.id, m.id, ol); });
+    }
+    box.appendChild(b);
+  }
+  paintTog();
+  wrap.append(tog, box);
+  return wrap;
+}
+
+function redrawCurrent(list) {
+  const ol = document.getElementById("rankList");
+  if (ol && ol.dataset.listId === list.id) drawRows(list, ol);
+  return ol;
+}
+function flashId(id) {
+  const ol = document.getElementById("rankList");
+  const row = rowEl(ol, id);
+  if (row) { if (row.scrollIntoView) row.scrollIntoView({ block: "center", behavior: "smooth" }); flashRow(row); }
+}
+
+/* pull top-level entries into a universe (keeps the universe's spot) */
+function moveIntoUniverse(listRef, ids, uniId) {
+  const list = getList(listRef.id);
+  const u = list && list.items.find(x => x.id === uniId);
+  if (!isUni(u)) return;
+  const take = list.items.filter(x => ids.includes(x.id) && !isUni(x));
+  if (!take.length) return;
+  History.push(list, "Added to “" + u.title + "”");
+  for (const t of take) { const c = Object.assign({}, t); delete c.unranked; u.members.push(c); }
+  list.items = list.items.filter(x => !take.includes(x));
+  persist(list);
+  redrawCurrent(list);
+  flashId(u.id);
+  toast((take.length === 1 ? "“" + take[0].title + "” is" : plural(take.length, "show") + " are") + " now part of “" + u.title + "”",
+    { action: { label: "Undo", fn: () => History.undo() } });
+}
+
+function splitUniverse(listRef, uniId) {
+  const list = getList(listRef.id);
+  const i = list ? list.items.findIndex(x => x.id === uniId) : -1;
+  const u = i >= 0 ? list.items[i] : null;
+  if (!isUni(u)) return;
+  History.push(list, "Split “" + u.title + "”");
+  const back = u.members.map(m => { const c = Object.assign({}, m); if (u.unranked) c.unranked = true; else delete c.unranked; return c; });
+  list.items.splice(i, 1, ...back);
+  View.uniOpen.delete(u.id);
+  persist(list);
+  redrawCurrent(list);
+  toast("Split “" + u.title + "” back into " + plural(back.length, "entry", "entries"), { action: { label: "Undo", fn: () => History.undo() } });
+}
+
+/* take one show out, placed right after the universe */
+function releaseMember(listRef, uniId, memberId) {
+  const list = getList(listRef.id);
+  const i = list ? list.items.findIndex(x => x.id === uniId) : -1;
+  const u = i >= 0 ? list.items[i] : null;
+  if (!isUni(u)) return;
+  const m = u.members.find(x => x.id === memberId);
+  if (!m) return;
+  if (u.members.length === 1) { splitUniverse(list, uniId); return; }
+  History.push(list, "Took “" + m.title + "” out of “" + u.title + "”");
+  u.members = u.members.filter(x => x !== m);
+  const c = Object.assign({}, m);
+  if (u.unranked) c.unranked = true;
+  list.items.splice(i + 1, 0, c);
+  persist(list);
+  redrawCurrent(list);
+  flashId(c.id);
+  toast("“" + m.title + "” is its own entry again", { action: { label: "Undo", fn: () => History.undo() } });
+}
+
+function openMemberSheet(listRef, uniId, memberId, ol) {
+  const list = getList(listRef.id);
+  const u = list && list.items.find(x => x.id === uniId);
+  const m = isUni(u) && u.members.find(x => x.id === memberId);
+  if (!m) return;
+  const sh = makeModal("sheet");
+  const md = sh.modal;
+  const head = el("div", "sheet-head");
+  if (m.img) { const im = el("img"); im.src = m.img; im.alt = ""; head.appendChild(im); }
+  const ht = el("div");
+  ht.append(el("div", "eyebrow", "In the “" + u.title + "” universe"), el("div", "sheet-title", m.title));
+  if (m.note) ht.appendChild(el("div", "sheet-note", m.note));
+  head.appendChild(ht);
+  md.appendChild(head);
+  const grid = el("div", "sheet-actions");
+  const act = (icon, label, sub, fn, cls) => {
+    const b = el("button", "sheet-btn" + (cls ? " " + cls : ""));
+    b.innerHTML = '<span class="si">' + icon + '</span><span class="st"><b>' + escapeHTML(label) + "</b>" + (sub ? "<small>" + escapeHTML(sub) + "</small>" : "") + "</span>";
+    b.addEventListener("click", () => { sh.close(); fn(); });
+    grid.appendChild(b);
+  };
+  if (u.members[0] !== m || u.artPicked) act(ICONS.photo, "Use as the cover", "Its art leads the stack", () => {
+    History.push(list, "New cover for “" + u.title + "”");
+    u.members = [m].concat(u.members.filter(x => x !== m));
+    delete u.artPicked;
+    persist(list);
+    redrawCurrent(list);
+  });
+  act(ICONS.split, "Take it out", "Becomes its own entry again", () => releaseMember(list, uniId, memberId));
+  act(ICONS.uni, "Manage universe", "Name, shows, cover", () => openUniverseSheet(list, uniId, ol), "wide");
+  md.appendChild(grid);
+}
+
+/* create a universe from one entry — or manage an existing one */
+function openUniverseSheet(listRef, itemId, ol) {
+  const list = getList(listRef.id);
+  const item = list && list.items.find(x => x.id === itemId);
+  if (!item) return;
+  const editing = isUni(item);
+  const sh = makeModal("sheet uni-sheet");
+  const md = sh.modal;
+  md.appendChild(el("div", "eyebrow", editing ? "Universe" : "New universe"));
+  md.appendChild(el("h2", null, editing ? item.title : "Group “" + item.title + "” with related shows"));
+  md.appendChild(el("p", "share-txt", editing
+    ? "A universe counts as one entry on your ranking. Rename it, add or remove shows, or pick the cover."
+    : "A universe counts as one entry on your ranking — e.g. Dexter with New Blood and Resurrection. Name it whatever you like; split it back apart any time."));
+
+  // one tap: into a universe you already have
+  const others = list.items.filter(x => isUni(x) && x.id !== item.id);
+  if (!editing && others.length) {
+    md.appendChild(el("div", "uni-sec", "Add to one you already have"));
+    const chips = el("div", "uni-chips");
+    const ranked = others.slice().sort((a, b) => (relatedTo(b.title, item.title) || b.members.some(m => relatedTo(m.title, item.title))) - (relatedTo(a.title, item.title) || a.members.some(m => relatedTo(m.title, item.title))));
+    for (const u of ranked) {
+      const c = el("button", "uni-chip");
+      c.type = "button";
+      c.innerHTML = ICONS.uni + "<span>" + escapeHTML(u.title) + "</span><small>" + u.members.length + "</small>";
+      c.addEventListener("click", () => { sh.close(); moveIntoUniverse(list, [item.id], u.id); });
+      chips.appendChild(c);
+    }
+    md.appendChild(chips);
+    md.appendChild(el("div", "uni-sec", "Or make a new one"));
+  }
+
+  // which entries come along (related ones are pre-checked when creating)
+  const pool = list.items.filter(x => !isUni(x) && x.id !== item.id);
+  const seedTitles = editing ? item.members.map(m => m.title) : [item.title];
+  const isRel = x => seedTitles.some(t => relatedTo(t, x.title));
+  const chosen = new Set(editing ? [] : pool.filter(isRel).map(x => x.id));
+  const removed = new Set();
+  let nameTouched = editing;
+
+  const nameRow = el("label", "uni-name");
+  nameRow.appendChild(el("span", null, "Name"));
+  const ni = el("input");
+  ni.type = "text"; ni.maxLength = 80; ni.autocomplete = "off";
+  ni.placeholder = "e.g. Dexter, Star Trek, MCU, Taylor Sheridan-verse";
+  nameRow.appendChild(ni);
+  md.appendChild(nameRow);
+  const sugg = el("div", "uni-chips small");
+  md.appendChild(sugg);
+  const memberTitles = () => (editing ? item.members.filter(m => !removed.has(m.id)).map(m => m.title) : [item.title])
+    .concat(pool.filter(x => chosen.has(x.id)).map(x => x.title));
+  function paintSuggestions() {
+    const base = suggestUniName(memberTitles());
+    if (!nameTouched) ni.value = base;
+    sugg.innerHTML = "";
+    const opts = [...new Set([base, base && base + " Universe", base && "The " + base + " saga"].filter(Boolean))].filter(o => o !== ni.value);
+    for (const o of opts.slice(0, 2)) {
+      const c = el("button", "uni-chip ghost", o);
+      c.type = "button";
+      c.addEventListener("click", () => { ni.value = o; nameTouched = true; paintSuggestions(); });
+      sugg.appendChild(c);
+    }
+  }
+  ni.addEventListener("input", () => { nameTouched = true; paintSuggestions(); });
+  if (editing) ni.value = item.title;
+
+  if (editing) {
+    md.appendChild(el("div", "uni-sec", "In this universe"));
+    const cur = el("div", "uni-list");
+    item.members.forEach((m, k) => {
+      const r = el("div", "uni-row");
+      const th = el("span", "uni-th");
+      if (m.img) { const im = el("img"); im.src = m.img; im.alt = ""; th.appendChild(im); }
+      const tx = el("span", "uni-tx");
+      tx.appendChild(el("b", null, m.title));
+      tx.appendChild(el("small", null, k === 0 && !item.artPicked ? "Cover" : (m.note || "")));
+      const x = el("button", "iconbtn");
+      x.type = "button";
+      x.innerHTML = ICONS.x;
+      x.title = "Take out";
+      x.setAttribute("aria-label", "Take " + m.title + " out");
+      x.addEventListener("click", () => { if (removed.has(m.id)) removed.delete(m.id); else removed.add(m.id); r.classList.toggle("gone", removed.has(m.id)); paintGo(); });
+      r.append(th, tx, x);
+      cur.appendChild(r);
+    });
+    md.appendChild(cur);
+  }
+
+  if (pool.length) {
+    md.appendChild(el("div", "uni-sec", editing ? "Add from this list" : "Include"));
+    let filter = null;
+    if (pool.length > 8) {
+      filter = el("input", "uni-filter");
+      filter.type = "search"; filter.placeholder = "Filter your list"; filter.autocomplete = "off";
+      md.appendChild(filter);
+    }
+    const listBox = el("div", "uni-list pick");
+    const rc = rankedCount(list);
+    const ordered = pool.slice().sort((a, b) => (isRel(b) - isRel(a)) || (list.items.indexOf(a) - list.items.indexOf(b)));
+    for (const x of ordered) {
+      const r = el("label", "uni-row check" + (isRel(x) ? " rel" : ""));
+      const cb = el("input");
+      cb.type = "checkbox"; cb.checked = chosen.has(x.id);
+      cb.addEventListener("change", () => { if (cb.checked) chosen.add(x.id); else chosen.delete(x.id); paintSuggestions(); paintGo(); });
+      const th = el("span", "uni-th");
+      if (x.img) { const im = el("img"); im.src = x.img; im.alt = ""; im.loading = "lazy"; th.appendChild(im); }
+      const tx = el("span", "uni-tx");
+      tx.appendChild(el("b", null, x.title));
+      const at = list.items.indexOf(x);
+      tx.appendChild(el("small", null, (at < rc ? "#" + (at + 1) : "Unranked") + (isRel(x) ? " · looks related" : "")));
+      r.append(cb, th, tx);
+      r.dataset.q = normTitle(x.title);
+      listBox.appendChild(r);
+    }
+    if (filter) filter.addEventListener("input", () => {
+      const q = normTitle(filter.value);
+      listBox.querySelectorAll(".uni-row").forEach(r => { r.hidden = !!q && !r.dataset.q.includes(q); });
+    });
+    md.appendChild(listBox);
+  }
+
+  const go = el("button", "btn btn-accent share-done");
+  go.type = "button";
+  function paintGo() {
+    const n = editing ? item.members.length - removed.size + chosen.size : 1 + chosen.size;
+    go.textContent = editing ? (n ? "Save · " + plural(n, "show") : "Split it up") : "Create universe · " + plural(n, "show");
+  }
+  go.addEventListener("click", () => {
+    const name = ni.value.trim() || suggestUniName(memberTitles()) || item.title;
+    sh.close();
+    if (editing) saveUniverse(list, item.id, name, removed, chosen);
+    else createUniverse(list, [item.id].concat(pool.filter(x => chosen.has(x.id)).map(x => x.id)), name);
+  });
+  md.appendChild(go);
+  paintSuggestions();
+  paintGo();
+  if (!matchMedia("(hover:none)").matches) setTimeout(() => { ni.focus(); ni.select(); }, 60);
+}
+
+function createUniverse(listRef, ids, name) {
+  const list = getList(listRef.id);
+  if (!list) return;
+  const members = list.items.filter(x => ids.includes(x.id) && !isUni(x));
+  if (!members.length) return;
+  const pos = Math.min(...members.map(x => list.items.indexOf(x)));
+  const anyRanked = members.some(x => !x.unranked);
+  History.push(list, "Made the “" + name + "” universe");
+  const u = { id: uid(), kind: "universe", title: name, note: "",
+    members: members.map(x => { const c = Object.assign({}, x); delete c.unranked; return c; }) };
+  if (!anyRanked) u.unranked = true;
+  list.items = list.items.filter(x => !members.includes(x));
+  list.items.splice(Math.min(pos, list.items.length), 0, u);
+  normalize(list);
+  persist(list);
+  redrawCurrent(list);
+  flashId(u.id);
+  const at = list.items.indexOf(u);
+  toast("“" + name + "” — " + plural(members.length, "show") + " as one entry" + (anyRanked ? ", at #" + (at + 1) : ""),
+    { action: { label: "Undo", fn: () => History.undo() }, ms: 6000 });
+}
+
+function saveUniverse(listRef, uniId, name, removed, chosen) {
+  const list = getList(listRef.id);
+  const i = list ? list.items.findIndex(x => x.id === uniId) : -1;
+  const u = i >= 0 ? list.items[i] : null;
+  if (!isUni(u)) return;
+  const adding = list.items.filter(x => chosen.has(x.id) && !isUni(x));
+  const keeping = u.members.filter(m => !removed.has(m.id));
+  if (!keeping.length && !adding.length) { splitUniverse(list, uniId); return; }
+  if (name === u.title && !removed.size && !adding.length) return;
+  History.push(list, "Edited “" + u.title + "”");
+  const out = u.members.filter(m => removed.has(m.id)).map(m => { const c = Object.assign({}, m); if (u.unranked) c.unranked = true; return c; });
+  u.title = name;
+  u.members = keeping.concat(adding.map(x => { const c = Object.assign({}, x); delete c.unranked; return c; }));
+  list.items = list.items.filter(x => !adding.includes(x));
+  const at = list.items.indexOf(u);
+  list.items.splice(at + 1, 0, ...out);
+  normalize(list);
+  persist(list);
+  redrawCurrent(list);
+  flashId(u.id);
+  toast("Saved “" + u.title + "” · " + plural(u.members.length, "show"), { action: { label: "Undo", fn: () => History.undo() } });
+}
 const rowEl = (ol, id) => ol && ol.querySelector('.rank-row[data-id="' + id + '"]');
 function flashRow(row) {
   if (!row) return;
@@ -3257,7 +3759,7 @@ function renderList(id, opts) {
 
   autoEnrich(list);
   Ambient.release();
-  Activity.prime(list);
+  Activity.primeOnce(list);
   if (!list.items.length && !opts.quiet) setTimeout(() => { const a = document.querySelector(".add-title-input"); if (a && !matchMedia("(hover:none)").matches) a.focus(); }, 300);
 
   // what people think of it (public lists only)
@@ -3398,10 +3900,11 @@ function listAsText(list) {
   if (list.subtitle) lines.push(list.subtitle);
   lines.push("");
   const rc = rankedCount(list);
-  list.items.slice(0, rc).forEach((it, i) => lines.push((i + 1) + ". " + it.title + (it.note ? " — " + it.note : "")));
+  const line = it => it.title + (isUni(it) ? " (" + it.members.map(m => m.title).join(", ") + ")" : "") + (it.note ? " — " + it.note : "");
+  list.items.slice(0, rc).forEach((it, i) => lines.push((i + 1) + ". " + line(it)));
   if (rc < list.items.length) {
     lines.push("", "Unranked:");
-    list.items.slice(rc).forEach(it => lines.push("• " + it.title + (it.note ? " — " + it.note : "")));
+    list.items.slice(rc).forEach(it => lines.push("• " + line(it)));
   }
   return lines.join("\n");
 }
@@ -3411,7 +3914,7 @@ let enrichGen = 0;
 function autoEnrich(list) {
   const myGen = ++enrichGen;
   (async () => {
-    const targets = list.items.filter(it => !it.img && !it.bg && !it.tried).slice(0, 15);
+    const targets = list.items.filter(it => !isUni(it) && !it.img && !it.bg && !it.tried).slice(0, 15);
     for (const item of targets) {
       if (myGen !== enrichGen || View.listId !== list.id) return;
       if (!list.items.some(x => x.id === item.id)) continue;
@@ -3427,7 +3930,7 @@ function autoEnrich(list) {
 }
 function markTried(list, ref) {
   const live = getList(list.id);
-  const it = live && live.items.find(x => x.id === ref.id);
+  const it = findItem(live, ref.id);
   if (it && !it.img) { it.tried = 1; persist(live); }
 }
 
@@ -3500,10 +4003,12 @@ function buildSearchAdd(list, tpl, ol, host) {
     if (mine.length) {
       panel.appendChild(el("div", "sa-sec", "On this list"));
       for (const { it, i } of mine) {
-        panel.appendChild(option("s-mine", it.img, it.title, it.note, el("span", "s-src s-have", i < rc ? "#" + (i + 1) : "Unranked"), () => {
+        const via = isUni(it) && !normTitle(it.title).includes(nq) ? it.members.find(m => normTitle(m.title).includes(nq)) : null;
+        panel.appendChild(option("s-mine", it.img, it.title, via ? "includes " + via.title : (isUni(it) ? "Universe · " + plural(it.members.length, "show") : it.note), el("span", "s-src s-have", i < rc ? "#" + (i + 1) : "Unranked"), () => {
           closePanel();
           ti.value = ""; clr.hidden = true; highlight("");
           ti.blur();
+          if (isUni(it)) { View.uniOpen.add(it.id); drawRows(list, ol); }
           const row = rowEl(ol, it.id);
           if (row) { if (row.scrollIntoView) row.scrollIntoView({ block: "center", behavior: "smooth" }); flashRow(row); }
         }));
@@ -3602,7 +4107,14 @@ function buildSearchAdd(list, tpl, ol, host) {
     t = String(t || "").trim();
     if (!t) { ti.focus(); return; }
     const nt = normTitle(t);
-    const at = list.items.findIndex(it => normTitle(it.title) === nt);
+    const host = list.items.find(u => isUni(u) && u.members.some(m => normTitle(m.title) === nt));
+    if (host && dupArmed !== nt) {
+      dupArmed = nt;
+      flashId(host.id);
+      toast("Already in the “" + host.title + "” universe — add it again to add it anyway", { ms: 3800 });
+      return;
+    }
+    const at = list.items.findIndex(it => !isUni(it) && normTitle(it.title) === nt);
     if (at >= 0 && dupArmed !== nt) {
       dupArmed = nt;
       const row = rowEl(ol, list.items[at].id);
@@ -3632,6 +4144,8 @@ function buildSearchAdd(list, tpl, ol, host) {
     }
     Sound.pop();
     announce(t + (mode === "bottom" ? " added at number " + rankedCount(list) : " added to Unranked"));
+    const kin = mode !== "duel" && list.items.find(u => isUni(u) && (relatedTo(u.title, t) || u.members.some(m => relatedTo(m.title, t))));
+    if (kin) setTimeout(() => toast("Part of the “" + kin.title + "” universe?", { action: { label: "Add it", fn: () => moveIntoUniverse(list, [item.id], kin.id) }, ms: 8000 }), 350);
     if (mode === "duel" && rankedCount(list) >= 1) { ti.blur(); openDuel(list, item.id, { onDone: () => ti.focus() }); }
     else if (mode === "duel") { relocate(list, item.id, 0, false, ol, { quietToast: true }); ti.focus(); }
     else ti.focus();
@@ -3670,8 +4184,9 @@ async function applyMedia(list, ref, media, opts) {
   if (!pal) pal = Media.hashColors(seed);
 
   const live = getList(list.id);
-  const item = live && live.items.find(x => x.id === ref.id);
+  const item = findItem(live, ref.id);
   if (!item) return false;
+  if (isUni(item)) item.artPicked = 1;
   if (opts.force) { delete item.img; delete item.imgHi; delete item.bg; delete item.custom; }
   if (img) item.img = img;
   if (img && imgHi && imgHi !== img) item.imgHi = imgHi;
@@ -3684,15 +4199,16 @@ async function applyMedia(list, ref, media, opts) {
   const hasArt = !!(item.img || item.bg);
   if (!item.lookPicked) delete item.look;
   persist(live);
-  refreshRow(live, item, { bloom: hasArt });
+  refreshRow(live, parentOf(live, item.id) || item, { bloom: hasArt });
   return hasArt;
 }
 
 /* set one specific poster or backdrop (official gallery) */
 async function applyArt(list, ref, art, kind) {
   const L = getList(list.id);
-  const item = L && L.items.find(x => x.id === ref.id);
+  const item = findItem(L, ref.id);
   if (!item) return;
+  if (isUni(item)) item.artPicked = 1;
   const p = await Media.probe(art.img || art.imgHi, item.title);
   if (!p.loaded) { toast("That image didn't load — try another"); return; }
   History.push(L, (kind === "poster" ? "New poster for “" : "New backdrop for “") + item.title + "”");
@@ -3727,7 +4243,7 @@ function refreshRow(list, item, opts) {
 }
 
 async function enrichAll(list, btn) {
-  const bare = list.items.filter(it => !(it.img || it.bg) || !(it.palette && it.palette.length));
+  const bare = list.items.filter(it => !isUni(it) && (!(it.img || it.bg) || !(it.palette && it.palette.length)));
   if (!bare.length) { toast("Every entry is already dressed"); return; }
   if (enrichAll.running) { toast("Already looking — hang tight"); return; }
   enrichAll.running = true;
@@ -3782,13 +4298,28 @@ window.addEventListener("beforeprint", loadAllBgs);
 /* ============================================================
    ROWS
    ============================================================ */
-const MILESTONES = [10, 25, 50, 100, 250, 500];
+const MILESTONES = [5, 10, 25, 50, 100, 250, 500];
 function buildMilestone(n) {
   const m = el("li", "milestone");
   m.dataset.at = n;
   m.setAttribute("aria-hidden", "true");
-  m.textContent = "the top " + n;
+  m.textContent = n === 5 ? "the top five" : n === 10 ? "the top ten" : "the top " + n;
   return m;
+}
+/* #1 gets gilt, #2–5 champagne-silver, #6–10 a quiet bronze — each a step quieter */
+function applyTier(li, index, unr) {
+  if (unr) return;
+  if (index === 0) li.classList.add("is-top", "tier-1");
+  else if (index < 5) li.classList.add("is-podium", "tier-5");
+  else if (index < 10) li.classList.add("tier-10");
+  else return;
+  li.appendChild(el("div", "tier-frame"));
+  if (index === 0) li.appendChild(el("div", "tier-inner"));
+}
+function crownEl() {
+  const c = el("div", "crown");
+  c.append(el("i"), el("span", null, "The GOAT"), el("i"));
+  return c;
 }
 function buildUnrankedHead(list, ol) {
   const n = list.items.length - rankedCount(list);
@@ -3865,8 +4396,7 @@ function buildRow(list, item, index, ol) {
   const rc = rankedCount(list);
   const unr = !!item.unranked;
   const li = el("li", "rank-row");
-  if (!unr && index === 0) li.classList.add("is-top");
-  else if (!unr && index < 3) li.classList.add("is-podium");
+  applyTier(li, index, unr);
   if (unr) li.classList.add("unranked");
   li.dataset.id = item.id;
   if (View.findQ && itemMatches(item, View.findQ)) li.classList.add("find-hit");
@@ -3904,7 +4434,10 @@ function buildRow(list, item, index, ol) {
   });
   li.appendChild(num);
 
-  if (item.img) {
+  if (isUni(item)) li.classList.add("is-universe");
+  const stackArt = uniStack(item);
+  if (stackArt) { li.classList.add("has-art"); li.appendChild(stackArt); }
+  else if (item.img) {
     li.classList.add("has-art");
     const art = el("div", "row-art");
     const im = el("img");
@@ -3916,9 +4449,12 @@ function buildRow(list, item, index, ol) {
   }
 
   const body = el("div", "row-body");
-  if (!unr && index === 0 && rc > 1 && list.density !== "compact") body.appendChild(el("div", "crown", "The GOAT"));
+  if (!unr && index === 0 && rc > 1 && list.density !== "compact") body.appendChild(crownEl());
+  if (isUni(item)) body.appendChild(uniTag(item));
   body.appendChild(el("div", "row-title", item.title));
-  if (item.note) body.appendChild(el("div", "row-note", item.note));
+  const noteTxt = isUni(item) ? (item.note || uniMemberLine(item)) : item.note;
+  if (noteTxt) body.appendChild(el("div", "row-note", noteTxt));
+  if (isUni(item)) body.appendChild(uniMembers(list, item, ol, false));
   const tally = tallyEl(item.id);
   if (tally) body.appendChild(tally);
   if (unr) {
@@ -3992,11 +4528,18 @@ function openRowSheet(listRef, itemId, ol) {
   if (idx > zoneStart) act(ICONS.up, "Move up", "One spot", () => moveTo(list, idx, idx - 1, ol));
   if (idx < zoneEnd) act(ICONS.down, "Move down", "One spot", () => moveTo(list, idx, idx + 1, ol));
   act(ICONS.spark, (item.img || item.bg) ? "Artwork" : "Find artwork", isTv(list) ? "Official posters" : "Swap or remove", () => openArtPicker(list, item));
+  if (isUni(item)) {
+    act(ICONS.uni, "Manage universe", "Rename · add or remove shows", () => openUniverseSheet(list, itemId, ol), "wide");
+    act(ICONS.split, "Split up", "Back to " + plural(item.members.length, "entry", "entries"), () => splitUniverse(list, itemId));
+  } else {
+    const has = list.items.some(x => isUni(x));
+    act(ICONS.uni, "Universe", has ? "Group with related shows, or add to one" : "Group with related shows", () => openUniverseSheet(list, itemId, ol));
+  }
   act(ICONS.paint, "Style", "Look & color", () => {
     const li = rowEl(ol, itemId);
     if (li && !li.querySelector(".row-style")) li.appendChild(buildStyleStrip(list, item, ol));
   });
-  act(ICONS.edit, "Edit", "Title & note", () => { const li = rowEl(ol, itemId); if (li) enterEdit(list, item, li, ol); });
+  act(ICONS.edit, isUni(item) ? "Rename" : "Edit", isUni(item) ? "Name & note" : "Title & note", () => { const li = rowEl(ol, itemId); if (li) enterEdit(list, item, li, ol); });
   act(ICONS.trash, "Delete", "Undo is one tap away", () => deleteItem(list, itemId, ol), "danger");
   md.appendChild(grid);
 }
@@ -5002,9 +5545,7 @@ const safeColor = c => { const x = strOf(c, 60).trim(); return /^#[0-9a-f]{3,8}$
 const LOOKS = ["plain", "tint", "glow", "scene", "bold", "backdrop"];
 function sanitizeList(l) {
   l = l && typeof l === "object" ? l : {};
-  const items = (Array.isArray(l.items) ? l.items : []).slice(0, 1500)
-    .filter(it => it && typeof it === "object")
-    .map(it => ({
+  const cleanItem = it => ({
       id: strOf(it.id, 64) || uid(),
       title: strOf(it.title, 200),
       note: strOf(it.note, 300),
@@ -5013,8 +5554,21 @@ function sanitizeList(l) {
       palette: Array.isArray(it.palette) ? it.palette.slice(0, 6).map(safeColor).filter(Boolean) : [],
       look: LOOKS.includes(it.look) ? it.look : undefined,
       unranked: !!it.unranked,
-    }))
-    .filter(it => it.title);
+    });
+  const items = (Array.isArray(l.items) ? l.items : []).slice(0, 1500)
+    .filter(it => it && typeof it === "object")
+    .map(it => {
+      const c = cleanItem(it);
+      if (it.kind === "universe" && Array.isArray(it.members)) {
+        c.kind = "universe";
+        c.members = it.members.slice(0, 60).filter(m => m && typeof m === "object").map(cleanItem).filter(m => m.title);
+        c.members.forEach(m => { delete m.unranked; });
+        if (it.artPicked) c.artPicked = 1;
+        if (!c.members.length) return null;
+      }
+      return c;
+    })
+    .filter(it => it && it.title);
   const out = {
     id: strOf(l.id, 64), title: strOf(l.title, 200) || "Untitled list", subtitle: strOf(l.subtitle, 400),
     theme: themeOf(strOf(l.theme, 40)).id, template: strOf(l.template, 40),
@@ -5541,9 +6095,15 @@ function takePick(owner, srcList, item, btn) {
       return;
     }
     History.push(target, "Added “" + item.title + "”");
-    const copy = { id: uid(), title: item.title, note: item.note || "", unranked: true };
-    for (const k of ["img", "imgHi", "bg", "c1", "c2"]) if (item[k]) copy[k] = item[k];
-    if (item.palette && item.palette.length) copy.palette = item.palette.slice();
+    const dup = src => {
+      const c = { id: uid(), title: src.title, note: src.note || "" };
+      for (const k of ["img", "imgHi", "bg", "c1", "c2"]) if (src[k]) c[k] = src[k];
+      if (src.palette && src.palette.length) c.palette = src.palette.slice();
+      return c;
+    };
+    const copy = dup(item);
+    copy.unranked = true;
+    if (isUni(item)) { copy.kind = "universe"; copy.members = item.members.map(dup); if (item.artPicked) copy.artPicked = 1; }
     target.items.push(copy);
     persist(target);
     if (btn) { btn.classList.add("done"); btn.innerHTML = ICONS.check; }
@@ -5782,18 +6342,32 @@ const Activity = (() => {
     un: list.items.filter(i => i.unranked).map(i => i.id),
     t: Object.fromEntries(list.items.map(i => [i.id, i.title])),
     img: Object.fromEntries(list.items.map(i => [i.id, i.img || ""])),
+    uni: new Set(list.items.filter(isUni).map(i => i.id)),
+    mem: Object.fromEntries(list.items.filter(isUni).flatMap(u => u.members.map(m => [m.id, u.id]))),
+    mt: Object.fromEntries(list.items.filter(isUni).flatMap(u => u.members.map(m => [m.id, m.title]))),
   });
   const q = s => "“" + s + "”";
   function diff(a, b) {
     const ev = [];
     const aAll = new Set(a.rk.concat(a.un)), bAll = new Set(b.rk.concat(b.un));
     const aUn = new Set(a.un);
+    // grouped into a universe / split out of one
+    const grouped = new Map(), splitFrom = new Set();
+    for (const id of aAll) if (!bAll.has(id) && b.mem[id]) { const u = b.mem[id]; if (!grouped.has(u)) grouped.set(u, []); grouped.get(u).push(a.t[id]); }
+    for (const id of bAll) if (!aAll.has(id) && a.mem[id]) splitFrom.add(a.mem[id]);
+    for (const [u, titles] of grouped) {
+      const isNew = !aAll.has(u);
+      ev.push({ w: 5, t: (isNew ? "made the " + q(b.t[u]) + " universe from " : "added ") + titles.map(q).join(", ") + (isNew ? "" : " to the " + q(b.t[u]) + " universe"), img: b.img[u] });
+    }
+    for (const u of splitFrom) if (!bAll.has(u)) ev.push({ w: 5, t: "split the " + q(a.t[u]) + " universe back up", img: a.img[u] });
+    const skip = id => !!b.mem[id] || !!a.mem[id] || grouped.has(id) || splitFrom.has(id);
     for (const id of b.rk) {
+      if (skip(id) && !aAll.has(id)) continue;
       if (!aAll.has(id)) ev.push({ w: 3, t: "added " + q(b.t[id]) + " at #" + (b.rk.indexOf(id) + 1), img: b.img[id] });
       else if (aUn.has(id)) ev.push({ w: 3, t: "ranked " + q(b.t[id]) + " at #" + (b.rk.indexOf(id) + 1), img: b.img[id] });
     }
-    for (const id of b.un) if (!aAll.has(id)) ev.push({ w: 2, t: "added " + q(b.t[id]) + " to Unranked", img: b.img[id] });
-    for (const id of a.rk.concat(a.un)) if (!bAll.has(id)) ev.push({ w: 1, t: "removed " + q(a.t[id]), img: "" });
+    for (const id of b.un) if (!aAll.has(id) && !skip(id)) ev.push({ w: 2, t: "added " + q(b.t[id]) + " to Unranked", img: b.img[id] });
+    for (const id of a.rk.concat(a.un)) if (!bAll.has(id) && !skip(id)) ev.push({ w: 1, t: "removed " + q(a.t[id]), img: "" });
     const moved = [];
     b.rk.forEach((id, ni) => { const oi = a.rk.indexOf(id); if (oi >= 0 && oi !== ni) moved.push({ id, oi, ni, d: oi - ni }); });
     let big = moved.filter(m => Math.abs(m.d) >= 2);
@@ -5814,6 +6388,7 @@ const Activity = (() => {
   }, 4000);
   return {
     prime(list) { if (list) base.set(list.id, snap(list)); },
+    primeOnce(list) { if (list && !base.has(list.id)) base.set(list.id, snap(list)); },
     changed(list) {
       if (!base.has(list.id)) return;
       flush(list);
@@ -5825,9 +6400,9 @@ const Activity = (() => {
 function buildViewRow(list, item, index, rc) {
   const unr = !!item.unranked;
   const li = el("li", "rank-row");
-  if (!unr && index === 0) li.classList.add("is-top");
-  else if (!unr && index < 3) li.classList.add("is-podium");
+  applyTier(li, index, unr);
   if (unr) li.classList.add("unranked");
+  li.dataset.id = item.id;
   const hasArt = !!(item.img || item.bg);
   const look = normLook(item.look) || (hasArt ? "scene" : (item.c1 ? "tint" : "plain"));
   const pal = item.palette || [];
@@ -5849,7 +6424,10 @@ function buildViewRow(list, item, index, rc) {
   } else if (look === "glow" && item.c1) li.classList.add("look-glow");
   else if (item.c1 && look !== "plain") li.classList.add("look-tint");
   li.appendChild(el("div", "rank-num", unr ? "–" : String(index + 1)));
-  if (item.img) {
+  if (isUni(item)) li.classList.add("is-universe");
+  const stackArt = uniStack(item);
+  if (stackArt) { li.classList.add("has-art"); li.appendChild(stackArt); }
+  else if (item.img) {
     li.classList.add("has-art");
     const art = el("div", "row-art");
     const im = el("img");
@@ -5860,9 +6438,12 @@ function buildViewRow(list, item, index, rc) {
     li.appendChild(art);
   }
   const body = el("div", "row-body");
-  if (!unr && index === 0 && rc > 1 && list.density !== "compact") body.appendChild(el("div", "crown", "The GOAT"));
+  if (!unr && index === 0 && rc > 1 && list.density !== "compact") body.appendChild(crownEl());
+  if (isUni(item)) body.appendChild(uniTag(item));
   body.appendChild(el("div", "row-title", item.title));
-  if (item.note) body.appendChild(el("div", "row-note", item.note));
+  const noteTxt = isUni(item) ? (item.note || uniMemberLine(item)) : item.note;
+  if (noteTxt) body.appendChild(el("div", "row-note", noteTxt));
+  if (isUni(item)) body.appendChild(uniMembers(list, item, null, true));
   li.appendChild(body);
   return li;
 }
