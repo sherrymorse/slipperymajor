@@ -2010,107 +2010,127 @@ body{font-family:var(--font-body);letter-spacing:-.006em;font-feature-settings:"
 #app .tab.active::after{display:none}
 #app .tab-count{font-size:12px}
 
-/* ---------- the ranking ----------
-   #1 is a billboard, #2–3 are widescreen tiles, the rest are
-   clean rows: a big numeral, a 16:9 thumbnail, the title. */
-#app .rank-list{gap:6px}
-#app .rank-list > .rank-row{grid-template-columns:76px auto minmax(0,1fr) auto;grid-template-areas:"num art body ctl";
-  gap:0 18px;padding:10px 14px 10px 0;min-height:0;border-radius:16px;box-shadow:none;color:var(--ink)}
-#app .rank-list > .rank-row:not(.look-bold):not(.look-tint):not(.look-glow){background:transparent}
-#app .rank-list > .rank-row:not(.tier-1):not(.tier-3):not(.look-bold):not(.look-tint):not(.look-glow):hover{background:var(--fill)}
-#app .rank-list > .rank-row.lifted,#app .rank-list > .rank-row.pressing{background:var(--surface-2)!important;box-shadow:var(--shadow-3)}
-#app .rank-list > .rank-row::after{display:none}
-#app .rank-list > .rank-row > .tier-frame,#app .rank-list > .rank-row > .tier-inner,#app .rank-list > .rank-row > .bloom{display:none}
+/* ---------- the ranking: one column of equal-width frosted rows ----------
+   Each row is a raised pane of frosted glass: the show's artwork, blurred
+   and faint, behind a translucent veil, a hairline top highlight and a
+   soft drop shadow. Every row shares one grid, so the list reads as a list. */
+[data-tone="dark"]{
+  --veil:linear-gradient(180deg, rgba(46,46,50,.5), rgba(26,26,29,.64));
+  --frost-edge:inset 0 1px 0 rgba(255,255,255,.11), inset 0 0 0 .5px rgba(255,255,255,.09);
+  --raise:0 1px 2px rgba(0,0,0,.45), 0 14px 30px -16px rgba(0,0,0,.85);
+  --raise-hover:0 2px 4px rgba(0,0,0,.45), 0 22px 44px -18px rgba(0,0,0,.95);
+  --wash:.7; --num-shadow:0 2px 14px rgba(0,0,0,.45);
+}
+[data-tone="light"]{
+  --veil:linear-gradient(180deg, rgba(255,255,255,.86), rgba(255,255,255,.74));
+  --frost-edge:inset 0 1px 0 rgba(255,255,255,.95), inset 0 0 0 .5px rgba(0,0,0,.07);
+  --raise:0 1px 2px rgba(0,0,0,.06), 0 14px 30px -18px rgba(0,0,0,.28);
+  --raise-hover:0 2px 5px rgba(0,0,0,.07), 0 22px 44px -20px rgba(0,0,0,.34);
+  --wash:.4; --num-shadow:0 1px 0 rgba(255,255,255,.9);
+}
+#app .rank-list{gap:10px}
+#app .rank-list > .rank-row{
+  grid-template-columns:84px 100px minmax(0,1fr) auto;grid-template-areas:"num art body ctl";
+  gap:0 18px;padding:12px 14px 12px 0;min-height:0;border-radius:18px;overflow:hidden;color:var(--ink);
+  background:radial-gradient(120% 180% at 0% 50%, color-mix(in oklab, var(--p1) 34%, transparent), transparent 70%), var(--surface);
+  box-shadow:var(--raise);transition:box-shadow .3s var(--ease)}
+#app .rank-list > .rank-row:hover{box-shadow:var(--raise-hover)}
+/* the veil (frost + top highlight) sits over the artwork wash, under the content */
+#app .rank-list > .rank-row:not(.look-bold)::after{display:block;content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;
+  background:var(--veil);box-shadow:var(--frost-edge)}
+#app .rank-list > .rank-row.look-bold::after{display:block;content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;
+  box-shadow:var(--frost-edge)}
+#app .rank-list > .rank-row > .row-bg{display:block;position:absolute;inset:-40px;z-index:0;transform:none;transition:none;
+  background-size:cover;background-position:center;filter:blur(30px) saturate(1.6);opacity:var(--wash)}
+#app .rank-list > .rank-row > .row-scrim,#app .rank-list > .rank-row > .tier-frame,
+#app .rank-list > .rank-row > .tier-inner,#app .rank-list > .rank-row > .bloom{display:none}
+#app .rank-list > .rank-row.lifted,#app .rank-list > .rank-row.pressing{box-shadow:var(--shadow-3)}
 #app .rank-list > .rank-row > .rank-num{grid-area:num}
-#app .rank-list > .rank-row > .row-art{grid-area:art}
+#app .rank-list > .rank-row > .row-art{grid-area:art;justify-self:center}
 #app .rank-list > .rank-row > .row-body{grid-area:body;padding:0}
 #app .rank-list > .rank-row > .row-ctl{grid-area:ctl}
 #app .rank-list > .rank-row > .row-style{grid-column:1 / -1}
-#app .rank-list > .rank-row:not(.has-art):not(.has-wide){grid-template-columns:76px minmax(0,1fr) auto;grid-template-areas:"num body ctl"}
+#app .rank-list > .rank-row:not(.has-art){grid-template-columns:84px minmax(0,1fr) auto;grid-template-areas:"num body ctl"}
 
 /* numerals: heavy, flat, tier-coloured */
-#app .rank-list > .rank-row > .rank-num{font-family:var(--font-num);font-weight:800;letter-spacing:-.05em;font-size:34px;line-height:1;
-  color:var(--ink-dim);background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;filter:none;text-shadow:none;padding:0}
-#app .rank-list > .rank-row.tier-5 > .rank-num{font-size:48px;color:var(--silver-ink)}
-#app .rank-list > .rank-row.tier-10 > .rank-num{font-size:44px;color:var(--bronze-ink)}
-#app .rank-list > .rank-row.look-bold > .rank-num{color:color-mix(in oklab, var(--row-ink,#fff) 70%, transparent)}
+#app .rank-list > .rank-row > .rank-num{font-family:var(--font-num);font-weight:800;letter-spacing:-.05em;font-size:32px;line-height:1;
+  color:var(--ink-dim);background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;
+  filter:none;text-shadow:var(--num-shadow);padding:0}
+#app .rank-list > .rank-row.tier-1 > .rank-num{font-size:78px;letter-spacing:-.065em;color:var(--gold-ink)}
+#app .rank-list > .rank-row.tier-3 > .rank-num{font-size:58px;letter-spacing:-.06em;color:var(--plat-ink)}
+#app .rank-list > .rank-row.tier-5 > .rank-num{font-size:46px;color:var(--silver-ink)}
+#app .rank-list > .rank-row.tier-10 > .rank-num{font-size:42px;color:var(--bronze-ink)}
+#app .rank-list > .rank-row.look-bold > .rank-num{color:color-mix(in oklab, var(--row-ink,#fff) 70%, transparent);text-shadow:none}
 
-/* rows #4 and down */
-#app .rank-list > .rank-row:not(.tier-1):not(.tier-3) > .row-scrim{display:none}
-#app .rank-list > .rank-row:not(.tier-1):not(.tier-3) > .row-bg{display:none}
-#app .rank-list > .rank-row.has-wide:not(.tier-1):not(.tier-3):not(.is-universe) > .row-bg{display:block;position:relative;inset:auto;z-index:1;grid-area:art;
-  width:168px;aspect-ratio:16/9;border-radius:10px;transform:none;background-position:center 30%;
-  box-shadow:0 10px 24px -12px rgb(0 0 0 / .6), inset 0 0 0 .5px rgba(255,255,255,.1)}
-#app .rank-list > .rank-row.has-wide:not(.tier-1):not(.tier-3):not(.is-universe) > .row-art{display:none}
-#app .rank-list > .rank-row:not(.tier-1):not(.tier-3) > .row-art{width:63px;height:94px;border-radius:9px;box-shadow:0 10px 22px -10px rgb(0 0 0 / .55)}
-#app .rank-list > .rank-row:not(.tier-1):not(.tier-3) .row-art img{box-shadow:none}
-#app .rank-list > .rank-row:not(.tier-1):not(.tier-3) .row-title{font-size:19px;font-weight:600;letter-spacing:-.015em;text-shadow:none}
-#app .rank-list > .rank-row:not(.tier-1):not(.tier-3):not(.look-bold) .row-note{color:var(--ink-dim);font-size:14.5px;text-shadow:none}
-#app .rank-list > .rank-row.look-scene:not(.tier-1):not(.tier-3) .iconbtn{color:var(--ink-dim)}
-#app .rank-list > .rank-row.look-scene:not(.tier-1):not(.tier-3) .iconbtn:hover{color:var(--ink);background:var(--fill-2)}
-/* beyond the top ten, and the unranked shelf: quieter */
-#app .rank-list > .rank-row:not(.tier-1):not(.tier-3):not(.tier-5):not(.tier-10){grid-template-columns:64px auto minmax(0,1fr) auto}
-#app .rank-list > .rank-row:not(.tier-1):not(.tier-3):not(.tier-5):not(.tier-10):not(.has-art):not(.has-wide){grid-template-columns:64px minmax(0,1fr) auto}
-#app .rank-list > .rank-row:not(.tier-1):not(.tier-3):not(.tier-5):not(.tier-10) > .row-bg{width:128px}
-#app .rank-list > .rank-row:not(.tier-1):not(.tier-3):not(.tier-5):not(.tier-10) > .row-art{width:48px;height:72px;border-radius:7px}
-#app .rank-list > .rank-row:not(.tier-1):not(.tier-3):not(.tier-5):not(.tier-10) .row-title{font-size:17px}
+/* posters: crisp, rounded, lifted off the glass */
+#app .rank-list > .rank-row > .row-art{width:50px;height:75px;border-radius:9px;
+  box-shadow:0 8px 18px -8px rgba(0,0,0,.65), 0 0 0 .5px rgba(255,255,255,.14)}
+#app .rank-list > .rank-row > .row-art img{box-shadow:none}
+#app .rank-list > .rank-row > .row-art.stack{box-shadow:none;background:none}
+#app .rank-list > .rank-row.tier-10 > .row-art{width:58px;height:87px;border-radius:10px}
+#app .rank-list > .rank-row.tier-5 > .row-art{width:64px;height:96px;border-radius:10px}
+#app .rank-list > .rank-row.tier-3 > .row-art{width:78px;height:117px;border-radius:12px}
+#app .rank-list > .rank-row.tier-1 > .row-art{width:100px;height:150px;border-radius:14px;
+  box-shadow:0 16px 30px -12px rgba(0,0,0,.7), 0 0 0 .5px rgba(255,255,255,.18)}
 
-/* #1 and #2–3: artwork tiles with the words on the art */
-#app .rank-list > .rank-row.tier-1,#app .rank-list > .rank-row.tier-3{overflow:hidden;align-items:end;grid-template-columns:auto auto minmax(0,1fr) auto;
-  gap:0 24px;padding:28px 22px 28px 28px;border-radius:22px}
-#app .rank-list > .rank-row.tier-1{min-height:clamp(300px,38vw,430px);margin-bottom:8px;
-  box-shadow:0 0 0 1px rgba(244,204,112,.5), 0 26px 70px -28px rgba(244,204,112,.55), 0 30px 60px -30px rgb(0 0 0 / .8)}
-#app .rank-list > .rank-row.tier-3{min-height:clamp(190px,21vw,236px);
-  box-shadow:0 0 0 1px rgba(168,198,240,.42), 0 22px 54px -28px rgba(168,198,240,.5), 0 24px 50px -30px rgb(0 0 0 / .7)}
-#app .rank-list > .rank-row.tier-1:not(.has-art):not(.has-wide),#app .rank-list > .rank-row.tier-3:not(.has-art):not(.has-wide){grid-template-columns:auto minmax(0,1fr) auto}
-#app .rank-list > .rank-row.tier-1:not(.look-scene):not(.look-bold):not(.look-tint):not(.look-glow){background:
-  radial-gradient(90% 140% at 0% 100%, rgba(247,201,72,.26), transparent 60%), var(--surface)}
-#app .rank-list > .rank-row.tier-3:not(.look-scene):not(.look-bold):not(.look-tint):not(.look-glow){background:
-  radial-gradient(90% 140% at 0% 100%, rgba(168,198,240,.22), transparent 60%), var(--surface)}
-#app .rank-list > .rank-row.look-scene.tier-1,#app .rank-list > .rank-row.look-scene.tier-3{color:#fff;background:#000}
-#app .rank-list > .rank-row.tier-1 > .row-bg,#app .rank-list > .rank-row.tier-3 > .row-bg{display:block;inset:0;background-position:center 24%;transform:none;
-  transition:transform 1.2s var(--ease)}
-#app .rank-list > .rank-row.has-wide.tier-1:hover > .row-bg,#app .rank-list > .rank-row.has-wide.tier-3:hover > .row-bg{transform:scale(1.03)}
-#app .rank-list > .rank-row.tier-1:not(.has-wide) > .row-bg,#app .rank-list > .rank-row.tier-3:not(.has-wide) > .row-bg{
-  filter:blur(30px) saturate(1.45) brightness(.62);transform:scale(1.3);transition:none}
-#app .rank-list > .rank-row.tier-1 > .row-scrim,#app .rank-list > .rank-row.tier-3 > .row-scrim{display:block;background:
-  linear-gradient(0deg, rgba(0,0,0,.84) 0%, rgba(0,0,0,.42) 36%, transparent 66%),
-  linear-gradient(90deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.18) 46%, transparent 70%)}
-#app .rank-list > .rank-row.has-wide.tier-1 > .row-art,#app .rank-list > .rank-row.has-wide.tier-3 > .row-art{display:none}
-#app .rank-list > .rank-row.has-wide.tier-1:not(.has-art),#app .rank-list > .rank-row.has-wide.tier-1.has-art:not(.is-universe),
-#app .rank-list > .rank-row.has-wide.tier-3:not(.has-art),#app .rank-list > .rank-row.has-wide.tier-3.has-art:not(.is-universe){grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"num body ctl"}
-#app .rank-list > .rank-row.is-universe.tier-1 > .row-art,#app .rank-list > .rank-row.is-universe.tier-3 > .row-art{display:block}
-#app .rank-list > .rank-row.tier-1 > .row-art{width:128px;height:192px;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.9), 0 0 0 .5px rgba(255,255,255,.2)}
-#app .rank-list > .rank-row.tier-3 > .row-art{width:86px;height:129px;border-radius:11px;box-shadow:0 20px 40px -16px rgba(0,0,0,.9), 0 0 0 .5px rgba(255,255,255,.2)}
-#app .rank-list > .rank-row.tier-1 > .row-art.stack,#app .rank-list > .rank-row.tier-3 > .row-art.stack{box-shadow:none;background:none}
-#app .rank-list > .rank-row.tier-1 > .rank-num,#app .rank-list > .rank-row.tier-3 > .rank-num{align-self:end;align-items:flex-end;line-height:.76;margin-bottom:-2px}
-#app .rank-list > .rank-row.tier-1 > .rank-num{font-size:clamp(110px,14vw,176px);letter-spacing:-.07em;color:var(--gold-ink);text-shadow:0 6px 40px rgba(0,0,0,.35)}
-#app .rank-list > .rank-row.tier-3 > .rank-num{font-size:clamp(78px,9vw,116px);letter-spacing:-.06em;color:var(--plat-ink)}
-#app .rank-list > .rank-row.look-scene.tier-1 > .rank-num{color:var(--gold)}
-#app .rank-list > .rank-row.look-scene.tier-3 > .rank-num{color:var(--plat)}
-#app .rank-list > .rank-row.tier-1 > .row-body,#app .rank-list > .rank-row.tier-3 > .row-body{align-self:end;padding-bottom:4px}
-#app .rank-list > .rank-row.tier-1 .row-title{font-family:var(--font-display);font-size:clamp(32px,4.4vw,50px);font-weight:800;letter-spacing:-.04em;line-height:.98;text-wrap:balance}
-#app .rank-list > .rank-row.tier-3 .row-title{font-family:var(--font-display);font-size:clamp(24px,2.8vw,31px);font-weight:750;letter-spacing:-.03em;line-height:1.05}
-#app .rank-list > .rank-row.tier-1 .row-note{font-size:16px;margin-top:10px}
-#app .rank-list > .rank-row.tier-3 .row-note{font-size:15px;margin-top:6px}
-#app .rank-list > .rank-row.look-scene.tier-1 .row-note,#app .rank-list > .rank-row.look-scene.tier-3 .row-note{color:rgba(255,255,255,.74);text-shadow:none}
-#app .rank-list > .rank-row.look-scene.tier-1 .row-title,#app .rank-list > .rank-row.look-scene.tier-3 .row-title{text-shadow:0 2px 30px rgba(0,0,0,.4)}
-#app .rank-list > .rank-row.tier-1 > .row-ctl,#app .rank-list > .rank-row.tier-3 > .row-ctl{align-self:start;gap:6px}
-#app .rank-list > .rank-row.look-scene.tier-1 .row-ctl .iconbtn,#app .rank-list > .rank-row.look-scene.tier-3 .row-ctl .iconbtn{background:rgba(0,0,0,.4);color:#fff}
-#app .rank-list > .rank-row.look-scene.tier-1 .row-ctl .iconbtn:hover,#app .rank-list > .rank-row.look-scene.tier-3 .row-ctl .iconbtn:hover{background:rgba(0,0,0,.6)}
+/* words */
+#app .rank-list > .rank-row .row-title{font-size:17px;font-weight:600;letter-spacing:-.015em;text-shadow:none;color:inherit}
+#app .rank-list > .rank-row:not(.look-bold) .row-note{color:var(--ink-dim);font-size:14px;text-shadow:none}
+#app .rank-list > .rank-row.tier-10 .row-title{font-size:18px}
+#app .rank-list > .rank-row.tier-5 .row-title{font-size:19px}
+#app .rank-list > .rank-row.tier-3 .row-title{font-size:23px;font-weight:700;letter-spacing:-.025em}
+#app .rank-list > .rank-row.tier-1 .row-title{font-family:var(--font-display);font-size:31px;font-weight:800;letter-spacing:-.035em;line-height:1.05}
+#app .rank-list > .rank-row.tier-1 .row-note{font-size:15px;margin-top:6px}
+#app .rank-list > .rank-row .iconbtn{color:var(--ink-dim)}
+#app .rank-list > .rank-row .iconbtn:hover{color:var(--ink);background:var(--fill-2)}
+
+/* the top three: bigger panes with a coloured rim and glow */
+#app .rank-list > .rank-row.tier-1{padding:18px 16px 18px 0;margin-bottom:4px;
+  box-shadow:inset 0 0 0 1px rgba(244,204,112,.55), 0 0 0 1px rgba(244,204,112,.18), 0 18px 50px -20px rgba(244,204,112,.55), var(--raise)}
+#app .rank-list > .rank-row.tier-3{padding:14px 16px 14px 0;
+  box-shadow:inset 0 0 0 1px rgba(168,198,240,.45), 0 16px 42px -22px rgba(168,198,240,.5), var(--raise)}
+#app .rank-list > .rank-row.tier-1:hover{box-shadow:inset 0 0 0 1px rgba(244,204,112,.7), 0 0 0 1px rgba(244,204,112,.22), 0 22px 60px -20px rgba(244,204,112,.65), var(--raise-hover)}
+#app .rank-list > .rank-row.tier-3:hover{box-shadow:inset 0 0 0 1px rgba(168,198,240,.6), 0 20px 50px -22px rgba(168,198,240,.6), var(--raise-hover)}
+#app .rank-list > .rank-row.tier-1 > .row-body,#app .rank-list > .rank-row.tier-3 > .row-body{align-self:center}
+
 /* the No. 1 badge */
-#app .crown{display:inline-flex;align-items:center;gap:6px;height:28px;margin:0 0 14px;padding:0 12px 0 8px;border-radius:999px;
-  font-size:13.5px;font-weight:700;letter-spacing:-.005em;color:var(--ink);background:var(--fill-2);box-shadow:none}
-#app .rank-row.look-scene .crown{background:rgba(255,255,255,.17);color:#fff}
-#app .crown svg{width:18px;height:18px}
+#app .crown{display:inline-flex;align-items:center;gap:6px;height:26px;margin:0 0 10px;padding:0 11px 0 7px;border-radius:999px;
+  font-size:13px;font-weight:700;color:var(--ink);background:color-mix(in oklab, #F7C948 22%, transparent);
+  box-shadow:inset 0 0 0 .5px color-mix(in oklab, #F7C948 50%, transparent)}
+#app .crown svg{width:17px;height:17px}
 #app .crown i{display:none}
+#app .crown span{font-family:var(--font-body);font-size:13px;font-weight:700;letter-spacing:0;padding:0;background:none;color:inherit;-webkit-text-fill-color:currentColor}
 
 /* compact density keeps everything small */
-#app .rank-list.compact > .rank-row:not(.tier-1):not(.tier-3){padding:4px 10px 4px 0;grid-template-columns:52px auto minmax(0,1fr) auto}
+#app .rank-list.compact{gap:6px}
+#app .rank-list.compact > .rank-row:not(.tier-1):not(.tier-3){padding:6px 10px 6px 0;grid-template-columns:60px 100px minmax(0,1fr) auto}
+#app .rank-list.compact > .rank-row:not(.tier-1):not(.tier-3):not(.has-art){grid-template-columns:60px minmax(0,1fr) auto}
 #app .rank-list.compact > .rank-row:not(.tier-1):not(.tier-3) > .rank-num{font-size:26px}
-#app .rank-list.compact > .rank-row:not(.tier-1):not(.tier-3) > .row-bg{width:96px}
-#app .rank-list.compact > .rank-row:not(.tier-1):not(.tier-3) > .row-art{width:36px;height:54px;border-radius:6px}
+#app .rank-list.compact > .rank-row:not(.tier-1):not(.tier-3) > .row-art{width:36px;height:54px;border-radius:7px}
 #app .rank-list.compact > .rank-row:not(.tier-1):not(.tier-3) .row-title{font-size:16px}
+
+@media (max-width:640px){
+  #app .rank-list{gap:8px}
+  #app .rank-list > .rank-row{grid-template-columns:52px 76px minmax(0,1fr) auto;gap:0 12px;padding:10px 6px 10px 0;border-radius:16px}
+  #app .rank-list > .rank-row:not(.has-art){grid-template-columns:52px minmax(0,1fr) auto}
+  #app .rank-list > .rank-row > .rank-num{font-size:26px}
+  #app .rank-list > .rank-row.tier-1 > .rank-num{font-size:58px}
+  #app .rank-list > .rank-row.tier-3 > .rank-num{font-size:44px}
+  #app .rank-list > .rank-row.tier-5 > .rank-num{font-size:36px}
+  #app .rank-list > .rank-row.tier-10 > .rank-num{font-size:32px}
+  #app .rank-list > .rank-row > .row-art{width:42px;height:63px;border-radius:8px}
+  #app .rank-list > .rank-row.tier-10 > .row-art{width:46px;height:69px}
+  #app .rank-list > .rank-row.tier-5 > .row-art{width:50px;height:75px}
+  #app .rank-list > .rank-row.tier-3 > .row-art{width:60px;height:90px}
+  #app .rank-list > .rank-row.tier-1 > .row-art{width:76px;height:114px}
+  #app .rank-list > .rank-row .row-title{font-size:16px}
+  #app .rank-list > .rank-row .row-note{font-size:13px}
+  #app .rank-list > .rank-row.tier-5 .row-title,#app .rank-list > .rank-row.tier-10 .row-title{font-size:17px}
+  #app .rank-list > .rank-row.tier-3 .row-title{font-size:19px}
+  #app .rank-list > .rank-row.tier-1 .row-title{font-size:23px}
+  #app .rank-list > .rank-row.tier-1{padding:14px 8px 14px 0}
+  #app .rank-list > .rank-row.tier-3{padding:12px 8px 12px 0}
+}
 
 @media (max-width:640px){
   .app{padding:0 16px 70px}
@@ -2124,24 +2144,6 @@ body{font-family:var(--font-body);letter-spacing:-.006em;font-feature-settings:"
   .pill{height:46px;padding:0 22px}
   #app > .appbar{top:8px;margin-top:8px}
   #app .list-head{margin:24px 0 16px}
-  #app .rank-list > .rank-row{grid-template-columns:46px auto minmax(0,1fr) auto;gap:0 12px;padding:8px 6px 8px 0}
-  #app .rank-list > .rank-row:not(.has-art):not(.has-wide){grid-template-columns:46px minmax(0,1fr) auto}
-  #app .rank-list > .rank-row:not(.tier-1):not(.tier-3):not(.tier-5):not(.tier-10){grid-template-columns:40px auto minmax(0,1fr) auto}
-  #app .rank-list > .rank-row > .rank-num{font-size:26px}
-  #app .rank-list > .rank-row.tier-5 > .rank-num,#app .rank-list > .rank-row.tier-10 > .rank-num{font-size:34px}
-  #app .rank-list > .rank-row.has-wide:not(.tier-1):not(.tier-3):not(.is-universe) > .row-bg{width:112px}
-  #app .rank-list > .rank-row:not(.tier-1):not(.tier-3) > .row-art{width:46px;height:69px}
-  #app .rank-list > .rank-row:not(.tier-1):not(.tier-3) .row-title{font-size:16.5px}
-  #app .rank-list > .rank-row:not(.tier-1):not(.tier-3) .row-note{font-size:13.5px}
-  #app .rank-list > .rank-row.tier-1,#app .rank-list > .rank-row.tier-3{padding:18px 10px 18px 18px;gap:0 14px;border-radius:18px}
-  #app .rank-list > .rank-row.tier-1{min-height:320px}
-  #app .rank-list > .rank-row.tier-3{min-height:176px}
-  #app .rank-list > .rank-row.tier-1 > .rank-num{font-size:96px}
-  #app .rank-list > .rank-row.tier-3 > .rank-num{font-size:68px}
-  #app .rank-list > .rank-row.tier-1 > .row-art{width:84px;height:126px}
-  #app .rank-list > .rank-row.tier-3 > .row-art{width:58px;height:87px}
-  #app .rank-list > .rank-row.tier-1 .row-title{font-size:30px}
-  #app .rank-list > .rank-row.tier-3 .row-title{font-size:22px}
 }
 
 /* ---------- glyphs: flat multicolor, no tiles, no gloss ---------- */
@@ -2183,8 +2185,6 @@ body{font-family:var(--font-body);letter-spacing:-.006em;font-feature-settings:"
 #app .react.on{background:color-mix(in oklab,var(--t1) 22%,transparent);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--t1) 55%,transparent)}
 #app .react.on .tile{box-shadow:none!important}
 .card-eng .ce .tile{width:16px;height:16px}
-#app .crown span{font-family:var(--font-body);font-size:13.5px;font-weight:700;letter-spacing:0;padding:0;background:none;color:inherit;-webkit-text-fill-color:currentColor}
-#app .rank-list > .rank-row.tier-3{margin-bottom:6px}
 #app .topbar-actions{flex-wrap:nowrap}
 @media (max-width:640px){
   #app .topbar .btn-accent{display:none}
