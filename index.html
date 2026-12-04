@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#F2EFEA">
 <title>ALL·TIMERS — rank the things you love</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237C7CF5'/%3E%3Cstop offset='1' stop-color='%23E78AD8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='white'%3E1%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231F2433'/%3E%3Cstop offset='1' stop-color='%230B0D13'/%3E%3C/linearGradient%3E%3ClinearGradient id='n' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23FFF1C6'/%3E%3Cstop offset='1' stop-color='%23C99A45'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-family='system-ui,-apple-system,Segoe UI,sans-serif' font-size='40' font-weight='800' text-anchor='middle' fill='url(%23n)'%3E1%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Geist:wght@400..900&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..900&family=Geist+Mono:wght@400..700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    ALL·TIMERS v4 — tokens
@@ -18,71 +18,77 @@
 @property --amb3 { syntax: '<color>'; inherits: false; initial-value: #fff1c9; }
 
 :root{
-  --font-display:"Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-body:"Instrument Sans", "SF Pro Text", "Segoe UI", system-ui, sans-serif;
-  --font-mono:"Spline Sans Mono", ui-monospace, "SF Mono", Consolas, monospace;
+  --font-display:"Geist", "Inter Tight", "SF Pro Display", -apple-system, system-ui, sans-serif;
+  --font-body:"Geist", "Inter", "SF Pro Text", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --font-mono:"Geist Mono", ui-monospace, "SF Mono", "JetBrains Mono", Consolas, monospace;
   --font-num:"Geist", "Inter Tight", "SF Pro Display", -apple-system, system-ui, sans-serif;
-  --soft:"SOFT" 100, "WONK" 0;
-  --r-xl:30px; --r-lg:22px; --r-md:16px; --r-sm:11px;
+  --soft:normal;
+  --r-xl:22px; --r-lg:16px; --r-md:12px; --r-sm:9px;
   --ease:cubic-bezier(.22,.9,.3,1);
   --spring:cubic-bezier(.2,1.25,.35,1);
   --speed:.25s;
   --up:#25B26B; --down:#E5484D;
 }
 [data-tone="light"]{
-  --glow-base:#ffffff; --glow-amt:50%; --amb-amt:72%; --grain:.28;
-  --hl:rgba(255,255,255,.8); --sh:70 50 30;
-  --shadow-1:0 1px 2px rgb(var(--sh) / .05), 0 12px 28px -16px rgb(var(--sh) / .30);
-  --shadow-2:0 2px 4px rgb(var(--sh) / .06), 0 26px 50px -24px rgb(var(--sh) / .42);
-  --glass:color-mix(in oklab, var(--surface) 95%, transparent);
+  --glow-base:#ffffff; --glow-amt:42%; --amb-amt:46%; --grain:.12;
+  --hl:rgba(255,255,255,.9); --sh:16 18 24;
+  --edge:rgb(16 18 24 / .07);
+  --shadow-1:0 0 0 1px rgb(16 18 24 / .06), 0 1px 2px rgb(16 18 24 / .06), 0 10px 24px -14px rgb(16 18 24 / .22);
+  --shadow-2:0 0 0 1px rgb(16 18 24 / .07), 0 2px 4px rgb(16 18 24 / .06), 0 24px 48px -22px rgb(16 18 24 / .32);
+  --shadow-3:0 0 0 1px rgb(16 18 24 / .08), 0 4px 10px rgb(16 18 24 / .08), 0 40px 80px -30px rgb(16 18 24 / .40);
+  --glass:color-mix(in oklab, var(--surface) 92%, transparent);
 }
 [data-tone="dark"]{
-  --glow-base:#05060b; --glow-amt:62%; --amb-amt:60%; --grain:.45;
-  --hl:rgba(255,255,255,.07); --sh:0 0 0;
-  --shadow-1:0 1px 2px rgb(0 0 0 / .3), 0 14px 30px -16px rgb(0 0 0 / .65);
-  --shadow-2:0 2px 4px rgb(0 0 0 / .35), 0 28px 56px -24px rgb(0 0 0 / .8);
-  --glass:color-mix(in oklab, var(--surface) 95%, transparent);
+  --glow-base:#05060b; --glow-amt:52%; --amb-amt:40%; --grain:.16;
+  --hl:rgba(255,255,255,.06); --sh:0 0 0;
+  --edge:rgb(255 255 255 / .06);
+  --shadow-1:inset 0 1px 0 rgb(255 255 255 / .05), 0 0 0 1px rgb(255 255 255 / .05), 0 1px 2px rgb(0 0 0 / .45), 0 10px 26px -14px rgb(0 0 0 / .75);
+  --shadow-2:inset 0 1px 0 rgb(255 255 255 / .07), 0 0 0 1px rgb(255 255 255 / .07), 0 2px 5px rgb(0 0 0 / .45), 0 26px 56px -22px rgb(0 0 0 / .9);
+  --shadow-3:inset 0 1px 0 rgb(255 255 255 / .08), 0 0 0 1px rgb(255 255 255 / .08), 0 6px 14px rgb(0 0 0 / .4), 0 44px 90px -30px rgb(0 0 0 / .95);
+  --glass:color-mix(in oklab, var(--surface) 92%, transparent);
 }
 
-/* ---- Themes (ids kept from v1–v3 so saved lists keep their look) ---- */
-[data-theme="studio"]{      /* Porcelain */
-  --bg:#F2EFEA; --surface:#FFFDFA; --surface-2:#F5F1EB;
-  --line:rgba(60,40,20,.09); --ink:#1E1B18; --ink-dim:#7C736B;
-  --accent:#6464EE; --accent-2:#D07BE6; --accent-ink:#FFFFFF; --rank:#D8D0C6;
-  --t-amb1:#C9D4FF; --t-amb2:#FFD3E4; --t-amb3:#FFEFC4;
+/* ---- Themes (ids kept from v1–v3 so saved lists keep their look) ----
+   Neutral bases, one restrained accent each, soft ambient colour. */
+[data-theme="studio"]{      /* Paper — neutral light, cobalt */
+  --bg:#F5F5F2; --surface:#FFFFFF; --surface-2:#EFEFEB;
+  --line:rgba(16,18,24,.08); --ink:#121419; --ink-dim:#676C79;
+  --accent:#3355E0; --accent-2:#5B74F0; --accent-ink:#FFFFFF; --rank:#D6D7D3;
+  --t-amb1:#D6DEFA; --t-amb2:#E8E4F6; --t-amb3:#F3EEDF;
 }
-[data-theme="marquee"]{     /* Velvet */
-  --bg:#150F0B; --surface:#211812; --surface-2:#2A1F17;
-  --line:rgba(255,225,190,.08); --ink:#F8ECDE; --ink-dim:#AC987F;
-  --accent:#F3BA68; --accent-2:#F0866A; --accent-ink:#2A170A; --rank:#4A3A2C;
-  --t-amb1:#6B3A1E; --t-amb2:#5E2235; --t-amb3:#4A3A12;
+[data-theme="ledger"]{      /* Linen — warm light, terracotta */
+  --bg:#F3F0E9; --surface:#FFFDF8; --surface-2:#ECE7DC;
+  --line:rgba(40,30,16,.09); --ink:#1B1915; --ink-dim:#736C5D;
+  --accent:#B0522C; --accent-2:#C47A3C; --accent-ink:#FFFFFF; --rank:#DAD2C2;
+  --t-amb1:#F2DCCB; --t-amb2:#EDE3C8; --t-amb3:#E3DDEB;
 }
-[data-theme="broadcast"]{   /* Midnight */
-  --bg:#0B0F22; --surface:#141934; --surface-2:#1A2042;
-  --line:rgba(190,205,255,.09); --ink:#EAEFFF; --ink-dim:#929BC6;
-  --accent:#7DE8D4; --accent-2:#8FA8FF; --accent-ink:#06231D; --rank:#2D3564;
-  --t-amb1:#22307A; --t-amb2:#0E5560; --t-amb3:#43257A;
+[data-theme="stadium"]{     /* Sage — cool light, forest */
+  --bg:#EEF1EC; --surface:#FBFCFA; --surface-2:#E6EAE3;
+  --line:rgba(20,30,20,.09); --ink:#141914; --ink-dim:#667064;
+  --accent:#2C7350; --accent-2:#4E8E62; --accent-ink:#FFFFFF; --rank:#CDD5C8;
+  --t-amb1:#D3E6D2; --t-amb2:#E6EAD0; --t-amb3:#D2E4E1;
 }
-[data-theme="stadium"]{     /* Matcha */
-  --bg:#EDF1E7; --surface:#FBFDF7; --surface-2:#F0F4EA;
-  --line:rgba(40,60,30,.10); --ink:#1B2618; --ink-dim:#6D7A66;
-  --accent:#3E9160; --accent-2:#B6C84A; --accent-ink:#FFFFFF; --rank:#CCD7C2;
-  --t-amb1:#CDEBC0; --t-amb2:#F2EEB8; --t-amb3:#C3E5DE;
+[data-theme="broadcast"]{   /* Midnight — near-black, periwinkle */
+  --bg:#0A0C12; --surface:#12151D; --surface-2:#191D27;
+  --line:rgba(255,255,255,.07); --ink:#ECEEF3; --ink-dim:#8B92A4;
+  --accent:#8FA3FF; --accent-2:#79C9E8; --accent-ink:#0A0C12; --rank:#2A2F3C;
+  --t-amb1:#1C2752; --t-amb2:#10343E; --t-amb3:#2A1F4A;
 }
-[data-theme="neon"]{        /* Berry */
-  --bg:#160A1B; --surface:#221127; --surface-2:#2B1631;
-  --line:rgba(255,200,240,.09); --ink:#FCEBF7; --ink-dim:#B793B2;
-  --accent:#FF7DB8; --accent-2:#B38DFF; --accent-ink:#2A0A1C; --rank:#4A2650;
-  --t-amb1:#6A1D55; --t-amb2:#33207A; --t-amb3:#7A2843;
+[data-theme="neon"]{        /* Plum — deep violet-black, lilac */
+  --bg:#0F0C13; --surface:#18141D; --surface-2:#201A27;
+  --line:rgba(255,255,255,.07); --ink:#EFEBF4; --ink-dim:#978EA6;
+  --accent:#C2A3FF; --accent-2:#EE9CC6; --accent-ink:#14101A; --rank:#342C40;
+  --t-amb1:#3A1E52; --t-amb2:#22204F; --t-amb3:#4A1F38;
 }
-[data-theme="ledger"]{      /* Oat */
-  --bg:#F3EDE1; --surface:#FFFBF3; --surface-2:#F5EEE1;
-  --line:rgba(70,50,20,.10); --ink:#2A2519; --ink-dim:#867B67;
-  --accent:#BC6A3E; --accent-2:#DDA645; --accent-ink:#FFFFFF; --rank:#DCD0BA;
-  --t-amb1:#F7D6BF; --t-amb2:#F0E2B2; --t-amb3:#E2D4EF;
+[data-theme="marquee"]{     /* Espresso — warm black, brass */
+  --bg:#100E0B; --surface:#191612; --surface-2:#211D18;
+  --line:rgba(255,240,220,.07); --ink:#F2EDE6; --ink-dim:#A29884;
+  --accent:#E3B469; --accent-2:#E08E64; --accent-ink:#1A120A; --rank:#3A322A;
+  --t-amb1:#4A2E16; --t-amb2:#41202A; --t-amb3:#3A3014;
 }
 
 /* ============================================================
+   Base/* ============================================================
    Base
    ============================================================ */
 *{box-sizing:border-box}
@@ -245,7 +251,7 @@ input,textarea{font-family:inherit}
    ============================================================ */
 .list-head{margin:8px 0 22px}
 .list-head .eyebrow{display:flex;align-items:center;gap:12px}
-.list-head .eyebrow::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line),transparent)}
+
 .list-title{
   font-family:var(--font-display);font-variation-settings:var(--soft);font-weight:560;
   font-size:clamp(42px,7.6vw,80px);line-height:.98;letter-spacing:-.035em;
@@ -1494,6 +1500,146 @@ div.uni-m{cursor:default}
   .sig-btn{min-width:34px;height:38px;padding:0 4px}
 }
 @media print{.sig-bar,.sig-hint{display:none!important}}
+
+/* ============================================================
+   v13 — professional finish: one type family, calm colour,
+   layered depth, a single icon language
+   ============================================================ */
+body{font-size:15px;letter-spacing:-.006em;font-feature-settings:"ss01" 1, "cv11" 1}
+h1,h2,h3,h4{font-family:var(--font-display);font-variation-settings:normal}
+/* headings: Geist, tight and confident; accents in colour, never italic */
+.home-hero h1,.list-title,.profile-head h1{font-weight:680;letter-spacing:-.045em;line-height:.98}
+.home-hero h1{font-size:clamp(44px,8.4vw,86px);margin:10px 0 16px}
+.home-hero.compact h1{font-size:clamp(34px,5.6vw,56px);letter-spacing:-.04em}
+.list-title{font-size:clamp(38px,6.6vw,70px);margin:12px 0 10px}
+.home-hero h1 em,.community-head h2 em,.board-head h3 em{font-style:normal;font-weight:inherit;padding-right:0}
+.list-card h3,.board-head h3,.community-head h2,.unranked-head h4,.modal h2,.view-shelf{font-weight:650;letter-spacing:-.03em;font-style:normal}
+.list-card h3{font-size:21px;line-height:1.15}
+.community-head h2{font-size:clamp(24px,3.2vw,30px)}
+.board-head h3{font-size:26px}
+.unranked-head h4,.view-shelf{font-size:22px}
+.home-stats b{font-weight:680;letter-spacing:-.04em;font-size:26px}
+.wordmark{font-weight:700;font-size:19px;letter-spacing:-.03em}
+.wordmark .mark{width:28px;height:28px;border-radius:8px;font-size:15px;font-weight:800;
+  background:linear-gradient(180deg,#232838,#0D0F16);color:#F4DA94;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 0 0 1px rgba(0,0,0,.25), 0 6px 14px -6px rgba(0,0,0,.5)}
+/* small labels: Geist Mono, quietly technical */
+.eyebrow,.card-eyebrow,.uni-tag,.sa-sec,.uni-sec,.feed-sep,.post-tag,.s-src,.tab-count,.app-ver,.card-count,.home-stats span{
+  font-family:var(--font-mono);font-weight:500;letter-spacing:.06em}
+.eyebrow,.card-eyebrow,.sa-sec,.uni-sec,.feed-sep{font-size:11px}
+.card-eyebrow{color:var(--ink-dim)}
+.rank-row.tier-1 .crown span{font-family:var(--font-mono);font-weight:600;letter-spacing:.28em}
+/* rank numerals: crisp tabular Geist */
+.rank-num{font-weight:750;letter-spacing:-.055em}
+.row-title{font-weight:620;letter-spacing:-.018em}
+.rank-row.is-top .row-title{font-weight:680;letter-spacing:-.035em}
+.rank-row.is-podium .row-title{font-weight:650;letter-spacing:-.025em}
+.row-note{font-size:13px;letter-spacing:-.003em}
+
+/* depth: surfaces sit on soft layered shadows with a fine edge */
+.list-card,.rank-row,.post,.feed-item,.board-form,.board-cta,.board-empty,.community-empty,.sa-box,.opt-menu,.sugg-panel,.tab-count{box-shadow:var(--shadow-1)}
+.list-card:hover,.feed-item:hover{box-shadow:var(--shadow-2)}
+.rank-row{transition:transform .35s var(--spring), box-shadow .3s var(--ease)}
+.modal{border-radius:22px;box-shadow:var(--shadow-3);background:var(--surface)}
+.modal.sheet{border-radius:22px 22px 0 0}
+@media (min-width:641px){.modal.sheet{border-radius:22px}}
+.sugg-panel,.opt-menu{border-radius:16px;box-shadow:var(--shadow-3)}
+.card-art::after{background:linear-gradient(180deg,transparent 30%,var(--surface) 98%)}
+.list-card{border-radius:var(--r-xl)}
+
+/* controls: rounded rectangles, a hairline edge and a top highlight */
+.btn{border-radius:10px;padding:9px 15px;font-weight:600;letter-spacing:-.01em;
+  background:var(--surface);box-shadow:var(--shadow-1)}
+.btn:hover{background:color-mix(in oklab, var(--surface) 92%, var(--ink) 8%);box-shadow:var(--shadow-2)}
+.btn-ghost{background:transparent;box-shadow:none}
+.btn-ghost:hover{background:color-mix(in oklab, var(--ink) 6%, transparent);box-shadow:none}
+.btn-accent{background:linear-gradient(180deg,color-mix(in oklab, var(--accent) 88%, white 12%),var(--accent));color:var(--accent-ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 0 0 1px color-mix(in oklab, var(--accent) 70%, black 30%), 0 6px 16px -6px color-mix(in oklab, var(--accent) 70%, transparent)}
+.btn-accent:hover{filter:brightness(1.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.32), 0 0 0 1px color-mix(in oklab, var(--accent) 70%, black 30%), 0 10px 22px -8px color-mix(in oklab, var(--accent) 80%, transparent)}
+.btn.save-cta{background:linear-gradient(180deg,color-mix(in oklab, var(--accent) 88%, white 12%),var(--accent));color:var(--accent-ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 0 0 1px color-mix(in oklab, var(--accent) 70%, black 30%), 0 6px 16px -6px color-mix(in oklab, var(--accent) 70%, transparent)}
+.btn.save-cta:hover{filter:brightness(1.05);background:linear-gradient(180deg,color-mix(in oklab, var(--accent) 88%, white 12%),var(--accent))}
+.iconbtn{border-radius:10px}
+.sa-box{border-radius:12px;background:var(--surface)}
+.sa-box:focus-within{box-shadow:0 0 0 1px color-mix(in oklab, var(--accent) 60%, transparent), 0 0 0 4px color-mix(in oklab, var(--accent) 18%, transparent), var(--shadow-1)}
+.appbar{background:color-mix(in oklab, var(--bg) 90%, transparent);box-shadow:0 1px 0 var(--line), 0 10px 24px -18px rgb(0 0 0 / .5)}
+.ab-share{border-radius:10px}
+.mainnav{border-radius:11px;padding:3px;background:color-mix(in oklab, var(--ink) 5%, transparent);box-shadow:inset 0 0 0 1px var(--line)}
+.nav-link{border-radius:8px;padding:6px 12px;font-weight:600}
+.nav-link.active{box-shadow:var(--shadow-1)}
+.tab{font-weight:650;letter-spacing:-.01em}
+.tab.active::after{height:2px;background:var(--ink)}
+.tab-count:not(:empty){box-shadow:none;background:color-mix(in oklab, var(--ink) 9%, transparent);color:var(--ink)}
+:focus-visible{outline:2px solid color-mix(in oklab, var(--accent) 75%, transparent);outline-offset:2px;border-radius:10px}
+.toast{border-radius:12px;padding:10px 10px 10px 16px;font-weight:600;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 0 0 1px rgb(0 0 0 / .2), 0 20px 44px -14px rgb(0 0 0 / .55)}
+.toast-act{border-radius:8px}
+.seg{border-radius:10px}
+.seg-btn{border-radius:8px}
+.pub-switch{border-radius:12px}
+.uni-chip,.uni-chip.ghost{border-radius:10px}
+.follow-btn{border-radius:10px}
+.pub-chip{border-radius:8px;font-family:var(--font-mono);letter-spacing:.08em;font-weight:600;box-shadow:var(--shadow-1)}
+.post{border-radius:16px}
+.board-form{border-radius:16px}
+.board-input{border-radius:12px}
+.feed-item{border-radius:14px}
+.uni-toggle{border-radius:8px}
+.uni-m,.uni-row{border-radius:10px}
+
+/* the icon language: each signal has its own tint */
+.k-up{--tint:#22B573} .k-down{--tint:#EF4A5F} .k-spot{--tint:#E9A23B} .k-gem{--tint:#18AFC8}
+.k-felloff{--tint:#F07A2E} .k-want{--tint:#8B6CF0} .k-take{--tint:var(--ink)} .k-chat{--tint:var(--ink-dim)}
+.r-fire{--tint:#F0712E} .r-clap{--tint:#D9A21F} .r-laugh{--tint:#E8B923} .r-think{--tint:#4C8DF0}
+[data-tone="dark"] .k-up{--tint:#4ADE94} [data-tone="dark"] .k-down{--tint:#FB7185} [data-tone="dark"] .k-spot{--tint:#FBBF4A}
+[data-tone="dark"] .k-gem{--tint:#5EE0F0} [data-tone="dark"] .k-felloff{--tint:#FB9550} [data-tone="dark"] .k-want{--tint:#B09BFF}
+[data-tone="dark"] .r-fire{--tint:#FF8A45} [data-tone="dark"] .r-clap{--tint:#F2C14E} [data-tone="dark"] .r-laugh{--tint:#FAD25A} [data-tone="dark"] .r-think{--tint:#7FB0FF}
+.rank-row.look-scene .k-up,.rank-row.look-bold .k-up{--tint:#4ADE94}
+.rank-row.look-scene .k-down,.rank-row.look-bold .k-down{--tint:#FB7185}
+.rank-row.look-scene .k-spot,.rank-row.look-bold .k-spot{--tint:#FBBF4A}
+.rank-row.look-scene .k-gem,.rank-row.look-bold .k-gem{--tint:#5EE0F0}
+.rank-row.look-scene .k-felloff,.rank-row.look-bold .k-felloff{--tint:#FB9550}
+.rank-row.look-scene .k-want,.rank-row.look-bold .k-want{--tint:#B09BFF}
+.rank-row.look-scene .k-take,.rank-row.look-bold .k-take{--tint:#FFFFFF}
+
+/* the signal bar: a floating, lit tray */
+.sig-bar{gap:2px;padding:4px;border-radius:14px;
+  background:linear-gradient(180deg,color-mix(in oklab, var(--surface) 96%, white 4%),var(--surface));
+  box-shadow:var(--shadow-3)}
+.rank-row.look-scene .sig-bar,.rank-row.look-bold .sig-bar{
+  background:linear-gradient(180deg,rgba(32,36,46,.94),rgba(14,16,22,.94));color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 0 0 1px rgba(255,255,255,.08), 0 18px 40px -12px rgba(0,0,0,.8)}
+.sig-btn{min-width:38px;height:38px;border-radius:10px;color:var(--tint);gap:3px}
+.sig-btn svg{width:19px;height:19px;filter:drop-shadow(0 1px 1px rgb(0 0 0 / .18))}
+.sig-btn b{color:var(--ink);font-family:var(--font-mono);font-weight:600;font-size:11px}
+.rank-row.look-scene .sig-btn b,.rank-row.look-bold .sig-btn b{color:#fff}
+.sig-btn:hover{background:color-mix(in oklab, var(--tint) 13%, transparent)}
+.sig-btn.on,.sig-btn.k-up.on,.sig-btn.k-down.on{color:var(--tint);
+  background:linear-gradient(180deg,color-mix(in oklab, var(--tint) 26%, transparent),color-mix(in oklab, var(--tint) 16%, transparent));
+  box-shadow:inset 0 0 0 1px color-mix(in oklab, var(--tint) 60%, transparent), 0 4px 14px -4px color-mix(in oklab, var(--tint) 70%, transparent)}
+.sig-btn.k-take{border-left:1px solid var(--line);border-radius:0 10px 10px 0}
+.sig-btn.k-take.done{background:linear-gradient(180deg,color-mix(in oklab, var(--accent) 90%, white 10%),var(--accent));color:var(--accent-ink)}
+
+/* the quiet totals under a title */
+.sig-chip{height:22px;padding:0 7px 0 5px;gap:4px;border-radius:7px;font-family:var(--font-mono);font-weight:600;font-size:11px;opacity:1;
+  color:var(--ink);background:color-mix(in oklab, var(--tint) 12%, transparent);box-shadow:inset 0 0 0 1px color-mix(in oklab, var(--tint) 24%, transparent)}
+.sig-chip svg{width:14px;height:14px;color:var(--tint)}
+.sig-chip.mine{box-shadow:inset 0 0 0 1.5px color-mix(in oklab, var(--tint) 70%, transparent)}
+.sig-chip.k-up,.sig-chip.k-down{color:var(--ink)}
+.rank-row.look-scene .sig-chip,.rank-row.look-bold .sig-chip{color:#fff;background:rgba(8,10,14,.55);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12), 0 2px 8px -2px rgba(0,0,0,.5)}
+
+/* reactions: tinted icon pills */
+.react{height:34px;padding:0 11px 0 9px;gap:6px;border-radius:10px;background:var(--surface);box-shadow:var(--shadow-1);font-family:var(--font-mono);font-weight:600;font-size:12.5px}
+.react .em{display:inline-flex;color:var(--tint)}
+.react .em svg{width:18px;height:18px}
+button.react:hover{box-shadow:var(--shadow-2)}
+.react.on{background:color-mix(in oklab, var(--tint) 14%, var(--surface));
+  box-shadow:inset 0 0 0 1px color-mix(in oklab, var(--tint) 55%, transparent), 0 6px 16px -6px color-mix(in oklab, var(--tint) 65%, transparent)}
+.card-eng{display:inline-flex;gap:10px;align-items:center}
+.card-eng .ce{display:inline-flex;align-items:center;gap:4px;font-family:var(--font-mono);font-weight:600;font-size:11.5px;color:var(--ink-dim)}
+.card-eng .ce svg{width:15px;height:15px;color:var(--tint)}
+.card-talk svg{width:15px;height:15px}
 </style>
 </head>
 <body>
@@ -2309,12 +2455,12 @@ const Media = (() => {
 
 /* ------------------------------ templates ------------------ */
 const THEMES = [
-  { id: "studio",    label: "Porcelain", tone: "light", bg: "#F2EFEA", a: "#6464EE", b: "#D07BE6" },
-  { id: "ledger",    label: "Oat",       tone: "light", bg: "#F3EDE1", a: "#BC6A3E", b: "#DDA645" },
-  { id: "stadium",   label: "Matcha",    tone: "light", bg: "#EDF1E7", a: "#3E9160", b: "#B6C84A" },
-  { id: "broadcast", label: "Midnight",  tone: "dark",  bg: "#0B0F22", a: "#7DE8D4", b: "#8FA8FF" },
-  { id: "neon",      label: "Berry",     tone: "dark",  bg: "#160A1B", a: "#FF7DB8", b: "#B38DFF" },
-  { id: "marquee",   label: "Velvet",    tone: "dark",  bg: "#150F0B", a: "#F3BA68", b: "#F0866A" },
+  { id: "studio",    label: "Paper",     tone: "light", bg: "#F5F5F2", a: "#3355E0", b: "#5B74F0" },
+  { id: "ledger",    label: "Linen",     tone: "light", bg: "#F3F0E9", a: "#B0522C", b: "#C47A3C" },
+  { id: "stadium",   label: "Sage",      tone: "light", bg: "#EEF1EC", a: "#2C7350", b: "#4E8E62" },
+  { id: "broadcast", label: "Midnight",  tone: "dark",  bg: "#0A0C12", a: "#8FA3FF", b: "#79C9E8" },
+  { id: "neon",      label: "Plum",      tone: "dark",  bg: "#0F0C13", a: "#C2A3FF", b: "#EE9CC6" },
+  { id: "marquee",   label: "Espresso",  tone: "dark",  bg: "#100E0B", a: "#E3B469", b: "#E08E64" },
 ];
 const themeOf = id => THEMES.find(t => t.id === id) || THEMES[0];
 const swatchBg = th => "radial-gradient(circle at 32% 28%, " + lighten(th.b, .35) + ", " + th.a + " 55%, " + th.bg + " 100%)";
@@ -2392,7 +2538,7 @@ const getList = id => state.lists.find(l => l.id === id);
 
 /* the view that's on screen right now */
 const View = { listId: null, findQ: "", pub: null, eng: null, tabs: {}, uniOpen: new Set() };
-const APP_VERSION = "v12";
+const APP_VERSION = "v13";
 let pubGen = 0;
 
 /* ---- sync ---- */
@@ -2510,6 +2656,20 @@ const History = (() => {
 
 /* ------------------------------ icons ---------------------- */
 const ICONS = {
+  /* signals on a pick */
+  sUp:   '<svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.6" fill="currentColor" fill-opacity=".16"/><circle cx="10" cy="10" r="7.6" stroke="currentColor" stroke-width="1.4"/><path d="M10 13.6V6.6M7 9.4l3-3 3 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  sDown: '<svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.6" fill="currentColor" fill-opacity=".16"/><circle cx="10" cy="10" r="7.6" stroke="currentColor" stroke-width="1.4"/><path d="M10 6.4v7M7 10.6l3 3 3-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  sSpot: '<svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.6" fill="currentColor" fill-opacity=".16"/><circle cx="10" cy="10" r="7.6" stroke="currentColor" stroke-width="1.4"/><circle cx="10" cy="10" r="4.2" stroke="currentColor" stroke-width="1.4"/><circle cx="10" cy="10" r="1.5" fill="currentColor"/></svg>',
+  sGem:  '<svg viewBox="0 0 20 20" fill="none"><path d="M5.6 3.6h8.8l3.1 4.2L10 16.8 2.5 7.8z" fill="currentColor" fill-opacity=".16"/><path d="M5.6 3.6h8.8l3.1 4.2L10 16.8 2.5 7.8z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M2.6 7.8h14.8M7.6 3.8 6.4 7.8 10 16.6l3.6-8.8-1.2-4" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>',
+  sFell: '<svg viewBox="0 0 20 20" fill="none"><path d="M2.8 5.2l4.7 4.9 3-2.8 6.7 6.6V17H2.8z" fill="currentColor" fill-opacity=".16"/><path d="M2.8 5.2l4.7 4.9 3-2.8 6.4 6.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.2 9.2v4.6h-4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  sWant: '<svg viewBox="0 0 20 20" fill="none"><path d="M5.2 3h9.6c.5 0 .9.4.9.9V17l-5.7-3.5L4.3 17V3.9c0-.5.4-.9.9-.9z" fill="currentColor" fill-opacity=".16"/><path d="M5.2 3h9.6c.5 0 .9.4.9.9V17l-5.7-3.5L4.3 17V3.9c0-.5.4-.9.9-.9z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M10 6.2v4.8M7.6 8.6h4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  sTake: '<svg viewBox="0 0 20 20" fill="none"><path d="M3.2 5.2h8.6M3.2 9.6h8.6M3.2 14h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="14.6" cy="13.6" r="3.6" fill="currentColor" fill-opacity=".16"/><path d="M14.6 11.5v4.2M12.5 13.6h4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+  /* reactions on a list */
+  rFire: '<svg viewBox="0 0 20 20" fill="none"><path d="M10.2 2.4c.4 2.4 3.9 3.9 3.9 8.3a4.1 4.1 0 01-8.2 0c0-1.7.7-2.9 1.6-3.8.2 1.2.8 1.9 1.6 2.1-.4-2.4.3-4.7 1.1-6.6z" fill="currentColor" fill-opacity=".18"/><path d="M10.2 2.4c.4 2.4 3.9 3.9 3.9 8.3a4.1 4.1 0 01-8.2 0c0-1.7.7-2.9 1.6-3.8.2 1.2.8 1.9 1.6 2.1-.4-2.4.3-4.7 1.1-6.6z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M10 15.2a1.8 1.8 0 01-1.8-1.8c0-1.2 1.1-1.9 1.6-3 .6 1.1 2 1.7 2 3a1.8 1.8 0 01-1.8 1.8z" fill="currentColor"/></svg>',
+  rClap: '<svg viewBox="0 0 20 20" fill="none"><path d="M7 2.6h6l-1.5 4.6h-3z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="10" cy="12.2" r="5" fill="currentColor" fill-opacity=".16"/><circle cx="10" cy="12.2" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M10 9.7l.8 1.6 1.7.2-1.3 1.2.4 1.7-1.6-.9-1.6.9.4-1.7-1.3-1.2 1.7-.2z" fill="currentColor"/></svg>',
+  rLaugh:'<svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.6" fill="currentColor" fill-opacity=".16"/><circle cx="10" cy="10" r="7.6" stroke="currentColor" stroke-width="1.4"/><path d="M6.4 8.4c.6-.9 1.6-.9 2.2 0M11.4 8.4c.6-.9 1.6-.9 2.2 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6.2 11.2h7.6a3.8 3.8 0 01-7.6 0z" fill="currentColor"/></svg>',
+  rThink:'<svg viewBox="0 0 20 20" fill="none"><path d="M4.3 3.4h11.4c.9 0 1.6.7 1.6 1.6v7.6c0 .9-.7 1.6-1.6 1.6H9.4l-3.8 3v-3H4.3c-.9 0-1.6-.7-1.6-1.6V5c0-.9.7-1.6 1.6-1.6z" fill="currentColor" fill-opacity=".16"/><path d="M4.3 3.4h11.4c.9 0 1.6.7 1.6 1.6v7.6c0 .9-.7 1.6-1.6 1.6H9.4l-3.8 3v-3H4.3c-.9 0-1.6-.7-1.6-1.6V5c0-.9.7-1.6 1.6-1.6z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.5 7.2a1.6 1.6 0 112.8 1c-.5.5-1.3.8-1.3 1.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="11.8" r=".9" fill="currentColor"/></svg>',
+  cChat: '<svg viewBox="0 0 20 20" fill="none"><path d="M4.3 3.6h11.4c.9 0 1.6.7 1.6 1.6v7.2c0 .9-.7 1.6-1.6 1.6H9.4l-3.8 3v-3H4.3c-.9 0-1.6-.7-1.6-1.6V5.2c0-.9.7-1.6 1.6-1.6z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
   uni:   '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="2.4"/><ellipse cx="8" cy="8" rx="6.6" ry="2.8" transform="rotate(-24 8 8)"/><circle cx="13.1" cy="5.3" r=".9" fill="currentColor" stroke="none"/></svg>',
   split: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13.5V9.2L3.6 4.8M8 9.2l4.4-4.4M3.4 7.4V4.6h2.8M12.6 7.4V4.6H9.8"/></svg>',
   chev:  '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg>',
@@ -4399,7 +4559,7 @@ window.addEventListener("beforeprint", loadAllBgs);
 /* ============================================================
    ROWS
    ============================================================ */
-const MILESTONES = [5, 10, 25, 50, 100, 250, 500];
+const MILESTONES = [];   // no dividers between rows
 function buildMilestone(n) {
   const m = el("li", "milestone");
   m.dataset.at = n;
@@ -6083,8 +6243,8 @@ async function renderPublic(owner, id) {
   setAmbient(list);
 }
 
-/* 🔥 👏 😂 🤔 — counts for everyone, tappable for signed-in visitors */
-const REACTS = [["fire", "🔥", "Fire"], ["clap", "👏", "Respect"], ["laugh", "😂", "LOL"], ["think", "🤔", "Hmm"]];
+/* reactions — counts for everyone, tappable for signed-in visitors */
+const REACTS = [["fire", "rFire", "Fire"], ["clap", "rClap", "Respect"], ["laugh", "rLaugh", "LOL"], ["think", "rThink", "Hmm"]];
 function paintEngLine(line, owner, id, e, interactive) {
   line.innerHTML = "";
   const reacts = el("div", "reacts");
@@ -6092,11 +6252,13 @@ function paintEngLine(line, owner, id, e, interactive) {
   for (const [kind, emoji, label] of REACTS) {
     const n = (e.reactions && e.reactions[kind]) || 0;
     if (!interactive && !n) continue;
-    const b = el(interactive ? "button" : "span", "react" + (mineSet.has(kind) ? " on" : ""));
+    const b = el(interactive ? "button" : "span", "react r-" + kind + (mineSet.has(kind) ? " on" : ""));
     if (interactive) { b.type = "button"; b.setAttribute("aria-pressed", mineSet.has(kind) ? "true" : "false"); }
     b.title = label;
     b.setAttribute("aria-label", label + ": " + n);
-    b.append(el("span", "em", emoji), el("span", "n", n ? String(n) : ""));
+    const ic = el("span", "em");
+    ic.innerHTML = ICONS[emoji];
+    b.append(ic, el("span", "n", n ? String(n) : ""));
     if (interactive) b.addEventListener("click", async () => {
       if (!API.user) { signInPrompt("Sign in to react"); return; }
       b.disabled = true;
@@ -6146,14 +6308,14 @@ function followButton(user, e) {
    under the title only once someone has used them.
    ============================================================ */
 const SIGNALS = [
-  { key: "up",      vote: 1,  icon: "upv",   label: "Too low — should be higher" },
-  { key: "down",    vote: -1, icon: "downv", label: "Too high — should be lower" },
-  { key: "spot",    vote: 2,  emoji: "🎯",   label: "Spot on — right where it belongs" },
-  { key: "gem",     mark: 1,  emoji: "💎",   label: "Underrated gem — more people should see it" },
-  { key: "felloff", mark: 1,  emoji: "📉",   label: "Fell off — later seasons or the ending drag it down" },
-  { key: "want",    mark: 1,  emoji: "👀",   label: "Want to watch — this list sold me" },
+  { key: "up",      vote: 1,  icon: "sUp",   label: "Too low — should be higher" },
+  { key: "down",    vote: -1, icon: "sDown", label: "Too high — should be lower" },
+  { key: "spot",    vote: 2,  icon: "sSpot", label: "Spot on — right where it belongs" },
+  { key: "gem",     mark: 1,  icon: "sGem",  label: "Underrated gem — more people should see it" },
+  { key: "felloff", mark: 1,  icon: "sFell", label: "Fell off — later seasons or the ending drag it down" },
+  { key: "want",    mark: 1,  icon: "sWant", label: "Want to watch — this list sold me" },
 ];
-const sigGlyph = g => g.emoji ? '<span class="sg-em">' + g.emoji + "</span>" : ICONS[g.icon];
+const sigGlyph = g => ICONS[g.icon];
 function sigState(e, id) {
   const v = (e.votes && e.votes[id]) || {};
   const m = (e.marks && e.marks[id]) || {};
@@ -6166,7 +6328,7 @@ function sigState(e, id) {
   out.take = { n: Number((e.takes || {})[id]) || 0, mine: false };
   return out;
 }
-/* the quiet totals line: "▲2 🎯3 💎1 +1" */
+/* the quiet totals line under a title */
 function sigStrip(e, id) {
   const st = sigState(e, id);
   const box = el("div", "sig-strip");
@@ -6180,7 +6342,7 @@ function sigStrip(e, id) {
   if (st.take.n) {
     const c = el("span", "sig-chip k-take");
     c.title = "Added to other people's lists";
-    c.innerHTML = ICONS.plus + "<b>" + st.take.n + "</b>";
+    c.innerHTML = ICONS.sTake + "<b>" + st.take.n + "</b>";
     box.appendChild(c);
   }
   return box.childNodes.length ? box : null;
@@ -6268,7 +6430,7 @@ function attachSignals(row, owner, list, item, e, mine) {
   take.type = "button";
   take.title = "Add to my list";
   take.setAttribute("aria-label", "Add " + item.title + " to my list");
-  take.innerHTML = ICONS.plus + "<b></b>";
+  take.innerHTML = ICONS.sTake + "<b></b>";
   take.addEventListener("click", ev => { ev.stopPropagation(); takePick(owner, list, item, take); });
   bar.appendChild(take);
   paintBar();
@@ -6340,16 +6502,21 @@ function tallyEl(itemId) {
   return View.eng ? sigStrip(View.eng, itemId) : null;
 }
 
-/* a compact "🔥 4 · 💬 2" for cards */
+/* a compact engagement summary for cards */
 function engSummary(r) {
   const box = el("span", "card-eng");
   const reacts = Number(r.reactions) || 0, comments = Number(r.comments) || 0, votes = (Number(r.votes) || 0) + (Number(r.marks) || 0), takes = Number(r.takes) || 0;
-  const bits = [];
-  if (reacts) bits.push("🔥 " + reacts);
-  if (votes) bits.push("🎯 " + votes);
-  if (takes) bits.push("+" + takes);
-  if (comments) bits.push("💬 " + comments);
-  box.textContent = bits.length ? bits.join("  ") : "New";
+  const bit = (icon, n, cls, title) => {
+    const b = el("span", "ce " + cls);
+    b.title = title;
+    b.innerHTML = ICONS[icon] + "<b>" + n + "</b>";
+    box.appendChild(b);
+  };
+  if (reacts) bit("rFire", reacts, "r-fire", plural(reacts, "reaction"));
+  if (votes) bit("sSpot", votes, "k-spot", plural(votes, "signal") + " on picks");
+  if (takes) bit("sTake", takes, "k-take", plural(takes, "pick") + " taken");
+  if (comments) bit("cChat", comments, "k-chat", plural(comments, "comment"));
+  if (!box.childNodes.length) box.textContent = "New";
   return box;
 }
 
